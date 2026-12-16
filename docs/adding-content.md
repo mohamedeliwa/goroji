@@ -59,7 +59,16 @@ Optional extras, under `[extra]` at the end of the front matter:
 [extra]
 tldr = "A one-line summary shown in a box above the post."
 read_time = true   # shows "N Min Read"
+comments = false   # hides the comments on this post
 ```
+
+**Comments.** Every post has a comments box at the bottom, powered by
+[giscus](https://giscus.app). Readers sign in with GitHub to comment, and each post's comments
+are stored as a discussion in the repo's
+[Discussions](https://github.com/mohamedeliwa/goroji/discussions) tab (category Announcements),
+where you can reply, edit or delete them. The first comment on a post creates its discussion. To
+add comments to a page that isn't a post, set `comments = true` under its `[extra]`. The settings
+are in `config.toml` under `[extra.comments]`.
 
 ## Project
 
@@ -281,3 +290,4 @@ Remove the line to publish it.
 | `paginate_by` | sections | Number of pages per list page |
 | `insert_anchor_links` | sections | `"heading"` makes headings in its pages clickable links |
 | `[extra]` | all | Anything else, read by the templates (see each content type above) |
+| `extra.comments` | pages | `false` hides comments on a post, `true` adds them to any other page |

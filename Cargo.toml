@@ -8,7 +8,7 @@ publish = false
 [dependencies]
 giallo = { version = "0.6", features = ["dump"] }
 grass = "0.13"
-minijinja = { version = "3", features = ["serde"] }
+minijinja = { version = "3", features = ["serde", "json"] }
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
 serde = { version = "1", features = ["derive"] }
 slug = "0.1"

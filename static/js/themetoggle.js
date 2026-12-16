@@ -38,6 +38,9 @@ function updateItemToggleTheme() {
         htmlElement.classList.remove("dark")
         htmlElement.classList.add("light")
     }
+
+    // Lets other parts of the page (such as the comments) follow the theme.
+    document.dispatchEvent(new CustomEvent("themechange", { detail: mode }));
 }
 
 function getSavedTheme() {

@@ -1,0 +1,50 @@
+{#
+  Comments with giscus (https://giscus.app): each page's comments are a GitHub Discussion in
+  the repo set in config.toml under [extra.comments]. Readers sign in with GitHub to comment.
+
+  Shown on every post, unless the post sets `comments = false` under [extra].
+  Any other page can turn them on with `comments = true` under [extra].
+#}
+{% set giscus = config.extra.comments %}
+{% if giscus.enabled and giscus.category_id and page
+      and (page.extra.comments == true or (page.path is startingwith("/posts/") and page.extra.comments != false)) %}
+<section class="comments" style="margin-top: 4rem;">
+    <div class="giscus"></div>
+    <script>
+        (function () {
+            var themes = { light: "light", dark: "transparent_dark" };
+            var script = document.createElement("script");
+            script.src = "https://giscus.app/client.js";
+            script.async = true;
+            script.crossOrigin = "anonymous";
+            var settings = {
+                repo: {{ giscus.repo | tojson }},
+                repoId: {{ giscus.repo_id | tojson }},
+                category: {{ giscus.category | tojson }},
+                categoryId: {{ giscus.category_id | tojson }},
+                mapping: "pathname",
+                strict: "1",
+                reactionsEnabled: "1",
+                emitMetadata: "0",
+                inputPosition: "top",
+                lang: "en",
+                loading: "lazy",
+                theme: themes[getSavedTheme()] || "light"
+            };
+            for (var key in settings) script.dataset[key] = settings[key];
+            document.currentScript.parentNode.appendChild(script);
+
+            // Follow the site's light/dark toggle.
+            document.addEventListener("themechange", function (e) {
+                var frame = document.querySelector("iframe.giscus-frame");
+                if (frame) {
+                    frame.contentWindow.postMessage(
+                        { giscus: { setConfig: { theme: themes[e.detail] || "light" } } },
+                        "https://giscus.app"
+                    );
+                }
+            });
+        })();
+    </script>
+</section>
+{% endif %}
