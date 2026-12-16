@@ -10,7 +10,7 @@ school="freeCodeCamp.org"
 certificate="Full Stack Developer"
 from="December 2018"
 to="May 2020"
-place="ONLINE - freeCodeCamp.org"
+place="Online"
 +++
 
 Full Stack Developer Certification, representing approximately 1800

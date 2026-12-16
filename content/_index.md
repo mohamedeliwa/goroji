@@ -8,7 +8,7 @@ template = "homepage.html"
 
 I'm so happy you found your way here! This blog is a reflection of my thoughts, experiences, and passions. Whether you’re here to get inspired, learn something new, or just enjoy a good read, I hope you find something that resonates with you. Feel free to explore [my posts](./posts).
 
-For more about me, please check the [About](./about) page.
+For more about me, please check my [résumé](./about).
 
 Thank you for visiting — I’m thrilled to have you here!
 

@@ -15,7 +15,7 @@ employment_type="Contract"
 +++
 
 - Developed new UI components and backend services.
-- Designed and Improved **Postgresql tables’ structure** which lead to less
+- Designed and improved **PostgreSQL tables’ structure**, which led to less
   storage, easier logic, and fewer computations.
 - Fixed bugs and flaws in the existing code.
 - Enhanced **performance** and state management of the app.
