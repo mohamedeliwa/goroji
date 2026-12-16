@@ -65,6 +65,11 @@ pub struct Page {
     pub toc: Vec<TocEntry>,
     pub word_count: usize,
     pub reading_time: usize,
+    /// For a page folder (`posts/my-post/index.md`): the other files in the folder, copied
+    /// next to the page so `![](diagram.png)` works. Each entry is (source file, path relative
+    /// to the page folder).
+    #[serde(skip)]
+    pub assets: Vec<(PathBuf, PathBuf)>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -216,6 +221,18 @@ fn load_section(root: &Path, dir: &Path, base_url: &str) -> Result<Section> {
         if p.is_dir() {
             if p.join("_index.md").exists() {
                 section.subsections.push(load_section(root, &p, base_url)?);
+            } else if p.join("index.md").exists() {
+                // A page folder: the page plus its images and other files.
+                if let Some(mut page) = load_page(root, &p.join("index.md"), &path, base_url)? {
+                    page.assets = crate::assets::files(&p)?
+                        .into_iter()
+                        .filter_map(|f| {
+                            let relative = f.strip_prefix(&p).ok()?.to_path_buf();
+                            (relative != Path::new("index.md")).then_some((f, relative))
+                        })
+                        .collect();
+                    pages.push(page);
+                }
             }
             continue;
         }
@@ -262,7 +279,16 @@ fn load_page(root: &Path, file: &Path, section_path: &str, base_url: &str) -> Re
     if front.draft {
         return Ok(None);
     }
-    let stem = file.file_stem().unwrap_or_default().to_string_lossy();
+    // `posts/my-post.md` and `posts/my-post/index.md` are both `/posts/my-post/`.
+    let name_source = if file.file_name().is_some_and(|n| n == "index.md") {
+        file.parent().unwrap_or(file)
+    } else {
+        file
+    };
+    let stem = name_source
+        .file_stem()
+        .unwrap_or_default()
+        .to_string_lossy();
     let slug = slugify(&stem);
     let path = format!("{section_path}{slug}/");
     Ok(Some(Page {
@@ -284,6 +310,7 @@ fn load_page(root: &Path, file: &Path, section_path: &str, base_url: &str) -> Re
         toc: Vec::new(),
         word_count: 0,
         reading_time: 0,
+        assets: Vec::new(),
     }))
 }
 

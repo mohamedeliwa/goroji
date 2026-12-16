@@ -38,9 +38,5 @@ in Docker (Docker Desktop must be running):
 
 ## Writing
 
-- A folder with an `_index.md` is a section; any other `.md` file in it is a page at
-  `/<section>/<file-name>/`.
-- Set `draft = true` in the front matter to leave a page out.
-- Sections sort their pages with `sort_by = "date"` (newest first) or `sort_by = "weight"`.
-- `<!-- more -->` in a post ends the summary shown on the posts list.
-- Images and other files next to the markdown are copied next to the page.
+See [docs/adding-content.md](docs/adding-content.md) for how to add posts, projects, About page
+entries and new pages, with copy-paste front matter for each.

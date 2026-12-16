@@ -132,6 +132,10 @@ pub fn build(root: &Path, out: &Path, base_url: Option<&str>) -> Result<usize> {
         for page in section.rendered_pages() {
             let o = renderer.page(page)?;
             write_html(out, &o.path, &o.html)?;
+            for (source, relative) in &page.assets {
+                let dest = out.join(page.path.trim_matches('/')).join(relative);
+                assets::write(&dest, &std::fs::read(source)?)?;
+            }
             entries.push(sitemap::Entry {
                 permalink: page.permalink.clone(),
                 updated: page.updated.clone().or_else(|| page.date.clone()),
