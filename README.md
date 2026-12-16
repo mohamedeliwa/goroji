@@ -1,7 +1,8 @@
 # goroji.com
 
 My personal website. A small Rust program in this repo turns the markdown in `content/` into a
-static site in `public/`, which GitHub Actions publishes to GitHub Pages.
+static site in `public/`, which GitHub Actions publishes to GitHub Pages. Besides the pages it
+writes `sitemap.xml`, `robots.txt` and an Atom feed of the posts at `atom.xml`.
 
 ## Layout
 

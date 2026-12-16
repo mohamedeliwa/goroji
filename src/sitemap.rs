@@ -1,4 +1,5 @@
-//! `sitemap.xml` and `robots.txt`, in the same format Zola writes.
+//! `sitemap.xml` and `robots.txt`, in the same format Zola writes, and the XML escaping the
+//! feed shares.
 
 use crate::config::Config;
 
@@ -35,7 +36,7 @@ pub fn robots(config: &Config) -> String {
     )
 }
 
-fn escape_xml(s: &str) -> String {
+pub(crate) fn escape_xml(s: &str) -> String {
     s.replace('&', "&amp;")
         .replace('<', "&lt;")
         .replace('>', "&gt;")

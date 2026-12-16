@@ -66,6 +66,8 @@ The post body, in markdown.
 - `updated = "2027-01-05"` adds "Updated on …" next to the date.
 - The posts list shows `description`. If there is none, it shows everything above a
   `<!-- more -->` line in the body.
+- New posts, and each part of a series, go into the Atom feed at `/atom.xml` with their full
+  text; `description` is the summary feed readers show.
 - Headings (`##`, `###`, `####`) make up the table of contents at the top of the post, and each
   gets a link you can share, such as `/posts/my-post/#installation`.
 
