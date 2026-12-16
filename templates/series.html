@@ -3,14 +3,16 @@
 {% import "macros/post.html" as post %}
 
 {% block main_content %}
-<main>
+<main class="post">
     <article>
         <section class="body">
-            {{ post.page_header(section.title) }}
-            <div class="meta">
-                Series · {{ section.pages | length }} part{% if section.pages | length != 1 %}s{% endif %}
-            </div>
-            {{ section.content | safe }}
+            <header class="post-header">
+                <a class="post-back" href="{{ get_url(path='posts') }}">← All posts</a>
+                {{ post.page_header(section.title) }}
+                {% if section.description %}<p class="post-lead">{{ section.description }}</p>{% endif %}
+                <p class="post-meta"><span class="series-label">Series · {{ section.pages | length }} part{% if section.pages | length != 1 %}s{% endif %}</span></p>
+            </header>
+            <div class="post-body">{{ section.content | safe }}</div>
 
             <ol class="series-parts">
                 {%- for part in section.pages %}

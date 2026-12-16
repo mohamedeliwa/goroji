@@ -19,19 +19,41 @@
   }
 }
 
+// The box at the end of a part: which part it is, then the parts either side.
 .series-nav {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border-color);
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 3.5rem;
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--bg-2);
+  border-radius: 10px;
+  background-color: var(--bg-1);
 
-  a {
+  .series-nav-title {
+    font-weight: bold;
+    a {
+      border-bottom: 2px solid var(--primary-color);
+    }
+  }
+
+  .series-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.8rem 1.5rem;
+    font-size: 0.9em;
+  }
+
+  .series-nav-links a {
     display: block;
     max-width: 48%;
     color: var(--text-0);
+    border-bottom: none;
+    &:hover {
+      background-color: transparent;
+      color: var(--primary-color);
+    }
   }
 
   .next {
@@ -41,11 +63,11 @@
 
   small {
     display: block;
-    color: #999;
+    color: var(--text-1);
   }
 
   @media (max-width: 600px) {
-    a {
+    .series-nav-links a {
       max-width: 100%;
     }
   }

@@ -1,18 +1,33 @@
 {% extends "base.html" %}
 {% import "macros/post.html" as post %}
 
+{#- A list of posts as cards: the newest one wide on the first page, the rest in a grid. -#}
 {% block main_content %}
-    {% block title %}
-        {{ post.page_header(section.title) }}
-    {% endblock title %}
+{%- set pages = paginator.pages if paginator else section.pages %}
+{%- set first_page = not paginator or paginator.current_index == 1 %}
+<main class="posts">
+    <header class="posts-header">
+        <div class="posts-heading">
+            {{ post.page_header(section.title) }}
+            <a class="subscribe" href="{{ get_url(path='atom.xml', trailing_slash=false) }}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1.5" fill="currentColor"></circle></svg>
+                Subscribe
+            </a>
+        </div>
+        {% if section.description %}<p class="posts-intro">{{ section.description }}</p>{% endif %}
+    </header>
 
-    {% block post_list %}
-        <main class="list">
-            {{ post.list_posts(paginator.pages if paginator else section.pages) }}
-        </main>
-    {% endblock post_list %}
+    {%- if pages %}
+    {%- if first_page %}
+    {{ post.post_card(pages[0], wide=true) }}
+    {%- endif %}
+    <div class="post-cards">
+        {%- for p in (pages[1:] if first_page else pages) %}
+        {{ post.post_card(p) }}
+        {%- endfor %}
+    </div>
+    {%- endif %}
 
-    {% if paginator %}
-        {{ post.pagination(paginator) }}
-    {% endif %}
+    {% if paginator %}{{ post.pagination(paginator) }}{% endif %}
+</main>
 {% endblock main_content %}
