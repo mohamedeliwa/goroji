@@ -30,6 +30,7 @@ in Docker (Docker Desktop must be running):
 
 ```bash
 ./serve.sh           # http://127.0.0.1:1111, stop with Ctrl+C
+./serve.sh --lan     # also open it from a phone on the same Wi-Fi
 ./build.sh run -- build
 ./build.sh test
 ```
@@ -37,7 +38,11 @@ in Docker (Docker Desktop must be running):
 If the terminal running `./serve.sh` was closed, stop the server with `docker stop goroji-serve`;
 starting `./serve.sh` again also replaces it.
 
-`build` also takes `--base-url URL` and `--output DIR`; `serve` takes `--port` and `--bind`.
+`./serve.sh --lan` prints the address to open on your phone, such as `http://192.168.1.8:1111`. If
+the phone can't connect, check that Windows Firewall allows Docker on your private network.
+
+`build` also takes `--base-url URL` and `--output DIR`; `serve` takes `--port`, `--bind` and
+`--base-url`.
 
 ## Writing
 
