@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" class="dark light">
+
+{% include "partials/header.html" %}
+
+<body>
+    <div class="content">
+        {% include "partials/nav.html" %}
+
+        {# Post page is the default #}
+        {% block main_content %}
+            Nothing here?!
+        {% endblock main_content %}
+
+        {% if page?.extra?.comment %}
+        <div class="giscus"></div>
+        {% include "_giscus_script.html" %}
+        {% endif %}
+    </div>
+</body>
+
+</html>

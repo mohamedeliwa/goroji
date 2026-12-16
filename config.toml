@@ -8,15 +8,17 @@ compile_sass = true
 build_search_index = true
 
 title = "Goroji"
-theme = "apollo"
+# Vendored copy of the original Apollo theme, ported to Zola 0.23 (see themes/apollo-classic)
+theme = "apollo-classic"
 taxonomies = [{ name = "tags" }]
 
 
-# Syntax highlighting (Zola 0.22+). Apollo swaps the light/dark CSS with the theme toggle.
+# Syntax highlighting (Zola 0.22+). base16-ocean-dark was Zola's default before 0.22;
+# it is no longer built in, so it is loaded from highlight_themes/.
 [markdown.highlighting]
-style = "class"
-light_theme = "github-light"
-dark_theme = "github-dark"
+style = "inline"
+theme = "base16-ocean-dark"
+extra_themes = ["highlight_themes/base16-ocean-dark.json"]
 
 [extra]
 favicon = "/latex.svg"
@@ -26,8 +28,6 @@ og_image = "latex.svg"
 theme = "toggle"
 # Enables or disables the table of contents for posts.
 toc = true
-# Site-specific style overrides, compiled from sass/custom.scss
-stylesheets = ["custom.css"]
 socials = [
     # Configure socials here
     { name = "github", url = "https://github.com/mohamedeliwa", icon = "github" },
