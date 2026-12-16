@@ -3,6 +3,8 @@ title = "About me"
 description = "Explore my resume, skills, and experience. Connect for collaboration and opportunities."
 template = "about.html"
 sort_by = "weight"
+# The pages in this folder are resume entries shown on /about, not standalone pages.
+render_pages = false
 +++
 
 I’m a doctor who transitioned into software engineering, with five years of experience in full-stack web development using TypeScript, JavaScript, and Rust.

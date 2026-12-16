@@ -1,12 +1,12 @@
-{# Apollo (classic) post components, ported from the original Tera 1 macros to Tera 2 components. #}
+{# Post macros, ported from the original Apollo theme. #}
 
-{% component post.page_header(title: string) %}
+{% macro page_header(title) %}
     <div class="page-header">
         {{ title }}<span class="primary-color" style="font-size: 1.6em">.</span>
     </div>
-{% endcomponent post.page_header %}
+{% endmacro %}
 
-{% component post.list_posts(pages: array) %}
+{% macro list_posts(pages) %}
 <ul>
     {%- for page in pages %}
     <li class="list-item">
@@ -42,40 +42,24 @@
   </li>
     {% endfor -%}
 </ul>
-{% endcomponent post.list_posts %}
+{% endmacro %}
 
-{% component post.list_tag_posts(pages: array, tag_name: string = "") %}
-    {% if tag_name %}
-    <div class="page-header">
-        Entries tagged :: {{ tag_name }}<span class="primary-color" style="font-size: 1.6em">.</span>
-    </div>
-    {% else %}
-    <div class="page-header">
-        All articles<span class="primary-color" style="font-size: 1.6em">.</span>
-    </div>
-    {% endif %}
-
-    <main class="list">
-    {{<post.list_posts pages={pages} />}}
-    </main>
-{% endcomponent post.list_tag_posts %}
-
-{% component post.home_page(section: map) %}
+{% macro home_page(section) %}
 <main>
     <article>
         <section class="body">
-            {{<post.page_header title={section.title} />}}
+            {{ page_header(section.title) }}
             {{ section.content | safe }}
         </section>
     </article>
 </main>
-{% endcomponent post.home_page %}
+{% endmacro %}
 
-{% component post.content(page: map, config: map) %}
+{% macro content(page, config) %}
 <main>
     <article>
         <div class="title">
-            {{<post.page_header title={page.title} />}}
+            {{ page_header(page.title) }}
 
                 <div class="meta">
                     {% if page.date %}
@@ -86,35 +70,8 @@
                         :: Updated on <time>{{ page.updated | date(format="%Y-%m-%d") }}</time>
                     {% endif %}
 
-                    {% if page.extra?.read_time %}
+                    {% if page.extra.read_time %}
                         :: <time>{{ page.reading_time }}</time> Min Read
-                    {% endif %}
-
-                    {# Inline display of tags directly after the date #}
-                    {% if page.taxonomies?.tags %}
-                            <span class="tags-label"> :: Tags:</span>
-                            <span class="tags">
-                                {%- for tag in page.taxonomies.tags %}
-                                    <a href="{{ get_taxonomy_url(kind='tags', term=tag) }}" class="post-tag">{{ tag }}</a>{% if not loop.last %}, {% endif %}
-                                {% endfor %}
-                            </span>
-                    {% endif %}
-
-                    {# View the page on GitHub #}
-                    {% if page.extra?.repo_view %}
-                        {# Use the page's repo_url if defined, otherwise use the global edit_repo_url #}
-                        {% if page.extra?.repo_url %}
-                            {% set repo_url = page.extra.repo_url %}
-                        {% elif config.extra?.repo_url %}
-                            {% set repo_url = config.extra.repo_url %}
-                        {% else %}
-                            {% set repo_url = false %}
-                        {% endif %}
-
-                        {% if repo_url %}
-                            {% set final_url = repo_url ~ page.relative_path %}
-                            :: <a href="{{ final_url }}" target="_blank" rel="noopener noreferrer"> Source Code</a>
-                        {% endif %}
                     {% endif %}
 
                     {% if page.draft %}
@@ -124,7 +81,7 @@
                 </div>
         </div>
 
-        {% if page.extra?.tldr %}
+        {% if page.extra.tldr %}
             <div class="tldr">
                 <strong>tl;dr:</strong>
                 {{ page.extra.tldr }}
@@ -132,7 +89,7 @@
         {% endif %}
 
         {# Optional table of contents #}
-        {% if config.extra?.toc and page.toc %}
+        {% if config.extra.toc and page.toc %}
             <div class="toc-container">
                 <h1 class="toc-title">Table of Contents</h1>
                 <ul class="toc-list">
@@ -169,15 +126,15 @@
         </section>
     </article>
 </main>
-{% endcomponent post.content %}
+{% endmacro %}
 
-{% component post.cards_posts(pages: array) %}
+{% macro cards_posts(pages) %}
     <div class="cards">
     {%- for page in pages %}
         <div class="card">
-            {% if page.extra?.local_image %}
+            {% if page.extra.local_image %}
                 <img class="card-image" alt={{ page.extra.local_image }} src="{{ get_url(path=page.extra.local_image) }}" />
-            {% elif page.extra?.remote_image %}
+            {% elif page.extra.remote_image %}
                 <img class="card-image" alt={{ page.extra.remote_image }} src="{{ page.extra.remote_image }}" />
             {% else %}
                 <div class="card-image-placeholder"></div>
@@ -185,7 +142,7 @@
 
             <div class="card-info">
                 <h1 class="card-title">
-                    {% if page.extra?.link_to %}
+                    {% if page.extra.link_to %}
                     <a href={{ page.extra.link_to }}>{{page.title}}</a>
                     {% else %}
                     <a href={{ page.permalink }}>{{page.title}}</a>
@@ -211,9 +168,9 @@
 
     {% endfor -%}
     </div>
-{% endcomponent post.cards_posts %}
+{% endmacro %}
 
-{% component post.pagination(paginator: map) %}
+{% macro pagination(paginator) %}
         <ul class="pagination">
             {% if paginator.previous %}
                 <span class="page-item page-prev">
@@ -227,4 +184,4 @@
                 </span>
             {% endif %}
         </ul>
-{% endcomponent post.pagination %}
+{% endmacro %}

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
+{% import "macros/post.html" as post %}
 
 {% block main_content %}
-    {{<post.home_page section={section} />}}
+    {{ post.content(page, config) }}
 {% endblock main_content %}

@@ -1,80 +1,36 @@
 {% extends "base.html" %}
-
-{% component experience_card(card: map) %}
-<div class="experience_item">
-  <p class="header">
-    <span class="company">{{card.extra.company}}</span> /
-    <span class="role">{{card.extra.role}}</span>
-  </p>
-  <p class="sub_header">
-    <span class="time">{{card.extra.from}} - {{card.extra.to}},</span>
-    <span class="place">{{card.extra.place}}</span>
-  </p>
-  <span class="content">{{card.content | safe}}</span>
-</div>
-{% endcomponent experience_card %}
-
-{% component education_card(card: map) %}
-<div class="education_item">
-  <p class="header">
-    <span class="certificate">{{card.extra.certificate}}</span> /
-    <span class="school">{{card.extra.school}}</span>
-  </p>
-  <p class="sub_header">
-    <span class="time">{{card.extra.from}} - {{card.extra.to}},</span>
-    <span class="place">{{card.extra.place}}</span>
-  </p>
-</div>
-{% endcomponent education_card %}
-
-{% component skills_card(card: map) %}
-<div class="skills_item">
-  <span class="content">{{card.content | safe}}</span>
-</div>
-{% endcomponent skills_card %}
-
-{% component activities_card(card: map) %}
-<div class="activities_item">
-  <p class="header">
-    <span class="org">{{card.extra.org}}</span> /
-    <span class="role">{{card.extra.role}}</span>
-  </p>
-  <p class="sub_header">
-    <span class="place">{{card.extra.place}}</span>
-  </p>
-  <span class="content">{{card.content | safe}}</span>
-</div>
-{% endcomponent activities_card %}
+{% import "macros/post.html" as post %}
+{% import "macros/about.html" as cards %}
 
 {% block main_content %}
 <link href="{{ get_url(path='about.css') }}" rel="stylesheet" />
-{{<post.home_page section={section} />}}
+{{ post.home_page(section) }}
 <main>
     <section class="experience_section">
         <h2 class="title">Professional Experience</h2>
         {%- for p in section.pages %}{% if p.extra.type == "Professional Experience" %}
-        {{<experience_card card={p} />}}
+        {{ cards.experience_card(p) }}
         {% endif %}{% endfor -%}
     </section>
     <hr />
     <section class="education_section">
         <h2 class="title">Education</h2>
-        {%- for p in section.pages[::-1] %}{% if p.extra.type == "Education" %}
-        {{<education_card card={p} />}}
+        {%- for p in section.pages | reverse %}{% if p.extra.type == "Education" %}
+        {{ cards.education_card(p) }}
         {% endif %}{% endfor -%}
     </section>
     <hr />
     <section class="skills_section">
         <h2 class="title">Skills</h2>
         {%- for p in section.pages %}{% if p.extra.type == "Skills" %}
-        {{<skills_card card={p} />}}
+        {{ cards.skills_card(p) }}
         {% endif %}{% endfor -%}
     </section>
     <hr />
     <section class="activities_section">
         <h2 class="title">Activities</h2>
         {%- for p in section.pages %}{% if p.extra.type == "Activities" %}
-        {{<activities_card card={p} />}}
+        {{ cards.activities_card(p) }}
         {% endif %}{% endfor -%}
     </section>
     <br />

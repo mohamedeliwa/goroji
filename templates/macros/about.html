@@ -1,0 +1,47 @@
+{# Resume cards for the About page. Each card is a page in content/about/. #}
+
+{% macro experience_card(card) %}
+<div class="experience_item">
+  <p class="header">
+    <span class="company">{{card.extra.company}}</span> /
+    <span class="role">{{card.extra.role}}</span>
+  </p>
+  <p class="sub_header">
+    <span class="time">{{card.extra.from}} - {{card.extra.to}},</span>
+    <span class="place">{{card.extra.place}}</span>
+  </p>
+  <span class="content">{{card.content | safe}}</span>
+</div>
+{% endmacro %}
+
+{% macro education_card(card) %}
+<div class="education_item">
+  <p class="header">
+    <span class="certificate">{{card.extra.certificate}}</span> /
+    <span class="school">{{card.extra.school}}</span>
+  </p>
+  <p class="sub_header">
+    <span class="time">{{card.extra.from}} - {{card.extra.to}},</span>
+    <span class="place">{{card.extra.place}}</span>
+  </p>
+</div>
+{% endmacro %}
+
+{% macro skills_card(card) %}
+<div class="skills_item">
+  <span class="content">{{card.content | safe}}</span>
+</div>
+{% endmacro %}
+
+{% macro activities_card(card) %}
+<div class="activities_item">
+  <p class="header">
+    <span class="org">{{card.extra.org}}</span> /
+    <span class="role">{{card.extra.role}}</span>
+  </p>
+  <p class="sub_header">
+    <span class="place">{{card.extra.place}}</span>
+  </p>
+  <span class="content">{{card.content | safe}}</span>
+</div>
+{% endmacro %}

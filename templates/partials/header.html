@@ -3,19 +3,20 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    {% if page?.extra?.meta %}
+    {% set meta = namespace(og_title=false, og_description=false, description=false) %}
+    {% if page.extra.meta %}
          <!-- the meta data config goes here  -->
          {% for data in page.extra.meta %}
              <meta
                  {% for key, value in data%}
                      {% if key == "property" and value == "og:title"%}
-                         {% set_global page_has_og_title = true -%}
+                         {% set meta.og_title = true -%}
                      {% endif %}
                      {% if key == "property" and value == "og:description"%}
-                         {% set_global page_has_og_description = true -%}
+                         {% set meta.og_description = true -%}
                      {% endif %}
                      {% if key == "name" and value == "description"%}
-                         {% set_global page_has_description = true -%}
+                         {% set meta.description = true -%}
                      {% endif %}
                      {{ key }}="{{ value }}"
                 {% endfor %}
@@ -24,61 +25,61 @@
     {% endif %}
 
     {# Site title #}
-    {% set current_path = current_path | default(value="/") %}
+    {% set current_path = current_path | default("/") %}
     {% if current_path == "/" %}
     <title>
-        {{ config.title | default(value="Home") }}
+        {{ config.title | default("Home") }}
     </title>
-    {% if not page_has_og_title %}
-        <meta property="og:title" content="{{ config.title | default(value="Home") }}" />
+    {% if not meta.og_title %}
+        <meta property="og:title" content="{{ config.title | default("Home") }}" />
     {% endif %}
 
     {% else %}
     <title>
-        {% if page?.title %} {{ page.title }}
-        {% elif section?.title %} {{ section.title }}
+        {% if page.title %} {{ page.title }}
+        {% elif section.title %} {{ section.title }}
         {% elif config.title %} {{ config.title }}
         {% else %} Post {% endif %}
     </title>
 
-        {% if not page_has_og_title %}
-            <meta property="og:title" content="{% if page?.title -%}{{ page.title }}{% elif section?.title %}{{ config.title }} | {{ section.title }}{% elif config.title -%}{{ config.title }}{% else -%}Post{% endif -%}" />
+        {% if not meta.og_title %}
+            <meta property="og:title" content="{% if page.title -%}{{ page.title }}{% elif section.title %}{{ config.title }} | {{ section.title }}{% elif config.title -%}{{ config.title }}{% else -%}Post{% endif -%}" />
         {% endif %}
      {% endif %}
 
-     {% if not page_has_og_description %}
-         {% if page?.description %}
+     {% if not meta.og_description %}
+         {% if page.description %}
              <meta property="og:description" content="{{ page.description }}" />
-         {% elif section?.description %}
+         {% elif section.description %}
              <meta property="og:description" content="{{ section.description }}" />
          {% elif config.description %}
              <meta property="og:description" content="{{ config.description }}" />
          {% endif %}
      {% endif %}
 
-     {% if not page_has_description %}
-         {% if page?.description %}
+     {% if not meta.description %}
+         {% if page.description %}
              <meta name="description" content="{{ page.description }}" />
-         {% elif section?.description %}
+         {% elif section.description %}
              <meta name="description" content="{{ section.description }}" />
          {% elif config.description %}
              <meta name="description" content="{{ config.description }}" />
          {% endif %}
     {% endif %}
 
-    {% if config.extra?.og_image %}
+    {% if config.extra.og_image %}
         <meta name="image" content={{ config.base_url }}{{ config.extra.og_image }}>
         <meta property="og:image" content={{ config.base_url }}{{ config.extra.og_image }}>
         <meta name="twitter:image" content={{ config.base_url }}{{ config.extra.og_image }}>
     {% endif %}
 
     {# Favicon #}
-    {% if config.extra?.favicon %}
+    {% if config.extra.favicon %}
         <link rel="icon" type="image/svg+xml" href="{{ config.extra.favicon }}" />
     {% endif %}
 
     {# Font from cdn or disk #}
-    {% if config.extra?.use_cdn %}
+    {% if config.extra.use_cdn %}
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jetbrains-mono@1.0.6/css/jetbrains-mono.min.css">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@4.5.8/index.min.css">
     {% else %}
@@ -86,43 +87,43 @@
     {% endif %}
 
     {# Analytics #}
-    {% if config.extra?.analytics?.enabled %}
-        {% if config.extra.analytics?.umami?.website_id %}
+    {% if config.extra.analytics.enabled %}
+        {% if config.extra.analytics.umami.website_id %}
             {% set website_id = config.extra.analytics.umami.website_id %}
-            {% set host_url = config.extra.analytics.umami.host_url | default(value="https://analytics.eu.umami.is") %}
+            {% set host_url = config.extra.analytics.umami.host_url | default("https://analytics.eu.umami.is") %}
 
             <script async src="/js/imamu.js" data-website-id="{{ website_id }}" data-host-url="{{ host_url }}"></script>
         {% endif %}
 
-        {% if config.extra.analytics?.goatcounter?.user %}
+        {% if config.extra.analytics.goatcounter.user %}
             {% set user = config.extra.analytics.goatcounter.user %}
-            {% set host = config.extra.analytics.goatcounter.host | default(value="goatcounter.com") %}
+            {% set host = config.extra.analytics.goatcounter.host | default("goatcounter.com") %}
 
             <script data-goatcounter="https://{{ user }}.{{ host }}/count" async src="{{ get_url(path="js/count.js") }}"></script>
             <noscript>
                 {# EasyList blocks '.com/count?', so we have to use '.com//count' #}
-                <img src="https://{{ user }}.{{ host }}//count?p={{ current_path }}&t={{ page?.title or config.title }}">
+                <img src="https://{{ user }}.{{ host }}//count?p={{ current_path }}&t={{ page.title or config.title }}">
             </noscript>
         {% endif %}
     {% endif %}
 
     {# Fancy Codeblock #}
-    {% if config.extra?.fancy_code %}
+    {% if config.extra.fancy_code %}
         <script src={{ get_url(path="js/codeblock.js") }}></script>
     {% endif %}
 
     {# Table of contents #}
-    {% if config.extra?.toc %}
+    {% if config.extra.toc %}
         <script src={{ get_url(path="js/toc.js") }}></script>
     {% endif %}
 
     {# Dynamic Note #}
-    {% if config.extra?.dynamic_note %}
+    {% if config.extra.dynamic_note %}
         <script src={{ get_url(path="js/note.js") }}></script>
     {% endif %}
 
-    {% if config.extra?.mathjax %}
-        {% if config.extra?.mathjax_dollar_inline_enable %}
+    {% if config.extra.mathjax %}
+        {% if config.extra.mathjax_dollar_inline_enable %}
             <script>
             MathJax = {
               tex: {
@@ -140,7 +141,7 @@
     <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path="atom.xml", trailing_slash=false) }}">
 
 
-    {% set theme = config.extra?.theme or "toggle" %}
+    {% set theme = config.extra.theme or "toggle" %}
     {% if theme == "dark" %}
         <link rel="stylesheet" type="text/css" href="{{ get_url(path='theme/dark.css') }}" />
     {% elif theme == "light" %}
@@ -174,7 +175,7 @@
     <link rel="stylesheet" type="text/css" media="screen" href={{ get_url(path="main.css") }} />
     <link rel="stylesheet" type="text/css" media="screen" href={{ get_url(path="giallo.css") }} />
 
-    {% if config.extra?.stylesheets %}
+    {% if config.extra.stylesheets %}
         {% for stylesheet in config.extra.stylesheets %}
             <link rel="stylesheet" href="{{ get_url(path=stylesheet) }}">
         {% endfor %}

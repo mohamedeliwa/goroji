@@ -1,0 +1,18 @@
+[package]
+name = "goroji"
+version = "0.1.0"
+edition = "2024"
+description = "Builds the goroji.com static site from content/ into public/"
+publish = false
+
+[dependencies]
+giallo = { version = "0.6", features = ["dump"] }
+grass = "0.13"
+minijinja = { version = "3", features = ["serde"] }
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+serde = { version = "1", features = ["derive"] }
+slug = "0.1"
+toml = "1"
+
+[profile.release]
+opt-level = 3

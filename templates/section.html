@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "macros/post.html" as post %}
+
+{% block main_content %}
+    {% block title %}
+        {{ post.page_header(section.title) }}
+    {% endblock title %}
+
+    {% block post_list %}
+        <main class="list">
+            {{ post.list_posts(paginator.pages if paginator else section.pages) }}
+        </main>
+    {% endblock post_list %}
+
+    {% if paginator %}
+        {{ post.pagination(paginator) }}
+    {% endif %}
+{% endblock main_content %}

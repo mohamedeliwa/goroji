@@ -1,22 +1,10 @@
 # The URL the site will be built for
 base_url = "https://goroji.com/"
 
-# Whether to automatically compile all Sass files in the sass directory
-compile_sass = true
-
-# Whether to build a search index to be used later on by a JavaScript library
-build_search_index = true
-
 title = "Goroji"
-# Vendored copy of the original Apollo theme, ported to Zola 0.23 (see themes/apollo-classic)
-theme = "apollo-classic"
-taxonomies = [{ name = "tags" }]
 
-
-# Syntax highlighting (Zola 0.22+). base16-ocean-dark was Zola's default before 0.22;
-# it is no longer built in, so it is loaded from highlight_themes/.
-[markdown.highlighting]
-style = "inline"
+# Code highlighting. base16-ocean-dark is loaded from highlight_themes/.
+[highlighting]
 theme = "base16-ocean-dark"
 extra_themes = ["highlight_themes/base16-ocean-dark.json"]
 
@@ -48,4 +36,3 @@ enabled = true
 [extra.analytics.goatcounter]
 user = "goatcountereyesightgoroji" # Your GoatCounter code
 
-# See this for more options: https://github.com/not-matthias/apollo/blob/main/config.toml#L14
