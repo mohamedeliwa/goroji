@@ -101,46 +101,22 @@
 </main>
 {% endmacro %}
 
-{% macro cards_posts(pages) %}
-    <div class="cards">
-    {%- for page in pages %}
-        <div class="card">
-            {% if page.extra.local_image %}
-                <img class="card-image" alt={{ page.extra.local_image }} src="{{ get_url(path=page.extra.local_image) }}" />
-            {% elif page.extra.remote_image %}
-                <img class="card-image" alt={{ page.extra.remote_image }} src="{{ page.extra.remote_image }}" />
-            {% else %}
-                <div class="card-image-placeholder"></div>
-            {% endif %}
-
-            <div class="card-info">
-                <h1 class="card-title">
-                    {% if page.extra.link_to %}
-                    <a href={{ page.extra.link_to }}>{{page.title}}</a>
-                    {% else %}
-                    <a href={{ page.permalink }}>{{page.title}}</a>
-                    {% endif %}
-                </h1>
-
-                <div class="meta">
-                    {%- if page.date %}
-                        <time>{{ page.date | date(format="%Y-%m-%d") }}</time>
-                    {% endif -%}
-                    {% if page.draft %}
-                        <span class="draft-label">DRAFT</span>
-                    {% endif %}
-                </div>
-
-                <div class="card-description">
-                    {% if page.description %}
-                        {{ page.description }}
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-
-    {% endfor -%}
-    </div>
+{# One card on /projects: an optional picture, the title and description. It links to
+   `extra.link_to` when set, else to the project page. #}
+{% macro project_card(page) %}
+<a class="post-card project-card" href="{{ page.extra.link_to or page.permalink }}">
+    {%- if page.extra.local_image %}
+    <img class="project-card-image" alt="" src="{{ get_url(path=page.extra.local_image) }}" />
+    {%- elif page.extra.remote_image %}
+    <img class="project-card-image" alt="" src="{{ page.extra.remote_image }}" />
+    {%- endif %}
+    <span class="post-card-title">{{ page.title }}</span>
+    {%- if page.description %}
+    <span class="post-card-text">{{ page.description }}</span>
+    {%- endif %}
+    {%- if page.draft %}<span class="post-card-meta"><span class="draft-label">DRAFT</span></span>{% endif %}
+    <span class="post-card-more">View project →</span>
+</a>
 {% endmacro %}
 
 {% macro pagination(paginator) %}
