@@ -22,6 +22,7 @@ Preview your changes with `./serve.sh` (or `cargo run -- serve`) and open
 Contents:
 
 - [Post](#post)
+- [Series](#series)
 - [Project](#project)
 - [About page entries](#about-page-entries)
 - [A new page or section](#a-new-page-or-section)
@@ -69,6 +70,56 @@ are stored as a discussion in the repo's
 where you can reply, edit or delete them. The first comment on a post creates its discussion. To
 add comments to a page that isn't a post, set `comments = true` under its `[extra]`. The settings
 are in `config.toml` under `[extra.comments]`.
+
+## Series
+
+A series is a set of posts read in order, such as a tutorial in several parts. It shows up once
+in the posts list, labelled "Series · N parts", and links to a series page with an introduction
+and the list of parts. Each part shows "Part 2 of 5" under its title and links to the previous
+and next parts at the bottom.
+
+Make a folder in `content/posts/` with an `_index.md` for the series and one file per part:
+
+```
+content/posts/build-a-database/
+├── _index.md          /posts/build-a-database/
+├── 01_setup.md        /posts/build-a-database/01-setup/
+├── 02_storage.md
+└── 03_indexes/        a part with images, like any post
+    ├── index.md
+    └── btree.png
+```
+
+`_index.md`:
+
+```toml
++++
+title = "Build a database in Rust"
+description = "Shown in the posts list. One or two sentences about the whole series."
+series = true
++++
+
+The introduction, shown on the series page above the list of parts.
+```
+
+Each part is a normal post with a **`weight`**, which is its part number:
+
+```toml
++++
+title = "Setting up the project"
+description = "Part summary."
+date = "2027-01-10"
+weight = 1
++++
+```
+
+- Every part needs a `weight`; the build stops with an error naming the file if one is missing.
+  Parts are numbered in weight order, so weights 10, 20, 30 also work and leave room to insert
+  a part later.
+- Give each part a `date`. The series is placed in the posts list by the date of its newest
+  part, so publishing a new part moves the series back to the top.
+- Parts have everything posts have: table of contents, heading links, code highlighting and
+  comments. `draft = true` on a part leaves it out and renumbers the others.
 
 ## Project
 
@@ -283,11 +334,12 @@ Remove the line to publish it.
 | `description` | all | Summary on lists and cards, and the search-engine description |
 | `date` | posts | Publication date, `"YYYY-MM-DD"` |
 | `updated` | posts | Date of the last significant edit, `"YYYY-MM-DD"` |
-| `weight` | projects, about | Order on the page, lowest first |
+| `weight` | projects, about, series parts | Order on the page, lowest first; a series part's number |
 | `draft` | all | `true` leaves the file out of the site |
 | `template` | sections, pages | Template from `templates/` to render with |
 | `sort_by` | sections | `"date"` or `"weight"` |
 | `paginate_by` | sections | Number of pages per list page |
 | `insert_anchor_links` | sections | `"heading"` makes headings in its pages clickable links |
+| `series` | sections | `true` makes the folder a series of numbered parts |
 | `[extra]` | all | Anything else, read by the templates (see each content type above) |
 | `extra.comments` | pages | `false` hides comments on a post, `true` adds them to any other page |

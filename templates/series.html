@@ -1,0 +1,27 @@
+{# A series: its introduction, then its parts in order. Each part is a page in the folder. #}
+{% extends "base.html" %}
+{% import "macros/post.html" as post %}
+
+{% block main_content %}
+<main>
+    <article>
+        <section class="body">
+            {{ post.page_header(section.title) }}
+            <div class="meta">
+                Series · {{ section.pages | length }} part{% if section.pages | length != 1 %}s{% endif %}
+            </div>
+            {{ section.content | safe }}
+
+            <ol class="series-parts">
+                {%- for part in section.pages %}
+                <li>
+                    <span class="number">{{ part.series.part }}.</span>
+                    <a class="title" href="{{ part.permalink }}">{{ part.title }}</a>
+                    {% if part.date %}<time>{{ part.date | date(format="%Y-%m-%d") }}</time>{% endif %}
+                </li>
+                {%- endfor %}
+            </ol>
+        </section>
+    </article>
+</main>
+{% endblock main_content %}
