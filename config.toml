@@ -2,6 +2,8 @@
 base_url = "https://goroji.com/"
 
 title = "Goroji"
+# Shown as the author in the Atom feed (atom.xml).
+author = "Mohamed Eliwa"
 
 # Code highlighting. base16-ocean-dark is loaded from highlight_themes/.
 [highlighting]

@@ -13,6 +13,9 @@ pub struct Config {
     pub title: String,
     #[serde(default)]
     pub description: Option<String>,
+    /// The site author's name, used in the Atom feed.
+    #[serde(default)]
+    pub author: Option<String>,
     /// Free-form values for templates (menu, socials, analytics, ...).
     #[serde(default)]
     pub extra: toml::Table,

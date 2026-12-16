@@ -8,6 +8,7 @@
 mod assets;
 mod config;
 mod content;
+mod feed;
 mod highlight;
 mod markdown;
 mod render;
@@ -168,6 +169,13 @@ pub fn build(root: &Path, out: &Path, base_url: Option<&str>) -> Result<usize> {
         sitemap::sitemap(entries).as_bytes(),
     )?;
     assets::write(&out.join("robots.txt"), sitemap::robots(&config).as_bytes())?;
+    if let Some(posts) = site
+        .walk()
+        .into_iter()
+        .find(|s| s.relative_path == "posts/_index.md")
+    {
+        assets::write(&out.join("atom.xml"), feed::atom(&config, posts).as_bytes())?;
+    }
 
     assets::compile_sass(&root.join("sass"), out)?;
     assets::copy_dir(&root.join("static"), out)?;
