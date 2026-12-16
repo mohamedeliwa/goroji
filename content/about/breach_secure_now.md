@@ -22,4 +22,4 @@ employment_type="Full-time"
   authentication logic and UI components and fixing bugs and
   flaws in it.
 - **Reviewed** code added by other developers.
-- **Mentored** Junior developers.
+- **Mentored** junior developers.

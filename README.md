@@ -48,3 +48,6 @@ the phone can't connect, check that Windows Firewall allows Docker on your priva
 
 See [docs/adding-content.md](docs/adding-content.md) for how to add posts, projects, About page
 entries and new pages, with copy-paste front matter for each.
+
+The résumé at /about is also built into a PDF (`about/<name>-resume.pdf`) with Typst, from the
+same files; its layout is `templates/resume.typ`.

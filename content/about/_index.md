@@ -1,10 +1,17 @@
 +++
-title = "About me"
+title = "Résumé"
 description = "Explore my resume, skills, and experience. Connect for collaboration and opportunities."
 template = "about.html"
 sort_by = "weight"
 # The pages in this folder are resume entries shown on /about, not standalone pages.
 render_pages = false
+
+[extra]
+# Shown at the top of the page and the PDF.
+name = "Mohamed Eliwa"
+headline = "Senior Full-Stack Engineer · Rust & TypeScript"
+# The PDF's short introduction. Leave it out to use the first paragraph below.
+summary = "Doctor turned software engineer with five years of full-stack web development in TypeScript, JavaScript and Rust, for local and international companies. Open-source contributor to Cosdata, a Rust vector database."
 +++
 
 I’m a doctor who transitioned into software engineering, with five years of experience in full-stack web development using TypeScript, JavaScript, and Rust.

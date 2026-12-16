@@ -1,59 +1,165 @@
-$faded-color: rgb(145, 143, 143);
+// The résumé page (/about). Uses the theme's colors so it follows the light/dark toggle.
 
-.education_section,
-.activities_section,
-.experience_section,
-.experience_section,
-.skills_section {
-  .content {
-    padding: 0;
-    font-size: 15px;
-  }
-  .sub_header {
-    margin: 0;
-    .time {
-      color: $faded-color;
-      font-size: 15px;
-    }
-    .place {
-      color: $faded-color;
-      font-size: 15px;
-    }
-  }
-}
+.resume {
+  --resume-accent: #c62828;
+  --resume-rule: var(--bg-2);
+  margin-bottom: 6rem;
 
-.education_section {
-  .education_item {
-    margin: 30px auto;
-    .header {
-      margin: 0 auto;
-      .certificate {
-        font-weight: bold;
+  // The theme puts `#` before headings; this page's headings are styled instead.
+  h1::before,
+  h2::before {
+    content: none;
+  }
+
+  .resume-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--resume-rule);
+
+    .page-header {
+      margin-bottom: 0.4rem;
+      font-weight: normal;
+    }
+    .headline {
+      margin: 0;
+      color: var(--text-1);
+    }
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+      margin: 0.6rem 0 0;
+      font-size: 0.9em;
+    }
+  }
+
+  a.download {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.2rem;
+    border-radius: 6px;
+    background: var(--resume-accent);
+    color: #fff;
+    font-weight: bold;
+    font-size: 0.9em;
+    text-decoration: none;
+    border: none;
+    &:hover {
+      background: #a31f1f;
+      color: #fff;
+    }
+  }
+
+  .intro {
+    margin-top: 1.75rem;
+  }
+
+  .resume-label {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 3.5rem 0 0.5rem;
+    font-family: var(--text-font);
+    font-size: 0.8em;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--resume-accent);
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--resume-rule);
+    }
+  }
+
+  .entry {
+    padding: 1.4rem 0;
+    border-bottom: 1px dashed var(--resume-rule);
+    &:last-of-type {
+      border-bottom: none;
+    }
+    &.compact {
+      padding: 0.9rem 0;
+      border-bottom: none;
+    }
+  }
+
+  .entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+  }
+  .entry-title {
+    font-family: var(--header-font);
+    font-size: 1.3em;
+    font-weight: bold;
+  }
+  .entry-strong {
+    font-weight: bold;
+  }
+  .entry-sub {
+    color: var(--text-1);
+  }
+  .entry-meta {
+    text-align: right;
+    font-size: 0.85em;
+    color: var(--text-1);
+  }
+  .entry-body {
+    ul {
+      margin: 0.75rem 0 0;
+      padding-left: 1.25rem;
+    }
+    li {
+      margin-top: 0.25rem;
+    }
+    p {
+      margin: 0.3rem 0 0;
+    }
+    > :empty {
+      display: none;
+    }
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 0.6rem 1.25rem;
+    margin: 1rem 0 0;
+    dt {
+      color: var(--text-1);
+    }
+    dd {
+      margin: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .entry-meta {
+      text-align: left;
+    }
+    .skills {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0 0;
+      dd {
+        margin-bottom: 0.6rem;
       }
     }
   }
 }
 
-.experience_section {
-  .experience_item {
-    margin: 30px auto;
-    .header {
-      margin: 0 auto;
-      .company {
-        font-weight: bold;
-      }
-    }
-  }
-}
-
-.activities_section {
-  .activities_item {
-    margin: 30px auto;
-    .header {
-      margin: 0 auto;
-      .org {
-        font-weight: bold;
-      }
+:root.dark .resume {
+  --resume-accent: #ef5350;
+  a.download {
+    background: #c62828;
+    &:hover {
+      background: #a31f1f;
     }
   }
 }

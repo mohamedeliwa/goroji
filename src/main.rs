@@ -11,6 +11,7 @@ mod content;
 mod highlight;
 mod markdown;
 mod render;
+mod resume;
 mod serve;
 mod sitemap;
 
@@ -116,6 +117,7 @@ pub fn build(root: &Path, out: &Path, base_url: Option<&str>) -> Result<usize> {
 
     let mut site = content::load(&root.join("content"), &config.base_url)?;
     render_markdown(&mut site, &highlighter)?;
+    let pdfs = resume::build(root, &mut site, &config)?;
 
     let renderer = Renderer::new(&root.join("templates"), &config)?;
 
@@ -156,6 +158,9 @@ pub fn build(root: &Path, out: &Path, base_url: Option<&str>) -> Result<usize> {
             let dest = section_out.join(asset.file_name().unwrap_or_default());
             assets::write(&dest, &std::fs::read(asset)?)?;
         }
+    }
+    for pdf in &pdfs {
+        assets::write(&out.join(pdf.path.trim_start_matches('/')), &pdf.bytes)?;
     }
     assets::write(&out.join("404.html"), renderer.not_found()?.as_bytes())?;
     assets::write(
