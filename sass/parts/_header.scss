@@ -53,8 +53,12 @@
     align-items: center;
     gap: 4px;
 
+    // As in the design: 16px labels in a slim pill (phones get larger rows below).
+    font-size: 16px;
+
     > a {
-        padding: 0.45em 0.8em;
+        padding: 8px 14px;
+        line-height: 1.5;
         border-radius: 999px;
         &:hover {
             color: var(--nav-pill-text);
@@ -76,8 +80,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
     border: none;
     border-radius: 999px;
     background-color: var(--nav-button-bg);
@@ -120,6 +124,14 @@
     .nav-js {
         .nav-menu-button {
             display: inline-flex;
+        }
+        // Finger-sized buttons and menu rows on phones.
+        .nav-button {
+            width: 44px;
+            height: 44px;
+        }
+        .site-menu {
+            font-size: 18px;
         }
         .site-nav {
             gap: 8px;
