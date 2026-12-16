@@ -11,8 +11,8 @@ theme = "base16-ocean-dark"
 extra_themes = ["highlight_themes/base16-ocean-dark.json"]
 
 [extra]
-favicon = "/latex.svg"
-og_image = "latex.svg"
+favicon = "/favicon.svg"
+og_image = "og-image.png"
 # Put all your custom variables here
 # Sets the color theme for the blog.
 theme = "toggle"

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The sun setting on the line: dusk in light browsers, paper in dark ones. -->
+  <style>
+    .sky { fill: #1f1b18 }
+    .line { fill: #f4efe6 }
+    @media (prefers-color-scheme: dark) {
+      .sky { fill: #f4efe6 }
+      .line { fill: #2b2622 }
+    }
+  </style>
+  <clipPath id="tile"><rect width="64" height="64" rx="18"/></clipPath>
+  <g clip-path="url(#tile)">
+    <rect class="sky" width="64" height="64"/>
+    <circle cx="32" cy="38" r="13" fill="#e5533d"/>
+    <rect class="sky" y="38" width="64" height="26"/>
+    <rect class="line" x="10" y="37" width="44" height="2.5" rx="1.25"/>
+    <rect x="24" y="45" width="16" height="2.5" rx="1.25" fill="#e5533d" fill-opacity="0.6"/>
+    <rect x="28" y="51" width="8" height="2.5" rx="1.25" fill="#e5533d" fill-opacity="0.35"/>
+  </g>
+</svg>
