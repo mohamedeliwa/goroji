@@ -46,7 +46,8 @@
             <a href="{{ projects.permalink }}">All projects →</a>
         </div>
         <div class="post-cards">
-            {%- for p in projects.pages %}
+            {#- The first four; "All projects" has the rest. #}
+            {%- for p in projects.pages[:4] %}
             {{ post.project_card(p) }}
             {%- endfor %}
         </div>
