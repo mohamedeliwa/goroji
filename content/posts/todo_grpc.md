@@ -270,11 +270,3 @@ node client.js "Buy some books"
 ```
 
 That’s it! Thanks for reading!
-
-<br />
-<br />
-<br />
-<br />
-<br />
-<br />
-

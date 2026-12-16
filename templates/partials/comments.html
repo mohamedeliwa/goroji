@@ -8,7 +8,7 @@
 {% set giscus = config.extra.comments %}
 {% if giscus.enabled and giscus.category_id and page
       and (page.extra.comments == true or (page.path is startingwith("/posts/") and page.extra.comments != false)) %}
-<section class="comments" style="margin-top: 2rem;">
+<section class="comments" style="margin: 2rem 0 8rem;">
     <div class="giscus"></div>
     <script>
         (function () {

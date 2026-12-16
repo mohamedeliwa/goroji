@@ -32,10 +32,3 @@ date = "2025-03-30"
 At <strong>FortifyMD</strong>, we believe the best way to improve as doctors is by sharing what we know. The more we help each other, the better care we can provide. Explore the guides, and <a href="https://fortifymd.org/contact" target="_blank">start contributing</a> to the community!
 
 That’s it! Thanks for reading!
-
-<br />
-<br />
-<br />
-<br />
-<br />
-<br />
