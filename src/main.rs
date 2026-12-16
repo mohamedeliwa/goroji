@@ -119,7 +119,7 @@ pub fn build(root: &Path, out: &Path, base_url: Option<&str>) -> Result<usize> {
     render_markdown(&mut site, &highlighter)?;
     let pdfs = resume::build(root, &mut site, &config)?;
 
-    let renderer = Renderer::new(&root.join("templates"), &config)?;
+    let renderer = Renderer::new(&root.join("templates"), &config, &site)?;
 
     if out.exists() {
         std::fs::remove_dir_all(out).map_err(|e| format!("clearing {}: {e}", out.display()))?;

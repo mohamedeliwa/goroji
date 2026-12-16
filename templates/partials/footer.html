@@ -1,0 +1,11 @@
+{#- Site footer: the email address, then the other social links. -#}
+<footer class="site-footer">
+    {%- for social in config.extra.socials or [] %}{% if social.url is startingwith("mailto:") %}
+    <span>Say hi: <a href="{{ social.url }}">{{ social.url[7:] }}</a></span>
+    {%- endif %}{% endfor %}
+    <span class="footer-links">
+        {%- for social in config.extra.socials or [] %}{% if not social.url is startingwith("mailto:") %}
+        <a rel="me" href="{{ social.url }}" target="_blank">{{ social.name }}</a>
+        {%- endif %}{% endfor %}
+    </span>
+</footer>

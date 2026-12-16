@@ -1,5 +1,5 @@
-- [ ] add resume pdf download feature
+- [x] add resume pdf download feature
 - [x] add post serieses feature
-- [ ] rewrite / redesign the home page
-- [ ] rewrite / redesign the resume page
-- [ ] redesign the nav bar
+- [x] rewrite / redesign the home page
+- [x] rewrite / redesign the resume page
+- [x] redesign the nav bar

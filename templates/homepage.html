@@ -1,6 +1,59 @@
 {% extends "base.html" %}
-{% import "macros/post.html" as post %}
 
+{#- The home page: an intro built from the About section's name and headline and this
+    section's text, then the latest posts and the projects. -#}
 {% block main_content %}
-    {{ post.home_page(section) }}
+<link href="{{ get_url(path='home.css') }}" rel="stylesheet" />
+{%- set about = get_section(path="about/_index.md") %}
+{%- set posts = get_section(path="posts/_index.md") %}
+{%- set projects = get_section(path="projects/_index.md") %}
+<main class="home">
+    <section class="hero">
+        {% if section.extra.greeting %}<p class="greeting">{{ section.extra.greeting }}</p>{% endif %}
+        <h1 class="hero-name">{{ about.extra.name or config.title }}<span class="primary-color">.</span></h1>
+        {% if about.extra.headline %}<p class="hero-headline">{{ about.extra.headline }}</p>{% endif %}
+        <div class="hero-intro">{{ section.content | safe }}</div>
+        <div class="hero-actions">
+            <a class="button button-primary" href="{{ posts.permalink }}">Read the posts</a>
+            <a class="button button-secondary" href="{{ about.permalink }}">Résumé</a>
+        </div>
+    </section>
+
+    {% if posts.pages %}
+    <section class="home-section">
+        <div class="home-section-head">
+            <h2>Latest posts</h2>
+            <a href="{{ posts.permalink }}">All posts →</a>
+        </div>
+        {%- for p in posts.pages[:3] %}
+        <article class="home-post">
+            {% if p.date %}<time datetime="{{ p.date }}">{{ p.date | date(format="%Y-%m-%d") }}</time>{% else %}<span></span>{% endif %}
+            <div>
+                <a class="home-post-title" href="{{ p.permalink }}">{{ p.title }}</a>
+                {%- if p.series_parts %} <span class="series-label">Series · {{ p.series_parts }} part{% if p.series_parts != 1 %}s{% endif %}</span>{% endif %}
+                {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+            </div>
+        </article>
+        {%- endfor %}
+    </section>
+    {% endif %}
+
+    {% if projects.pages %}
+    <section class="home-section">
+        <div class="home-section-head">
+            <h2>Projects</h2>
+            <a href="{{ projects.permalink }}">All projects →</a>
+        </div>
+        <div class="home-projects">
+            {%- for p in projects.pages %}
+            <a class="home-project" href="{{ p.extra.link_to or p.permalink }}">
+                <span class="home-project-title">{{ p.title }}</span>
+                {% if p.description %}<span class="home-project-text">{{ p.description }}</span>{% endif %}
+                <span class="home-project-more">View project →</span>
+            </a>
+            {%- endfor %}
+        </div>
+    </section>
+    {% endif %}
+</main>
 {% endblock main_content %}
