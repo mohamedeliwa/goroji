@@ -295,6 +295,44 @@ place = "Benha University, Egypt"
 One or two sentences about what you did.
 ```
 
+### Projects
+
+Shown after Experience, on the page and in the PDF. The name links to `url`; `tech` sits on the
+right.
+
+```toml
++++
+title = ""
+weight = 0
+
+[extra]
+type = "Projects"
+name = "bitcask"
+tech = "Rust"
+url = "https://github.com/mohamedeliwa/bitcask"
++++
+
+One sentence about what it is.
+```
+
+### Your private copy of the PDF
+
+The PDF on the site shows only the contact details the site shows. For applications, make a copy
+with your personal email, phone and city:
+
+1. Put them in `private/contact.toml` (git ignores the `private/` folder, so it never leaves your
+   computer). Leave a line out to drop it.
+
+   ```toml
+   email = "you@example.com"
+   phone = "+20 100 000 0000"
+   location = "Cairo, Egypt"
+   ```
+
+2. Run `./private-resume.sh`. The PDF is written to `private/`, next to that file.
+
+Build it again after you change the résumé.
+
 ### The PDF's look
 
 The PDF's layout is `templates/resume.typ`, a [Typst](https://typst.app/docs/) file; it gets the

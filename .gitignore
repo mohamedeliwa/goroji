@@ -1,3 +1,6 @@
 public/
 public.building/
 target/
+
+# Private résumé details and the PDF built from them (./private-resume.sh); never committed.
+private/

@@ -33,6 +33,14 @@
     {{ resume.experience(p) }}
     {%- endif %}{% endfor %}
 
+    {%- set projects = section.pages | selectattr("extra.type", "equalto", "Projects") | list %}
+    {%- if projects %}
+    {{ resume.label("Projects") }}
+    {%- for p in projects %}
+    {{ resume.project(p) }}
+    {%- endfor %}
+    {%- endif %}
+
     {{ resume.label("Skills") }}
     <dl class="skills">
         {%- for p in section.pages %}{% if p.extra.type == "Skills" %}

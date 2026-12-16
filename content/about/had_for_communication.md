@@ -2,26 +2,29 @@
 title = ""
 subtitle = ""
 description = ""
-weight = 0
+weight=1
 
 [extra]
 type="Professional Experience"
 company="HAD For Communications & IT"
 role="Senior Full-Stack Engineer"
 from="March 2024"
-to="Current"
+to="May 2026"
 place="KSA, Remote"
 employment_type="Contract"
 +++
 
-- Developed new UI components and backend services.
-- Designed and improved **PostgreSQL tables’ structure**, which led to less
-  storage, easier logic, and fewer computations.
-- Fixed bugs and flaws in the existing code.
-- Enhanced **performance** and state management of the app.
-- Enhanced the **security** of the app by working on the
-  authentication logic and UI components and fixing bugs and
-  flaws in it.
-- Built **Docker** images and used **Docker Compose** for multi-container environments.
-- Implemented **CI/CD** workflows and configured **load balancers** and **firewalls**.
-- Conducted **code reviews** and **mentored** junior developers.
+- Built the back ends of three **Saudi government platforms**, all of which **passed security
+  audits** by government authorities and independent security firms.
+- <a href="https://play.google.com/store/apps/details?id=com.moathemam" target="_blank">**Imamz**</a>:
+  the official app of the General Presidency for Religious Affairs, with imam and muezzin
+  schedules, the adhan and a sermon archive (10K+ downloads).
+- <a href="https://almustashar.ksaa.gov.sa/" target="_blank">**Al-Mustashar**</a>: the King Salman
+  Global Academy for Arabic Language’s platform that routes language questions to specialists and
+  publishes their answers (12,000+ consultations).
+- **National Transport Safety Center**: an internal system deployed **on-premises**.
+- Built each on **NestJS**, **PostgreSQL** and **S3** storage, shipped as **Docker** containers
+  behind **Traefik**, with **Watchtower** for automatic updates, on Oracle Cloud servers.
+- Redesigned **PostgreSQL schemas**, hardened **authentication**, and set up **CI/CD**, load
+  balancers and firewalls.
+- Led **code reviews** and **mentored** junior developers.

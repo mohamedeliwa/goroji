@@ -11,13 +11,15 @@ render_pages = false
 name = "Mohamed Eliwa"
 headline = "Senior Full-Stack Engineer · Rust & TypeScript"
 # The PDF's short introduction. Leave it out to use the first paragraph below.
-summary = "Doctor turned software engineer with five years of full-stack web development in TypeScript, JavaScript and Rust, for local and international companies. Open-source contributor to Cosdata, a Rust vector database."
+summary = "Senior full-stack engineer with six years of experience building web products in TypeScript and Rust for companies in Saudi Arabia, Qatar and the USA, including the back ends of three Saudi government platforms that passed security audits. Built ViaBook, a multi-tenant booking platform, end to end, from the PostgreSQL schema to CI/CD and cloud infrastructure. Open-source contributor to Cosdata, a vector database written in Rust. A physician specialising in respiratory medicine, with first-hand insight into healthcare."
 +++
 
-I’m a doctor who transitioned into software engineering, with five years of experience in full-stack web development using TypeScript, JavaScript, and Rust.
+I’m a senior full-stack engineer with six years of experience building web products in TypeScript and Rust, for companies in Saudi Arabia, Qatar and the USA.
 
-I’ve had the opportunity to work with both local and international companies, delivering  impactful and innovative solutions.
+At HAD For Communications & IT I built the back ends of three Saudi government platforms, among them the General Presidency for Religious Affairs’ Imamz app and the King Salman Global Academy for Arabic Language’s Al-Mustashar, each of which passed security audits by government authorities and independent security firms.
 
-Currently, I’m a Senior Full-Stack Engineer at HAD For Communications & IT, with a focus on backend development.
+At <a href="https://viabook.io/" target="_blank">ViaBook</a> I built a multi-tenant booking platform end to end, from the PostgreSQL schema and NestJS API to the React dashboard, CI/CD and cloud infrastructure.
 
-I also contribute to open-source Rust projects, such as <a href="https://www.cosdata.io/" target="_blank">Cosdata</a>, where I’m advancing my expertise in low-level software development.
+I also contribute to <a href="https://www.cosdata.io/" target="_blank">Cosdata</a>, an open-source vector database written in Rust, and I’m steadily growing towards systems programming.
+
+Before software, I trained as a doctor, and I’m now specialising in respiratory medicine, so I bring a first-hand view of healthcare to the products I build.

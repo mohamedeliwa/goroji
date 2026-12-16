@@ -65,14 +65,17 @@
 
 #let dates(e) = text(fill: rgb("#444444"), e.dates)
 
-#let experience(e) = block(inset: (top: 8 * px, bottom: 6 * px), breakable: false, width: 100%, {
-  grid(
-    columns: (1fr, auto),
-    column-gutter: 16 * px,
-    { strong(e.title); if e.subtitle != "" [, #e.subtitle] },
-    dates(e),
-  )
-  if e.place != "" { text(size: 13 * px, fill: rgb("#555555"), e.place) }
+// A job may run onto the next page between its bullets; its title line stays with the first one.
+#let experience(e) = block(inset: (top: 8 * px, bottom: 6 * px), width: 100%, {
+  block(sticky: true, {
+    grid(
+      columns: (1fr, auto),
+      column-gutter: 16 * px,
+      { strong(e.title); if e.subtitle != "" [, #e.subtitle] },
+      dates(e),
+    )
+    if e.place != "" { text(size: 13 * px, fill: rgb("#555555"), e.place) }
+  })
   body(e.body)
 })
 
@@ -85,6 +88,17 @@
   },
   dates(e),
 ))
+
+// A project: its name (linked), the language on the right, one line about it.
+#let project(e) = block(inset: (y: 6 * px), breakable: false, width: 100%, {
+  grid(
+    columns: (1fr, auto),
+    column-gutter: 16 * px,
+    if e.url != "" { link(e.url, strong(e.title)) } else { strong(e.title) },
+    dates(e),
+  )
+  body(e.body, gap: 2 * px)
+})
 
 #let activity(e) = block(inset: (y: 6 * px), breakable: false, width: 100%, {
   grid(
@@ -104,7 +118,8 @@
     block(above: 2 * px, text(size: 16 * px, fill: rgb("#333333"), data.headline))
   }
   block(above: 8 * px, text(size: 13 * px, fill: rgb("#333333"),
-    data.contact.map(c => link(c.url, c.label)).join(h(18 * px))))
+    // Each item stays whole; the line breaks between items.
+    data.contact.map(c => box(if c.url == "" { c.label } else { link(c.url, c.label) })).join(h(18 * px))))
 })
 
 #if data.summary.len() > 0 { body(data.summary, gap: 14 * px) }
@@ -114,10 +129,15 @@
   for e in data.experience { experience(e) }
 }
 
+#if data.projects.len() > 0 {
+  label("Projects")
+  for e in data.projects { project(e) }
+}
+
 #if data.skills.len() > 0 {
   label("Skills", below: 8 * px)
   block(breakable: false, grid(
-    columns: (110 * px, 1fr),
+    columns: (124 * px, 1fr),
     column-gutter: 16 * px,
     row-gutter: 4 * px,
     ..data.skills.map(s => (text(weight: "semibold", s.group), s.items)).flatten(),

@@ -5,6 +5,8 @@ description = ""
 weight = 1
 
 [extra]
+# On the website only; left out of the PDF.
+pdf = false
 type="Activities"
 org="Benha Charitable Pharmacy (BCP)"
 role="Member"
