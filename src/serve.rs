@@ -2,7 +2,9 @@
 //!
 //! Uses only the standard library. Changes are found by checking file timestamps every
 //! 300 ms, which also works inside Docker, where file-change events from a Windows host
-//! don't arrive. Open pages reload themselves by polling `/__reload` for the build number.
+//! don't arrive. Open pages reload themselves: they ask `/__reload?since=N`, and the server
+//! holds that request open until the build number differs from N (or 25 s pass), so there is
+//! only one waiting request per page instead of a steady stream.
 
 use std::io::{BufRead, BufReader, Write};
 use std::net::{TcpListener, TcpStream};
@@ -22,9 +24,13 @@ const WATCHED: [&str; 6] = [
     "config.toml",
 ];
 
-const RELOAD_SCRIPT: &str = "<script>(function(){var v=null;setInterval(function(){\
-fetch('/__reload').then(function(r){return r.text()}).then(function(t){\
-if(v!==null&&t!==v)location.reload();v=t}).catch(function(){})},500)})();</script>";
+const RELOAD_SCRIPT: &str = "<script>(function(){var v=null;function wait(){\
+fetch('/__reload'+(v===null?'':'?since='+v)).then(function(r){return r.text()}).then(function(t){\
+if(v!==null&&t!==v){location.reload();return}v=t;wait()}).catch(function(){setTimeout(wait,2000)})}\
+wait()})();</script>";
+
+/// How long a `/__reload` request waits for a new build before answering anyway.
+const RELOAD_WAIT: Duration = Duration::from_secs(25);
 
 pub fn serve(root: &Path, out: &Path, bind: &str, port: u16) -> Result<()> {
     let base_url = format!("http://127.0.0.1:{port}");
@@ -129,6 +135,14 @@ fn handle(mut stream: TcpStream, out: &Path, build_number: &AtomicU64) -> Result
     }
     let path = target.split(['?', '#']).next().unwrap_or("/");
     if path == "/__reload" {
+        // `?since=N`: wait until the build number is no longer N.
+        let since: Option<u64> = target
+            .split_once("since=")
+            .and_then(|(_, n)| n.split('&').next()?.parse().ok());
+        let deadline = Instant::now() + RELOAD_WAIT;
+        while since == Some(build_number.load(Ordering::SeqCst)) && Instant::now() < deadline {
+            std::thread::sleep(Duration::from_millis(200));
+        }
         let n = build_number.load(Ordering::SeqCst).to_string();
         return respond(&mut stream, "200 OK", "text/plain", n.as_bytes(), method);
     }
