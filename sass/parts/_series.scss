@@ -1,0 +1,78 @@
+// Post series: the label in the posts list, the "Part N of M" line on a part, the
+// previous/next links under a part, and the list of parts on the series page.
+
+.series-label {
+  color: var(--hover-color);
+  background-color: var(--primary-color);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.8em;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+
+.series-part {
+  margin-top: 0.5em;
+
+  a {
+    border-bottom: 2px solid var(--primary-color);
+  }
+}
+
+.series-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+
+  a {
+    display: block;
+    max-width: 48%;
+    color: var(--text-0);
+  }
+
+  .next {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  small {
+    display: block;
+    color: #999;
+  }
+
+  @media (max-width: 600px) {
+    a {
+      max-width: 100%;
+    }
+  }
+}
+
+.series-parts {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 2rem;
+
+  li {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .number {
+    color: var(--primary-color);
+    min-width: 2.5em;
+    font-weight: bold;
+  }
+
+  time {
+    margin-left: auto;
+    color: #999;
+    white-space: nowrap;
+  }
+}

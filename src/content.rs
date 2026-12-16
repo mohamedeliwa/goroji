@@ -4,6 +4,9 @@
 //! - a folder with an `_index.md` is a section; its URL is the folder path;
 //! - any other `.md` file is a page; its URL is `<section>/<slug of file name>/`;
 //! - other files are assets, copied next to the section's output.
+//!
+//! A section whose `_index.md` sets `series = true` is a series: its pages are numbered parts
+//! (ordered by `weight`), and its parent lists the whole series as a single entry.
 
 use std::path::{Path, PathBuf};
 
@@ -29,6 +32,31 @@ pub struct FrontMatter {
     pub insert_anchor_links: Option<String>,
     /// `false` keeps the section's pages out of the output (they are data for the section).
     pub render_pages: Option<bool>,
+    /// Makes the section a series of numbered parts.
+    pub series: bool,
+}
+
+/// A link to another page, for previous/next navigation.
+#[derive(Debug, Clone, Serialize)]
+pub struct Link {
+    pub title: String,
+    pub permalink: String,
+    pub part: usize,
+}
+
+/// Where a page sits in its series.
+#[derive(Debug, Clone, Serialize)]
+pub struct SeriesPart {
+    /// Title of the series.
+    pub title: String,
+    /// Permalink of the series page.
+    pub permalink: String,
+    /// 1-based part number.
+    pub part: usize,
+    /// Number of parts in the series.
+    pub total: usize,
+    pub previous: Option<Link>,
+    pub next: Option<Link>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -70,6 +98,11 @@ pub struct Page {
     /// to the page folder).
     #[serde(skip)]
     pub assets: Vec<(PathBuf, PathBuf)>,
+    /// Set on the parts of a series.
+    pub series: Option<SeriesPart>,
+    /// Set on the entry that stands for a whole series in its parent's list: the number of
+    /// parts. Such an entry links to the series page and has no page of its own.
+    pub series_parts: Option<usize>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -101,15 +134,18 @@ pub struct Section {
     /// Files other than markdown in this folder, copied to the section's output folder.
     #[serde(skip)]
     pub assets: Vec<PathBuf>,
+    /// This section is a series (`series = true`).
+    pub is_series: bool,
 }
 
 impl Section {
-    /// Every page that gets its own output file: sorted and unsorted.
+    /// Every page that gets its own output file: sorted and unsorted, but not the entries that
+    /// stand for a series (the series is rendered as a section).
     pub fn rendered_pages(&self) -> impl Iterator<Item = &Page> {
         self.pages
             .iter()
             .chain(&self.unsorted_pages)
-            .filter(|_| self.render_pages)
+            .filter(|p| self.render_pages && p.series_parts.is_none())
     }
 
     pub fn all_pages_mut(&mut self) -> impl Iterator<Item = &mut Page> {
@@ -200,7 +236,10 @@ fn load_section(root: &Path, dir: &Path, base_url: &str) -> Result<Section> {
         permalink,
         title: front.title.clone().unwrap_or_default(),
         description: front.description.clone(),
-        template: front.template.clone(),
+        template: front
+            .template
+            .clone()
+            .or_else(|| front.series.then(|| "series.html".to_string())),
         extra: front.extra.clone(),
         raw_content: body,
         content: String::new(),
@@ -208,9 +247,14 @@ fn load_section(root: &Path, dir: &Path, base_url: &str) -> Result<Section> {
         unsorted_pages: Vec::new(),
         subsections: Vec::new(),
         paginate_by: front.paginate_by.filter(|n| *n > 0),
-        insert_anchor_links: front.insert_anchor_links.as_deref() == Some("heading"),
+        // Series parts are posts, so their headings get anchor links unless turned off.
+        insert_anchor_links: match front.insert_anchor_links.as_deref() {
+            Some(value) => value == "heading",
+            None => front.series,
+        },
         render_pages: front.render_pages.unwrap_or(true),
         assets: Vec::new(),
+        is_series: front.series,
     };
 
     let mut entries: Vec<_> = std::fs::read_dir(dir)?.collect::<std::io::Result<_>>()?;
@@ -220,7 +264,11 @@ fn load_section(root: &Path, dir: &Path, base_url: &str) -> Result<Section> {
         let p = entry.path();
         if p.is_dir() {
             if p.join("_index.md").exists() {
-                section.subsections.push(load_section(root, &p, base_url)?);
+                let sub = load_section(root, &p, base_url)?;
+                if sub.is_series {
+                    pages.push(series_entry(&sub, &p)?);
+                }
+                section.subsections.push(sub);
             } else if p.join("index.md").exists() {
                 // A page folder: the page plus its images and other files.
                 if let Some(mut page) = load_page(root, &p.join("index.md"), &path, base_url)? {
@@ -248,7 +296,12 @@ fn load_section(root: &Path, dir: &Path, base_url: &str) -> Result<Section> {
         }
     }
 
-    match front.sort_by.as_deref() {
+    // A series is ordered by part number (`weight`) unless it says otherwise.
+    let sort_by = front
+        .sort_by
+        .as_deref()
+        .or(front.series.then_some("weight"));
+    match sort_by {
         Some("date") => {
             let (mut sorted, unsorted): (Vec<_>, Vec<_>) =
                 pages.into_iter().partition(|p| p.date.is_some());
@@ -269,7 +322,79 @@ fn load_section(root: &Path, dir: &Path, base_url: &str) -> Result<Section> {
             section.pages = pages;
         }
     }
+    if section.is_series {
+        if let Some(part) = section.unsorted_pages.first() {
+            return Err(format!(
+                "{}: a series part needs a `weight` (its part number)",
+                part.relative_path
+            )
+            .into());
+        }
+        link_parts(&mut section);
+    }
     Ok(section)
+}
+
+/// Numbers the parts of a series and links each one to its neighbours.
+fn link_parts(section: &mut Section) {
+    let total = section.pages.len();
+    let links: Vec<Link> = section
+        .pages
+        .iter()
+        .enumerate()
+        .map(|(i, p)| Link {
+            title: p.title.clone(),
+            permalink: p.permalink.clone(),
+            part: i + 1,
+        })
+        .collect();
+    for (i, page) in section.pages.iter_mut().enumerate() {
+        page.series = Some(SeriesPart {
+            title: section.title.clone(),
+            permalink: section.permalink.clone(),
+            part: i + 1,
+            total,
+            previous: i.checked_sub(1).map(|j| links[j].clone()),
+            next: links.get(i + 1).cloned(),
+        });
+    }
+}
+
+/// The entry that stands for a whole series in its parent's list. It's dated by its newest
+/// part, so adding a part moves the series back to the top of a date-sorted list.
+fn series_entry(series: &Section, dir: &Path) -> Result<Page> {
+    let index = dir.join("_index.md");
+    let (front, _) = split_front_matter(&std::fs::read_to_string(&index)?)
+        .map_err(|e| format!("{}: {e}", index.display()))?;
+    Ok(Page {
+        relative_path: series.relative_path.clone(),
+        slug: series
+            .path
+            .trim_end_matches('/')
+            .rsplit('/')
+            .next()
+            .unwrap_or_default()
+            .to_string(),
+        path: series.path.clone(),
+        permalink: series.permalink.clone(),
+        title: series.title.clone(),
+        description: series.description.clone(),
+        date: series.pages.iter().filter_map(|p| p.date.clone()).max(),
+        updated: None,
+        weight: front.weight,
+        draft: false,
+        template: None,
+        extra: series.extra.clone(),
+        raw_content: String::new(),
+        content: String::new(),
+        summary: None,
+        toc: Vec::new(),
+        word_count: 0,
+        reading_time: 0,
+        assets: Vec::new(),
+        series: None,
+        series_parts: Some(series.pages.len()),
+    })
 }
 
 fn load_page(root: &Path, file: &Path, section_path: &str, base_url: &str) -> Result<Option<Page>> {
@@ -311,6 +436,8 @@ fn load_page(root: &Path, file: &Path, section_path: &str, base_url: &str) -> Re
         word_count: 0,
         reading_time: 0,
         assets: Vec::new(),
+        series: None,
+        series_parts: None,
     }))
 }
 
@@ -325,6 +452,117 @@ pub fn join_url(base_url: &str, path: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Writes `files` (path, contents) under a fresh temp folder and returns it.
+    fn content_tree(name: &str, files: &[(&str, &str)]) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("goroji-test-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        for (path, text) in files {
+            let file = dir.join(path);
+            std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+            std::fs::write(file, text).unwrap();
+        }
+        dir
+    }
+
+    fn series_site(test: &str, part_two_weight: &str) -> PathBuf {
+        content_tree(
+            test,
+            &[
+                ("_index.md", "+++\ntitle = \"Home\"\n+++\n"),
+                (
+                    "posts/_index.md",
+                    "+++\ntitle = \"Posts\"\nsort_by = \"date\"\n+++\n",
+                ),
+                (
+                    "posts/old.md",
+                    "+++\ntitle = \"Old post\"\ndate = \"2026-01-01\"\n+++\n",
+                ),
+                (
+                    "posts/new.md",
+                    "+++\ntitle = \"New post\"\ndate = \"2026-02-15\"\n+++\n",
+                ),
+                (
+                    "posts/db/_index.md",
+                    "+++\ntitle = \"Build a DB\"\nseries = true\n+++\nIntro.\n",
+                ),
+                (
+                    "posts/db/setup.md",
+                    "+++\ntitle = \"Setup\"\nweight = 1\ndate = \"2026-01-10\"\n+++\n",
+                ),
+                (
+                    "posts/db/storage.md",
+                    &format!(
+                        "+++\ntitle = \"Storage\"\n{part_two_weight}date = \"2026-03-01\"\n+++\n"
+                    ),
+                ),
+                (
+                    "posts/db/indexes.md",
+                    "+++\ntitle = \"Indexes\"\nweight = 3\ndate = \"2026-02-01\"\n+++\n",
+                ),
+            ],
+        )
+    }
+
+    #[test]
+    fn series_is_one_entry_dated_by_its_newest_part() {
+        let dir = series_site("entry", "weight = 2\n");
+        let site = load(&dir, "https://x.com/").unwrap();
+        let posts = &site.subsections[0];
+        let titles: Vec<_> = posts.pages.iter().map(|p| p.title.as_str()).collect();
+        assert_eq!(titles, ["Build a DB", "New post", "Old post"]);
+        let entry = &posts.pages[0];
+        assert_eq!(entry.series_parts, Some(3));
+        assert_eq!(entry.date.as_deref(), Some("2026-03-01"));
+        assert_eq!(entry.permalink, "https://x.com/posts/db/");
+        // The entry links to the series page; it is not a page of its own.
+        assert!(posts.rendered_pages().all(|p| p.series_parts.is_none()));
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn series_parts_are_numbered_and_linked_in_weight_order() {
+        let dir = series_site("parts", "weight = 2\n");
+        let site = load(&dir, "https://x.com/").unwrap();
+        let series = &site.subsections[0].subsections[0];
+        assert!(series.is_series);
+        assert_eq!(series.template.as_deref(), Some("series.html"));
+        assert!(series.insert_anchor_links);
+        let parts: Vec<_> = series
+            .pages
+            .iter()
+            .map(|p| p.series.as_ref().unwrap())
+            .collect();
+        assert_eq!(
+            series
+                .pages
+                .iter()
+                .map(|p| p.title.as_str())
+                .collect::<Vec<_>>(),
+            ["Setup", "Storage", "Indexes"]
+        );
+        assert_eq!((parts[1].part, parts[1].total), (2, 3));
+        assert_eq!(parts[1].title, "Build a DB");
+        assert_eq!(parts[1].permalink, "https://x.com/posts/db/");
+        assert!(parts[0].previous.is_none());
+        assert_eq!(parts[0].next.as_ref().unwrap().title, "Storage");
+        assert_eq!(parts[1].previous.as_ref().unwrap().part, 1);
+        assert_eq!(
+            parts[1].next.as_ref().unwrap().permalink,
+            "https://x.com/posts/db/indexes/"
+        );
+        assert!(parts[2].next.is_none());
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn series_part_without_weight_is_an_error() {
+        let dir = series_site("no-weight", "");
+        let err = load(&dir, "https://x.com/").unwrap_err().to_string();
+        assert!(err.contains("posts/db/storage.md"), "{err}");
+        assert!(err.contains("weight"), "{err}");
+        let _ = std::fs::remove_dir_all(dir);
+    }
 
     #[test]
     fn splits_front_matter() {
