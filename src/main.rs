@@ -3,7 +3,7 @@
 //!
 //! Usage:
 //!   goroji [build] [--base-url URL] [--output DIR]
-//!   goroji serve [--port 1111] [--bind 127.0.0.1] [--output DIR]
+//!   goroji serve [--port 1111] [--bind 127.0.0.1] [--base-url URL] [--output DIR]
 
 mod assets;
 mod config;
@@ -57,7 +57,9 @@ fn parse_args() -> Result<Options> {
             "-o" | "--output" => opts.output = args.next().ok_or("--output needs a folder")?.into(),
             "-h" | "--help" => {
                 println!("usage: goroji [build] [--base-url URL] [--output DIR]");
-                println!("       goroji serve [--port 1111] [--bind 127.0.0.1] [--output DIR]");
+                println!(
+                    "       goroji serve [--port 1111] [--bind 127.0.0.1] [--base-url URL] [--output DIR]"
+                );
                 std::process::exit(0);
             }
             other => return Err(format!("unknown argument `{other}` (try --help)").into()),
@@ -86,7 +88,13 @@ fn run() -> Result<()> {
             );
             Ok(())
         }
-        "serve" => serve::serve(Path::new("."), &opts.output, &opts.bind, opts.port),
+        "serve" => serve::serve(
+            Path::new("."),
+            &opts.output,
+            &opts.bind,
+            opts.port,
+            opts.base_url.as_deref(),
+        ),
         _ => unreachable!(),
     }
 }

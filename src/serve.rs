@@ -32,14 +32,19 @@ wait()})();</script>";
 /// How long a `/__reload` request waits for a new build before answering anyway.
 const RELOAD_WAIT: Duration = Duration::from_secs(25);
 
-pub fn serve(root: &Path, out: &Path, bind: &str, port: u16) -> Result<()> {
-    let base_url = format!("http://127.0.0.1:{port}");
+/// `base_url` is the address pages link to; it defaults to `http://127.0.0.1:<port>`. To open
+/// the site from another device, pass this computer's network address instead.
+pub fn serve(root: &Path, out: &Path, bind: &str, port: u16, base_url: Option<&str>) -> Result<()> {
+    let base_url = base_url
+        .map(|u| u.trim_end_matches('/').to_string())
+        .unwrap_or_else(|| format!("http://127.0.0.1:{port}"));
     rebuild(root, out, &base_url);
 
     let build_number = Arc::new(AtomicU64::new(1));
     {
         let (root, out, build_number) =
             (root.to_path_buf(), out.to_path_buf(), build_number.clone());
+        let base_url = base_url.clone();
         std::thread::spawn(move || {
             let mut last = fingerprint(&root);
             loop {
@@ -56,7 +61,7 @@ pub fn serve(root: &Path, out: &Path, bind: &str, port: u16) -> Result<()> {
 
     let listener =
         TcpListener::bind((bind, port)).map_err(|e| format!("listening on {bind}:{port}: {e}"))?;
-    println!("Serving on http://127.0.0.1:{port} (Ctrl+C to stop)");
+    println!("Serving on {base_url} (Ctrl+C to stop)");
     for stream in listener.incoming().flatten() {
         let (out, build_number) = (out.to_path_buf(), build_number.clone());
         std::thread::spawn(move || {
