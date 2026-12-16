@@ -129,7 +129,10 @@ mod tests {
     use super::*;
 
     fn site() -> (Config, Section) {
-        let dir = std::env::temp_dir().join(format!("goroji-feed-{}", std::process::id()));
+        // Tests run in parallel: each call gets its own folder so none deletes another's.
+        static CALLS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+        let n = CALLS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        let dir = std::env::temp_dir().join(format!("goroji-feed-{}-{n}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let files = [
             ("_index.md", "+++\ntitle = \"Home\"\n+++\n"),
