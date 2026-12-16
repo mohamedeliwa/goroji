@@ -1,0 +1,176 @@
+// The home page (templates/homepage.html). Uses the theme's colors so it follows the
+// light/dark toggle.
+
+.home {
+  --home-accent: #c62828;
+  --home-rule: var(--bg-2);
+
+  // The theme puts `##` before h2; the home page uses a single red `#`.
+  h1::before {
+    content: none;
+  }
+  h2::before {
+    content: "# ";
+  }
+
+  a.button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 0 1.2em;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.9em;
+    border-bottom: none;
+    &:hover {
+      background-color: var(--home-accent);
+      color: #fff;
+    }
+  }
+  .button-primary {
+    background: var(--home-accent);
+    color: #fff;
+    &:hover {
+      background-color: #a31f1f !important;
+    }
+  }
+  .button-secondary {
+    border: 2px solid var(--text-0) !important;
+    color: var(--text-0);
+  }
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 4.5rem 0 3.5rem;
+
+  .greeting {
+    margin: 0;
+    color: var(--home-accent);
+    font-size: 0.9em;
+  }
+  .hero-name {
+    margin: 0;
+    font-family: var(--header-font);
+    font-weight: 500;
+    font-size: clamp(2.6rem, 8vw, 64px);
+    line-height: 1.05;
+  }
+  .hero-headline {
+    margin: 0;
+    font-size: 1.2em;
+    color: var(--text-1);
+  }
+  .hero-intro {
+    max-width: 42rem;
+    p {
+      margin: 0.4rem 0 0;
+    }
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 0.6rem;
+  }
+}
+
+.home-section {
+  margin-top: 3.5rem;
+}
+
+.home-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--home-rule);
+
+  h2 {
+    margin: 0;
+    font-family: var(--header-font);
+    font-weight: 500;
+    font-size: 1.65rem;
+  }
+  a {
+    font-size: 0.9em;
+  }
+}
+
+.home-post {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 0.3rem 1.5rem;
+  padding: 1.3rem 0;
+  border-bottom: 1px dashed var(--home-rule);
+
+  time {
+    color: var(--text-1);
+    font-size: 0.9em;
+    padding-top: 0.15em;
+  }
+  .home-post-title {
+    font-weight: bold;
+    border-bottom-width: 2px;
+  }
+  p {
+    margin: 0.4rem 0 0;
+    font-size: 0.9em;
+    color: var(--text-1);
+  }
+}
+
+.home-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.1rem;
+  margin-top: 1.4rem;
+}
+
+a.home-project {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--home-rule);
+  border-radius: 10px;
+  background: var(--bg-1);
+  &:hover {
+    background: var(--bg-1);
+    color: inherit;
+    border-color: var(--primary-color);
+  }
+
+  .home-project-title {
+    font-family: var(--header-font);
+    font-size: 1.3em;
+    font-weight: bold;
+  }
+  .home-project-text {
+    font-size: 0.9em;
+    color: var(--text-1);
+  }
+  .home-project-more {
+    margin-top: auto;
+    font-size: 0.8em;
+    color: var(--home-accent);
+  }
+}
+
+@media (max-width: 600px) {
+  .home-post {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+:root.dark .home {
+  --home-accent: #ef5350;
+  .button-primary {
+    background: #c62828;
+  }
+}

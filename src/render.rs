@@ -35,7 +35,8 @@ struct Paginator<'a> {
 }
 
 impl Renderer {
-    pub fn new(templates_dir: &Path, config: &Config) -> Result<Self> {
+    /// `site` is the loaded content tree, for templates that call `get_section`.
+    pub fn new(templates_dir: &Path, config: &Config, site: &Section) -> Result<Self> {
         let mut env = Environment::new();
         // `page.extra.foo` on pages without `foo` is falsy instead of an error.
         env.set_undefined_behavior(UndefinedBehavior::Chainable);
@@ -61,6 +62,27 @@ impl Renderer {
             },
         );
         env.add_filter("date", date_filter);
+
+        // `get_section(path="posts/_index.md")`: any section with its sorted pages, by its
+        // path under content/ (as in Zola), so a page can list another section's pages.
+        let sections: std::collections::HashMap<String, Value> = site
+            .walk()
+            .into_iter()
+            .map(|s| (s.relative_path.clone(), Value::from(Serde(s))))
+            .collect();
+        env.add_function(
+            "get_section",
+            move |kwargs: Kwargs| -> std::result::Result<Value, Error> {
+                let path: String = kwargs.get("path")?;
+                kwargs.assert_all_used()?;
+                sections.get(&path).cloned().ok_or_else(|| {
+                    Error::new(
+                        ErrorKind::InvalidOperation,
+                        format!("get_section: no section at `{path}` in content/"),
+                    )
+                })
+            },
+        );
         Ok(Self { env })
     }
 
@@ -258,6 +280,62 @@ fn format_date(value: &str, format: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn get_section_lists_another_sections_pages() {
+        let dir = std::env::temp_dir().join(format!("goroji-render-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let files = [
+            ("content/_index.md", "+++\ntitle = \"Home\"\n+++\n"),
+            (
+                "content/posts/_index.md",
+                "+++\ntitle = \"Posts\"\nsort_by = \"date\"\n+++\n",
+            ),
+            (
+                "content/posts/old.md",
+                "+++\ntitle = \"Old\"\ndate = \"2026-01-01\"\n+++\n",
+            ),
+            (
+                "content/posts/new.md",
+                "+++\ntitle = \"New\"\ndate = \"2026-03-01\"\n+++\n",
+            ),
+            (
+                "content/posts/s/_index.md",
+                "+++\ntitle = \"Series\"\nseries = true\n+++\n",
+            ),
+            (
+                "content/posts/s/a.md",
+                "+++\ntitle = \"A\"\nweight = 1\ndate = \"2026-02-01\"\n+++\n",
+            ),
+            (
+                "templates/list.html",
+                "{% for p in get_section(path=\"posts/_index.md\").pages %}{{ p.title }}|{% endfor %}",
+            ),
+            (
+                "templates/missing.html",
+                "{{ get_section(path=\"nope/_index.md\").title }}",
+            ),
+        ];
+        for (path, text) in files {
+            let file = dir.join(path);
+            std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+            std::fs::write(file, text).unwrap();
+        }
+        let site = crate::content::load(&dir.join("content"), "https://x.com/").unwrap();
+        let config: Config =
+            toml::from_str("base_url = \"https://x.com/\"\ntitle = \"X\"\n").unwrap();
+        let r = Renderer::new(&dir.join("templates"), &config, &site).unwrap();
+        assert_eq!(
+            r.render("list.html", context! {}).unwrap(),
+            "New|Series|Old|"
+        );
+        let err = r
+            .render("missing.html", context! {})
+            .unwrap_err()
+            .to_string();
+        assert!(err.contains("nope/_index.md"), "{err}");
+        let _ = std::fs::remove_dir_all(dir);
+    }
 
     #[test]
     fn formats_dates() {

@@ -21,6 +21,7 @@ Preview your changes with `./serve.sh` (or `cargo run -- serve`) and open
 
 Contents:
 
+- [Home page](#home-page)
 - [Post](#post)
 - [Series](#series)
 - [Project](#project)
@@ -31,6 +32,20 @@ Contents:
 - [Front matter reference](#front-matter-reference)
 
 ---
+
+## Home page
+
+The home page is built from content you already have, so it stays current on its own:
+
+| Part | Comes from |
+|---|---|
+| Small line above your name | `greeting` under `[extra]` in `content/_index.md` |
+| Your name and headline | `name` and `headline` in `content/about/_index.md` (the résumé) |
+| Intro text and buttons | The body of `content/_index.md` |
+| Latest posts | The 3 newest entries in /posts (a series counts once) |
+| Projects | Every project in `content/projects/`, as cards |
+
+The email address and other social links in the footer come from `socials` in `config.toml`.
 
 ## Post
 
@@ -309,12 +324,14 @@ For a list or cards, add `sort_by = "date"` (newest first, every page needs a `d
 `sort_by = "weight"` (lowest first, every page needs a `weight`). `paginate_by = 7` splits a long
 list into pages, and `insert_anchor_links = "heading"` makes post headings clickable links.
 
-To add the section to the menu bar, add a line to `menu` in `config.toml`:
+To add the section to the menu bar, add a line to `menu` in `config.toml`. The link shows as
+a red pill on the section and on every page inside it:
 
 ```toml
 menu = [
-    { name = "/posts", url = "/posts", weight = 1 },
-    { name = "/uses", url = "/uses", weight = 4 },
+    { name = "Home", url = "/", weight = 0 },
+    { name = "Posts", url = "/posts", weight = 1 },
+    { name = "Uses", url = "/uses", weight = 4 },
 ]
 ```
 

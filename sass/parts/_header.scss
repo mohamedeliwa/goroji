@@ -15,76 +15,193 @@
     font-size: 4em;
 }
 
-header {
+// Site header (templates/partials/nav.html): title on the left; links, then the theme
+// toggle on the right. The current section's link is a pill. Under 720px the links fold
+// into a menu opened by .nav-menu-button (static/js/nav.js), when JavaScript is on.
+
+.site-header {
     display: flex;
-    flex-direction: row;
     flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
     padding: 1em 0;
+
+    a {
+        border-bottom: none;
+        &:hover {
+            background-color: transparent;
+            color: inherit;
+        }
+    }
 }
 
-header .main {
+.site-title {
+    font-size: 22px;
+    border-bottom: 3px solid var(--primary-color) !important;
+}
+
+.site-nav {
     display: flex;
-    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.site-menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+
+    // As in the design: 16px labels in a slim pill (phones get larger rows below).
+    font-size: 16px;
+
+    > a {
+        padding: 8px 14px;
+        line-height: 1.5;
+        border-radius: 999px;
+        &:hover {
+            color: var(--nav-pill-text);
+        }
+        &.active {
+            background-color: var(--nav-pill-bg);
+            color: var(--nav-pill-text);
+            font-weight: bold;
+        }
+    }
+}
+
+// Social icons sit in the phone menu; on wider screens they are in the footer.
+.menu-socials {
+    display: none;
+}
+
+.nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--nav-button-bg);
+    color: var(--text-0);
+    cursor: pointer;
+    font: inherit;
+    &:hover {
+        background-color: var(--bg-2) !important;
+    }
+}
+
+.site-header a:focus-visible,
+.nav-button:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.nav-menu-button {
+    display: none;
+    .icon-close {
+        display: none;
+    }
+    &[aria-expanded="true"] {
+        .icon-open {
+            display: none;
+        }
+        .icon-close {
+            display: block;
+        }
+    }
+}
+
+#dark-mode-toggle img {
+    width: 18px;
+    height: 18px;
+    border: unset;
+}
+
+@media (max-width: 720px) {
+    .nav-js {
+        .nav-menu-button {
+            display: inline-flex;
+        }
+        // Finger-sized buttons and menu rows on phones.
+        .nav-button {
+            width: 44px;
+            height: 44px;
+        }
+        .site-menu {
+            font-size: 18px;
+        }
+        .site-nav {
+            gap: 8px;
+        }
+        // The menu becomes a panel under the header row.
+        .site-header {
+            position: relative;
+        }
+        .site-menu {
+            display: none;
+            order: 3;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 2px;
+            padding: 8px;
+            border: 1px solid var(--bg-2);
+            border-radius: 12px;
+            background-color: var(--bg-0);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+            &.open {
+                display: flex;
+            }
+            > a {
+                border-radius: 8px;
+                padding: 0.6em 0.8em;
+            }
+        }
+        .menu-socials {
+            display: flex;
+            gap: 18px;
+            padding: 12px 0.8em 4px;
+            margin-top: 6px;
+            border-top: 1px solid var(--bg-2);
+            img {
+                width: 20px;
+                height: 20px;
+                border: unset;
+            }
+            a {
+                padding: 0;
+            }
+        }
+        // As in the design: theme toggle, then the menu button.
+        #dark-mode-toggle {
+            order: -1;
+        }
+    }
+}
+
+// Site footer (templates/partials/footer.html).
+.site-footer {
+    display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    font-size: 1.5rem;
+    gap: 12px 24px;
+    margin-top: 5rem;
+    padding: 1.5rem 0 2.5rem;
+    border-top: 1px solid var(--bg-2);
+    font-size: 0.85em;
+    color: var(--text-1);
 
-    /* Otherwise header and menu is too close on small screens*/
-    margin-bottom: 5px;
-}
-
-header .social img,
-header #dark-mode-toggle img {
-    width: 16px;
-    height: 16px;
-}
-
-header .socials {
-    margin-bottom: 10px;
-    /* Space between social icons and menu items */
-}
-
-#dark-mode-toggle {
-    justify-content: center;
-}
-
-.socials {
-    /* flex-child */
-    flex-grow: 0;
-    /* flex-container */
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    align-items: flex-end;
-    gap: 6px;
-}
-
-.social {
-    border-bottom: unset;
-    background-image: unset;
-    padding: 2px;
-}
-
-.social>img {
-    border: unset;
-    width: 24px;
-    height: 24px;
-}
-
-/* Mobile-specific adjustments */
-@media (max-width: 600px) {
-    header {
-        flex-direction: column;
-        align-items: center;
-        padding: 1em 0;
-    }
-
-    header .main a {
-        font-size: 20px;
+    .footer-links {
+        display: flex;
+        gap: 18px;
     }
 }
 
@@ -98,11 +215,9 @@ header .socials {
     /* Allows items to wrap as needed */
 }
 
+// themetoggle.js shows the icon for the current theme.
 #dark-mode-toggle>img {
     display: none;
-    width: 15px;
-    height: 15px;
-    border: unset;
 }
 
 h1,

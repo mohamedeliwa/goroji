@@ -1,33 +1,38 @@
-<header>
-    <div class="main">
-        <a href={{ config.base_url }}>{{ config.title }}</a>
+{#- Site navigation. The current section's link is a pill; on phones the links fold into a
+    menu (static/js/nav.js). Without JavaScript the links stay visible and wrap. -#}
+{%- set here = current_path | default("") %}
+<script>document.documentElement.classList.add("nav-js")</script>
+<header class="site-header">
+    <a class="site-title" href="{{ config.base_url }}">{{ config.title }}</a>
 
-        <div class="socials">
-            {% for social in config.extra.socials or [] %}
-            {% if social.target %}
-                <a rel="me" href="{{ social.url }}" target="{{social.target}}" class="social">
-            {% else %}
-            <a rel="me" href="{{ social.url }}" target="_blank" class="social">
-            {% endif %}
-                <img alt={{ social.name }} src={{ get_url(path="social_icons/" ~ social.icon ~ ".svg") }}>
-            </a>
-            {% endfor %}
-        </div>
-    </div>
+    <div class="site-nav">
+        <button type="button" class="nav-button nav-menu-button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+            <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+            <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
 
-    <nav>
-        {% for menu in config.extra.menu or [] %}
-        <a href={{ get_url(path=menu.url) }} style="margin-left: 0.5em">{{ menu.name }}</a>
-        {% endfor %}
+        <nav id="site-menu" class="site-menu" aria-label="Main">
+            {%- for menu in config.extra.menu or [] %}
+            {%- set url = menu.url | trim("/") %}
+            {%- set active = (here == "/") if url == "" else (here is startingwith("/" ~ url ~ "/") or here == "/" ~ url) %}
+            <a href="{{ get_url(path=menu.url) }}"{% if active %} class="active" aria-current="page"{% endif %}>{{ menu.name }}</a>
+            {%- endfor %}
+            <span class="menu-socials">
+                {%- for social in config.extra.socials or [] %}
+                <a rel="me" href="{{ social.url }}" target="{{ social.target or '_blank' }}" aria-label="{{ social.name }}">
+                    <img alt="" src="{{ get_url(path='social_icons/' ~ social.icon ~ '.svg') }}">
+                </a>
+                {%- endfor %}
+            </span>
+        </nav>
 
         {% if (config.extra.theme or "toggle") == "toggle" %}
-        |<a id="dark-mode-toggle" onclick="toggleTheme(); event.preventDefault();" href="#">
-            <img src={{ get_url(path="feather/sun.svg") }} id="sun-icon" style="filter: invert(1);" alt="Light" />
-            <img src={{ get_url(path="feather/moon.svg") }} id="moon-icon" alt="Dark" />
+        <a id="dark-mode-toggle" class="nav-button" href="#" role="button" aria-label="Switch theme" onclick="toggleTheme(); event.preventDefault();">
+            <img src="{{ get_url(path='feather/sun.svg') }}" id="sun-icon" style="filter: invert(1);" alt="" />
+            <img src="{{ get_url(path='feather/moon.svg') }}" id="moon-icon" alt="" />
         </a>
-
-        <!-- Inititialize the theme toggle icons -->
         <script>updateItemToggleTheme()</script>
         {% endif %}
-    </nav>
+    </div>
 </header>
+<script src="{{ get_url(path='js/nav.js') }}" defer></script>
