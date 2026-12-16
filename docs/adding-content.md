@@ -155,17 +155,43 @@ What the project is, how to install it, how to use it.
   remote_image = "https://example.com/screenshot.png"
   ```
 
-## About page entries
+## About page entries (résumé)
 
-Every file in `content/about/` is one entry on the /about page; entries don't get pages of their
-own. The intro text at the top of /about is the body of `content/about/_index.md`.
+/about is your résumé. Every file in `content/about/` is one entry on it; entries don't get pages
+of their own. The same entries are also typeset into a PDF, linked from the page's
+**Download PDF** button, so editing an entry updates both on the next build.
 
-`extra.type` picks the section the entry appears in. The other `extra` fields fill in the entry's
+The top of the page comes from `content/about/_index.md`:
+
+```toml
++++
+title = "Résumé"          # the browser tab
+template = "about.html"
+sort_by = "weight"
+render_pages = false
+
+[extra]
+name = "Mohamed Eliwa"    # the big heading, and the PDF's name: about/mohamed-eliwa-resume.pdf
+headline = "Senior Full-Stack Engineer · Rust & TypeScript"
+# Optional: the PDF's short introduction. Without it the PDF uses the first paragraph below.
+summary = "Doctor turned software engineer with ..."
++++
+
+The intro text shown on the page.
+```
+
+The contact links (email, GitHub, LinkedIn) come from `socials` in `config.toml`; the PDF also
+lists the site's address.
+
+`extra.type` picks the section an entry appears in. The other `extra` fields fill in the entry's
 heading lines. Leave `title` empty: it isn't shown.
 
 Within a section, entries are ordered by `weight`, lowest first, **except Education, which is
 shown highest weight first**. Entries with the same weight are ordered by file name. **Every entry
 needs a `weight`**, or it won't appear.
+
+To keep an entry on the page but out of the PDF (an old job, to keep the PDF short), add
+`pdf = false` under `[extra]`.
 
 ### Professional Experience
 
@@ -181,14 +207,15 @@ role = "Senior Backend Engineer"
 from = "January 2027"
 to = "Current"
 place = "Remote"
+employment_type = "Full-time"   # optional
 +++
 
 - What you built or improved, as a bullet list.
 - Use **bold** for the key technology or result.
 ```
 
-Shown as: **Acme / Senior Backend Engineer**, then "January 2027 - Current, Remote", then the
-bullets.
+Shown as **Acme** with the role under it, "January 2027 – Current" and "Remote · Full-time" on
+the right, then the bullets. In the PDF: "**Senior Backend Engineer**, Acme".
 
 ### Education
 
@@ -205,13 +232,13 @@ from = "September 2025"
 to = "June 2027"
 place = "Cairo, Egypt"
 +++
-```
 
-Education entries show no body text, so anything below the front matter is ignored.
+One optional line, such as the degree's full name.
+```
 
 ### Skills
 
-There is one skills entry, `content/about/skills.md`. Edit its bullet list:
+There is one skills entry, `content/about/skills.md`, with one group per line of the list:
 
 ```toml
 +++
@@ -220,10 +247,15 @@ weight = 1
 
 [extra]
 type = "Skills"
-+++
 
-- Programming Languages (TypeScript, JavaScript, Rust)
-- Databases (PostgreSQL, SQLite, ...)
+[[extra.skills]]
+group = "Languages"
+items = "TypeScript, JavaScript, Rust"
+
+[[extra.skills]]
+group = "Databases"
+items = "PostgreSQL, SQLite"
++++
 ```
 
 ### Activities
@@ -237,11 +269,18 @@ weight = 0
 type = "Activities"
 org = "Hult Prize"
 role = "Team Leader"
+from = "December 2017"   # optional, like `to`
 place = "Benha University, Egypt"
 +++
 
 One or two sentences about what you did.
 ```
+
+### The PDF's look
+
+The PDF's layout is `templates/resume.typ`, a [Typst](https://typst.app/docs/) file; it gets the
+entries as `data.json`. Its fonts are Inter (`pdf-fonts/Inter/`, not served on the site) and
+the site's Space Grotesk. Any `.ttf` or `.otf` added to `pdf-fonts/` can be used in the template.
 
 ## A new page or section
 
@@ -343,3 +382,4 @@ Remove the line to publish it.
 | `series` | sections | `true` makes the folder a series of numbered parts |
 | `[extra]` | all | Anything else, read by the templates (see each content type above) |
 | `extra.comments` | pages | `false` hides comments on a post, `true` adds them to any other page |
+| `extra.pdf` | about entries | `false` keeps the entry on /about but out of the résumé PDF |

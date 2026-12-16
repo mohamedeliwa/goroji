@@ -1,40 +1,55 @@
 {% extends "base.html" %}
-{% import "macros/post.html" as post %}
-{% import "macros/about.html" as cards %}
+{% import "macros/about.html" as resume %}
 
 {% block main_content %}
 <link href="{{ get_url(path='about.css') }}" rel="stylesheet" />
-{{ post.home_page(section) }}
-<main>
-    <section class="experience_section">
-        <h2 class="title">Professional Experience</h2>
-        {%- for p in section.pages %}{% if p.extra.type == "Professional Experience" %}
-        {{ cards.experience_card(p) }}
-        {% endif %}{% endfor -%}
+<main class="resume">
+    <header class="resume-header">
+        <div>
+            <h1 class="page-header">{{ section.extra.name or section.title }}<span class="primary-color">.</span></h1>
+            {% if section.extra.headline %}<p class="headline">{{ section.extra.headline }}</p>{% endif %}
+            <p class="contact">
+                {%- for social in config.extra.socials or [] %}
+                <a href="{{ social.url }}"{% if social.target %} target="{{ social.target }}"{% else %} target="_blank" rel="noopener"{% endif %}>
+                    {%- if social.url is startingwith("mailto:") %}{{ social.url[7:] }}{% else %}{{ social.name }}{% endif -%}
+                </a>
+                {%- endfor %}
+            </p>
+        </div>
+        {% if section.extra.resume_pdf %}
+        <a class="download" href="{{ section.extra.resume_pdf }}" download>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+            Download PDF
+        </a>
+        {% endif %}
+    </header>
+
+    <section class="intro">
+        {{ section.content | safe }}
     </section>
-    <hr />
-    <section class="education_section">
-        <h2 class="title">Education</h2>
-        {%- for p in section.pages | reverse %}{% if p.extra.type == "Education" %}
-        {{ cards.education_card(p) }}
-        {% endif %}{% endfor -%}
-    </section>
-    <hr />
-    <section class="skills_section">
-        <h2 class="title">Skills</h2>
+
+    {{ resume.label("Experience") }}
+    {%- for p in section.pages %}{% if p.extra.type == "Professional Experience" %}
+    {{ resume.experience(p) }}
+    {%- endif %}{% endfor %}
+
+    {{ resume.label("Skills") }}
+    <dl class="skills">
         {%- for p in section.pages %}{% if p.extra.type == "Skills" %}
-        {{ cards.skills_card(p) }}
-        {% endif %}{% endfor -%}
-    </section>
-    <hr />
-    <section class="activities_section">
-        <h2 class="title">Activities</h2>
-        {%- for p in section.pages %}{% if p.extra.type == "Activities" %}
-        {{ cards.activities_card(p) }}
-        {% endif %}{% endfor -%}
-    </section>
-    <br />
-    <br />
-    <br />
+        {%- for s in p.extra.skills or [] %}
+        <dt>{{ s.group }}</dt><dd>{{ s.items }}</dd>
+        {%- endfor %}
+        {%- endif %}{% endfor %}
+    </dl>
+
+    {{ resume.label("Education") }}
+    {%- for p in section.pages | reverse %}{% if p.extra.type == "Education" %}
+    {{ resume.education(p) }}
+    {%- endif %}{% endfor %}
+
+    {{ resume.label("Activities") }}
+    {%- for p in section.pages %}{% if p.extra.type == "Activities" %}
+    {{ resume.activity(p) }}
+    {%- endif %}{% endfor %}
 </main>
 {% endblock main_content %}

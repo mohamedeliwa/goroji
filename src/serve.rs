@@ -15,11 +15,12 @@ use std::time::{Duration, Instant, SystemTime};
 
 use crate::Result;
 
-const WATCHED: [&str; 6] = [
+const WATCHED: [&str; 7] = [
     "content",
     "templates",
     "sass",
     "static",
+    "pdf-fonts",
     "highlight_themes",
     "config.toml",
 ];
