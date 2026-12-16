@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" class="dark light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    
+
+    
+    
+    
+    <title>
+         Rupit
+        
+    </title>
+
+        
+            <meta property="og:title" content="Rupit" />
+        
+     
+
+     
+         
+             <meta property="og:description" content="a simple CLI tool to run long terminal commands by aliases" />
+         
+     
+
+     
+         
+             <meta name="description" content="a simple CLI tool to run long terminal commands by aliases" />
+         
+    
+
+    
+        <meta name="image" content="https:&#x2f;&#x2f;goroji.com&#x2f;og-image.png">
+        <meta property="og:image" content="https:&#x2f;&#x2f;goroji.com&#x2f;og-image.png">
+        <meta name="twitter:image" content="https:&#x2f;&#x2f;goroji.com&#x2f;og-image.png">
+        <meta name="twitter:card" content="summary_large_image">
+    
+
+    
+    
+        <link rel="icon" type="image/svg+xml" href="&#x2f;favicon.svg" />
+        <link rel="apple-touch-icon" href="https:&#x2f;&#x2f;goroji.com&#x2f;apple-touch-icon.png" />
+    
+
+    
+    
+        <link href=https:&#x2f;&#x2f;goroji.com&#x2f;fonts.css rel="stylesheet" />
+    
+
+    
+    
+        
+
+        
+            
+            
+
+            <script data-goatcounter="https://goatcountereyesightgoroji.goatcounter.com/count" async src="https:&#x2f;&#x2f;goroji.com&#x2f;js&#x2f;count.js"></script>
+            <noscript>
+                
+                <img src="https://goatcountereyesightgoroji.goatcounter.com//count?p=&#x2f;projects&#x2f;rupit&#x2f;&t=Rupit">
+            </noscript>
+        
+    
+
+    
+    
+
+    
+    
+        <script src=https:&#x2f;&#x2f;goroji.com&#x2f;js&#x2f;toc.js></script>
+    
+
+    
+    
+
+    
+
+    
+    <link rel="alternate" type="application/atom+xml" title="Goroji posts" href="https:&#x2f;&#x2f;goroji.com&#x2f;atom.xml">
+
+
+    
+    
+        <link rel="stylesheet" type="text/css" href=https:&#x2f;&#x2f;goroji.com&#x2f;theme&#x2f;light.css />
+        <link id="darkModeStyle" rel="stylesheet" type="text/css" href="https:&#x2f;&#x2f;goroji.com&#x2f;theme&#x2f;dark.css" />
+    
+
+    <!-- Set the correct theme in the script -->
+    <script src=https:&#x2f;&#x2f;goroji.com&#x2f;js&#x2f;themetoggle.js></script>
+    
+        <script>setTheme(getSavedTheme());</script>
+    
+
+    <link rel="stylesheet" type="text/css" media="screen" href=https:&#x2f;&#x2f;goroji.com&#x2f;main.css />
+    <link rel="stylesheet" type="text/css" media="screen" href=https:&#x2f;&#x2f;goroji.com&#x2f;giallo.css />
+
+    
+</head>
+
+<body>
+    <div class="content">
+        
+<script>document.documentElement.classList.add("nav-js")</script>
+<header class="site-header">
+    <a class="site-title" href="https:&#x2f;&#x2f;goroji.com&#x2f;">Goroji</a>
+
+    <div class="site-nav">
+        <button type="button" class="nav-button nav-menu-button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+            <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+            <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+
+        <nav id="site-menu" class="site-menu" aria-label="Main">
+            <a href="https:&#x2f;&#x2f;goroji.com">Home</a>
+            <a href="https:&#x2f;&#x2f;goroji.com&#x2f;posts">Posts</a>
+            <a href="https:&#x2f;&#x2f;goroji.com&#x2f;projects" class="active" aria-current="page">Projects</a>
+            <a href="https:&#x2f;&#x2f;goroji.com&#x2f;about">Résumé</a>
+            <span class="menu-socials">
+                <a rel="me" href="https:&#x2f;&#x2f;github.com&#x2f;mohamedeliwa" target="_blank" aria-label="github">
+                    <img alt="" src="https:&#x2f;&#x2f;goroji.com&#x2f;social_icons&#x2f;github.svg">
+                </a>
+                <a rel="me" href="https:&#x2f;&#x2f;www.linkedin.com&#x2f;in&#x2f;mohammedredaa&#x2f;" target="_blank" aria-label="linkedin">
+                    <img alt="" src="https:&#x2f;&#x2f;goroji.com&#x2f;social_icons&#x2f;linkedin.svg">
+                </a>
+                <a rel="me" href="mailto:contact@goroji.com" target="_self" aria-label="email">
+                    <img alt="" src="https:&#x2f;&#x2f;goroji.com&#x2f;social_icons&#x2f;email.svg">
+                </a>
+            </span>
+        </nav>
+
+        
+        <a id="dark-mode-toggle" class="nav-button" href="#" role="button" aria-label="Switch theme" onclick="toggleTheme(); event.preventDefault();">
+            <img src="https:&#x2f;&#x2f;goroji.com&#x2f;feather&#x2f;sun.svg" id="sun-icon" style="filter: invert(1);" alt="" />
+            <img src="https:&#x2f;&#x2f;goroji.com&#x2f;feather&#x2f;moon.svg" id="moon-icon" alt="" />
+        </a>
+        <script>updateItemToggleTheme()</script>
+        
+    </div>
+</header>
+<script src="https:&#x2f;&#x2f;goroji.com&#x2f;js&#x2f;nav.js" defer></script>
+
+        
+        
+    
+<main class="post">
+    <header class="post-header">
+        <a class="post-back" href="https:&#x2f;&#x2f;goroji.com&#x2f;projects">← All projects</a>
+        
+    <h1 class="page-title">Rupit<span class="primary-color">.</span></h1>
+
+        <p class="post-lead">a simple CLI tool to run long terminal commands by aliases</p>
+        <p class="post-meta"><span>2 min read</span>
+        </p>
+        
+    </header>
+
+    <div class="post-layout has-toc">
+        
+<nav class="page-toc" aria-label="On this page">
+    <span class="page-toc-title">On this page</span>
+    <ul>
+        <li><a href="https://goroji.com/projects/rupit/#intro">Intro</a>
+        </li>
+        <li><a href="https://goroji.com/projects/rupit/#how-to-use">How to use</a>
+        </li>
+        <li><a href="https://goroji.com/projects/rupit/#available-commands">Available Commands</a>
+        </li>
+        <li><a href="https://goroji.com/projects/rupit/#links">Links</a>
+        </li>
+    </ul>
+</nav>
+
+        <article class="post-body">
+            
+
+            <h2 id="intro">Intro</h2>
+<p>Rupit is a straightforward CLI tool designed to execute long, complex, and multi-step terminal commands using aliases.</p>
+<p>It leverages a configuration file, <code>rupit.json</code>, which holds the list of aliases for Rupit to reference.</p>
+<p>It functions similarly to how npm scripts are used in Node.js projects.</p>
+<h2 id="how-to-use">How to use</h2>
+<p>For Linux users you can use the pre-built binary from the releases <a href="https://github.com/mohamedeliwa/rupit/releases" target="_blank">page</a>, it's built and tested on <strong>Ubuntu 22.04.4 LTS</strong>,</p>
+<p>or you can build from source for linux, windows, and macOS systems using the following steps:</p>
+<ol>
+<li>Clone the repo:</li>
+</ol>
+<pre class="giallo" style="color: #C0C5CE; background-color: #2B303B;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #BF616A;">git</span><span> clone https://github.com/mohamedeliwa/rupit.git</span></span>
+<span class="giallo-l"><span style="color: #96B5B4;">cd</span><span> rupit</span></span></code></pre>
+<ol start="2">
+<li>Build the project with:</li>
+</ol>
+<pre class="giallo" style="color: #C0C5CE; background-color: #2B303B;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #BF616A;">cargo</span><span> build</span><span style="color: #BF616A;"> --release</span></span></code></pre>
+<ol start="3">
+<li>Put the release binary in a suitable execution path</li>
+<li>Create <code>rupit.json</code> file, with a structure similar to the following:</li>
+</ol>
+<pre class="giallo" style="color: #C0C5CE; background-color: #2B303B;" ><code data-lang="json"><span class="giallo-l"><span>{</span></span>
+<span class="giallo-l"><span>  &quot;</span><span style="color: #A3BE8C;">aliases</span><span>&quot;: {</span></span>
+<span class="giallo-l"><span>    &quot;</span><span style="color: #A3BE8C;">greetings</span><span>&quot;: &quot;</span><span style="color: #A3BE8C;">echo </span><span style="color: #96B5B4;">\&quot;</span><span style="color: #A3BE8C;">Hello World</span><span style="color: #96B5B4;">\&quot;</span><span>&quot;,</span></span>
+<span class="giallo-l"><span>    &quot;</span><span style="color: #A3BE8C;">multistep</span><span>&quot;: &quot;</span><span style="color: #A3BE8C;">cd ~; touch test.txt</span><span>&quot;</span></span>
+<span class="giallo-l"><span>  }</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<blockquote>
+<p>Note: depending on your OS the path at which to put the file will be</p>
+</blockquote>
+<blockquote>
+<p><strong>Linux</strong>: /home/&lt;user&gt;/.config/rupit/rupit.json</p>
+</blockquote>
+<blockquote>
+<p><strong>Windows</strong>: C:\Users\&lt;user&gt;\AppData\Roaming\rupit\config\rupit.json</p>
+</blockquote>
+<blockquote>
+<p><strong>macOS</strong>: /Users/&lt;user&gt;/Library/Application Support/rupit/rupit.json</p>
+</blockquote>
+<blockquote>
+<p>You can always print the exact path on your machine with <code>rupit show -c</code>.</p>
+</blockquote>
+<ol start="5">
+<li>Run the command with an alias name <code>rupit run &lt;ALIAS&gt;</code></li>
+</ol>
+<pre class="giallo" style="color: #C0C5CE; background-color: #2B303B;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #BF616A;">rupit</span><span> run greetings</span></span></code></pre>
+<p>this will execute the following:</p>
+<pre class="giallo" style="color: #C0C5CE; background-color: #2B303B;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #96B5B4;">echo</span><span> &quot;</span><span style="color: #A3BE8C;">Hello World</span><span>&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #BF616A;">Hello</span><span> World</span></span></code></pre><h2 id="available-commands">Available Commands</h2>
+<ul>
+<li><code>rupit run &lt;alias&gt;</code> -&gt; to run specific alias command from the config file.</li>
+<li><code>rupit show -c</code> -&gt; to show the expected path of the config file.</li>
+<li><code>rupit show -a &lt;alias&gt;</code> -&gt; to print the alias corresponding command without executing it.</li>
+<li><code>rupit help</code> -&gt; to print the help message</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li><a href="https://github.com/mohamedeliwa/rupit" target="_blank">Source code on Github</a></li>
+</ul>
+<!-- - <a href="#" target="_blank">Posts written for this project</a> -->
+<br />
+<br />
+<br />
+
+
+            
+        </article>
+    </div>
+</main>
+
+
+
+        
+
+
+
+        <footer class="site-footer">
+    <span>Say hi: <a href="mailto:contact@goroji.com">contact@goroji.com</a></span>
+    <span class="footer-links">
+        <a rel="me" href="https:&#x2f;&#x2f;github.com&#x2f;mohamedeliwa" target="_blank">github</a>
+        <a rel="me" href="https:&#x2f;&#x2f;www.linkedin.com&#x2f;in&#x2f;mohammedredaa&#x2f;" target="_blank">linkedin</a>
+        <a href="https:&#x2f;&#x2f;goroji.com&#x2f;atom.xml">feed</a>
+    </span>
+</footer>
+
+    </div>
+</body>
+
+</html>

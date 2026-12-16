@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Goroji</title>
+  <link rel="self" type="application/atom+xml" href="https://goroji.com/atom.xml"/>
+  <link rel="alternate" type="text/html" href="https://goroji.com/"/>
+  <id>https://goroji.com/</id>
+  <updated>2025-03-30T00:00:00+00:00</updated>
+  <author>
+    <name>Mohamed Eliwa</name>
+    <uri>https://goroji.com/</uri>
+  </author>
+  <entry>
+    <title>FortifyMD</title>
+    <link rel="alternate" type="text/html" href="https://goroji.com/posts/fortifymd/"/>
+    <id>https://goroji.com/posts/fortifymd/</id>
+    <published>2025-03-30T00:00:00+00:00</published>
+    <updated>2025-03-30T00:00:00+00:00</updated>
+    <summary>FortifyMD is designed to give doctors easy access to practical, everyday medical knowledge and management algorithms for medical conditions curated by doctors for doctors</summary>
+    <content type="html">&lt;h2 id=&quot;what-is-fortifymd&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#what-is-fortifymd&quot; aria-label=&quot;Anchor link for: what-is-fortifymd&quot;&gt;What is FortifyMD?&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;FortifyMD&lt;/strong&gt; is a medical community-driven app designed to give doctors easy access to practical, everyday medical knowledge. It&apos;s a place where doctors share their experiences, tips, and best practices, all reviewed by both the medical community and specialized doctors. This means you get advice that&apos;s not only real-world and helpful, but also accurate and up-to-date.&lt;/p&gt;
+&lt;h2 id=&quot;how-it-works&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#how-it-works&quot; aria-label=&quot;Anchor link for: how-it-works&quot;&gt;How It Works?&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Crowdsourced Knowledge&lt;/strong&gt;: Doctors from around the world contribute their tips, guides, and insights. The more we share, the more we all learn!&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Reviewed by the Medical Community &amp;amp; Experts&lt;/strong&gt;: Every guide and tip is reviewed by the community and specialized doctors to make sure the information is reliable and trustworthy.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Contribute Your Expertise&lt;/strong&gt;: Have a tip or guide that&apos;s helped you? &lt;a href=&quot;https://fortifymd.org&quot; target=&quot;_blank&quot;&gt;Share it&lt;/a&gt; with the community! By contributing, you&apos;re helping other doctors and making our shared knowledge even stronger.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;why-use-fortifymd&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#why-use-fortifymd&quot; aria-label=&quot;Anchor link for: why-use-fortifymd&quot;&gt;Why Use FortifyMD?&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Practical Advice&lt;/strong&gt;: Find helpful tips, real-world examples, and clinical advice that you can actually use in your practice.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Reviewed by Doctors Like You&lt;/strong&gt;: The community of doctors—and specialists—ensure all content is accurate and trustworthy.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Join the Community&lt;/strong&gt;: You&apos;re not just reading guides, you&apos;re part of a global network of doctors. Share your knowledge, ask questions, and help keep the content fresh and useful for everyone.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Always Evolving&lt;/strong&gt;: The knowledge in &lt;strong&gt;FortifyMD&lt;/strong&gt; is always growing. The community keeps things up-to-date, so you always have access to the latest, most relevant information.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;At &lt;strong&gt;FortifyMD&lt;/strong&gt;, we believe the best way to improve as doctors is by sharing what we know. The more we help each other, the better care we can provide. Explore the guides, and &lt;a href=&quot;https://fortifymd.org/contact&quot; target=&quot;_blank&quot;&gt;start contributing&lt;/a&gt; to the community!&lt;/p&gt;
+&lt;p&gt;That’s it! Thanks for reading!&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>How to use SQLX (SQLite) with Tauri (Rust side)</title>
+    <link rel="alternate" type="text/html" href="https://goroji.com/posts/how-to-use-sqlx-with-tauri/"/>
+    <id>https://goroji.com/posts/how-to-use-sqlx-with-tauri/</id>
+    <published>2025-03-03T00:00:00+00:00</published>
+    <updated>2025-03-03T00:00:00+00:00</updated>
+    <summary>How to install SQLx with the SQLite feature and use it with Tauri, focusing on the Rust side.</summary>
+    <content type="html">&lt;p&gt;This article demonstrates how to install SQLx with the SQLite feature and use it with Tauri, focusing on the Rust side.&lt;/p&gt;
+&lt;h2 id=&quot;install-sqlx&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#install-sqlx&quot; aria-label=&quot;Anchor link for: install-sqlx&quot;&gt;Install SQLx&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;To install SQLx with the Tokio runtime and SQLite support, add the following to the &lt;code&gt;[dependencies]&lt;/code&gt; section of your &lt;code&gt;src-tauri/Cargo.toml&lt;/code&gt; file:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[dependencies]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #65737E;&quot;&gt;# SQLx with Tokio (no TLS) and SQLite support&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;sqlx&lt;/span&gt;&lt;span&gt; = {&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; version&lt;/span&gt;&lt;span&gt; = &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;0.8&lt;/span&gt;&lt;span&gt;&amp;quot;,&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; features&lt;/span&gt;&lt;span&gt; = [ &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;runtime-tokio&lt;/span&gt;&lt;span&gt;&amp;quot;, &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;sqlite&lt;/span&gt;&lt;span&gt;&amp;quot;] }&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;connect-to-the-database&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#connect-to-the-database&quot; aria-label=&quot;Anchor link for: connect-to-the-database&quot;&gt;Connect to the Database&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Create an asynchronous method to establish a connection to the SQLite database and return a connection pool:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;async&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; fn&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt; establish_connection&lt;/span&gt;&lt;span&gt;() -&amp;gt; SqlitePool {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    SqlitePoolOptions::&lt;/span&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;new&lt;/span&gt;&lt;span&gt;()&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        .&lt;/span&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;max_connections&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #D08770;&quot;&gt;5&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        .&lt;/span&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;connect&lt;/span&gt;&lt;span&gt;(&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;sqlite://&lt;/span&gt;&lt;span&gt;&amp;quot;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        .await&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        .&lt;/span&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;expect&lt;/span&gt;&lt;span&gt;(&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;Unable to connect to SQLite database&lt;/span&gt;&lt;span&gt;&amp;quot;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;store-the-connection-pool&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#store-the-connection-pool&quot; aria-label=&quot;Anchor link for: store-the-connection-pool&quot;&gt;Store the Connection Pool&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Create a struct to store the database connection pool:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;struct&lt;/span&gt;&lt;span&gt; AppData {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;    db_pool&lt;/span&gt;&lt;span&gt;: SqlitePool,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Next, initialize the connection pool:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #65737E;&quot;&gt;// Create a connection pool&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;let&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; db_pool&lt;/span&gt;&lt;span&gt;: SqlitePool =&lt;/span&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt; block_on&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;establish_connection&lt;/span&gt;&lt;span&gt;());&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Store the connection pool in the application state:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; app&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;manage&lt;/span&gt;&lt;span&gt;(AppData { db_pool });&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;access-the-database-in-an-async-command&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#access-the-database-in-an-async-command&quot; aria-label=&quot;Anchor link for: access-the-database-in-an-async-command&quot;&gt;Access the Database in an Async Command&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;To interact with the database from an asynchronous command, define a Tauri command like this:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#[&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;tauri&lt;/span&gt;&lt;span&gt;::&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;command&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;async&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; fn&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt; db_test&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;state&lt;/span&gt;&lt;span&gt;: State&amp;lt;&amp;#39;_, AppData&amp;gt;) -&amp;gt; Result&amp;lt;(), String&amp;gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #65737E;&quot;&gt;    // You can now interact with the database using `state.db_pool`&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Ok(())&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+  </entry>
+  <entry>
+    <title>Build a todo app with gRPC</title>
+    <link rel="alternate" type="text/html" href="https://goroji.com/posts/todo-grpc/"/>
+    <id>https://goroji.com/posts/todo-grpc/</id>
+    <published>2025-02-26T00:00:00+00:00</published>
+    <updated>2025-02-26T00:00:00+00:00</updated>
+    <summary>a todo app (server, client) built with gRPC protocol in Nodejs</summary>
+    <content type="html">&lt;p&gt;In this post, we&apos;ll build a simple to-do app using the gRPC protocol, following these steps:&lt;/p&gt;
+&lt;h2 id=&quot;initialize-the-project&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#initialize-the-project&quot; aria-label=&quot;Anchor link for: initialize-the-project&quot;&gt;Initialize the Project&lt;/a&gt;&lt;/h2&gt;
+&lt;h3 id=&quot;1-start-a-new-node-js-project&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#1-start-a-new-node-js-project&quot; aria-label=&quot;Anchor link for: 1-start-a-new-node-js-project&quot;&gt;1. Start a New Node.js Project&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;Create a new directory for your project:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;$&lt;/span&gt;&lt;span&gt; mkdir todo-grpc&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Navigate to the newly created directory and initialize the Node.js project:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;$&lt;/span&gt;&lt;span&gt; npm init&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This command generates a &lt;code&gt;package.json&lt;/code&gt; file. In this file, add the following entry to enable ES6 modules instead of CommonJS:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;json&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;type&lt;/span&gt;&lt;span&gt;&amp;quot;: &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;module&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;2-install-dependencies&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#2-install-dependencies&quot; aria-label=&quot;Anchor link for: 2-install-dependencies&quot;&gt;2. Install Dependencies&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;Install the necessary dependencies:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;@grpc/grpc-js&lt;/code&gt;: The gRPC client&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;@grpc/proto-loader&lt;/code&gt;: A utility for loading &lt;code&gt;.proto&lt;/code&gt; files for gRPC services&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;$&lt;/span&gt;&lt;span&gt; npm install @grpc/grpc-js @grpc/proto-loader&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Here are the exact versions used in this post:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;json&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;@grpc/grpc-js&lt;/span&gt;&lt;span&gt;&amp;quot;: &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;^1.12.6&lt;/span&gt;&lt;span&gt;&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;@grpc/proto-loader&lt;/span&gt;&lt;span&gt;&amp;quot;: &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;^0.7.13&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;3-create-required-files&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#3-create-required-files&quot; aria-label=&quot;Anchor link for: 3-create-required-files&quot;&gt;3. Create Required Files&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;Create the required files for the project:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;$&lt;/span&gt;&lt;span&gt; touch todo.proto server.js client.js&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;defining-the-schema&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#defining-the-schema&quot; aria-label=&quot;Anchor link for: defining-the-schema&quot;&gt;Defining the Schema&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Let’s start by defining the schema for communication between the server and the client.&lt;/p&gt;
+&lt;p&gt;In the &lt;code&gt;todo.proto&lt;/code&gt; file, create a package called &lt;code&gt;todoPackage&lt;/code&gt; and define a service named &lt;code&gt;Todo&lt;/code&gt;. This service will expose methods for communication:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;createTodo&lt;/code&gt;&lt;/strong&gt;: Creates a new to-do item. It accepts a &lt;code&gt;TodoItem&lt;/code&gt; (which we&apos;ll define later) and returns the created &lt;code&gt;TodoItem&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;readTodos&lt;/code&gt;&lt;/strong&gt;: Retrieves all to-dos from the server. It takes no parameters and returns a list of &lt;code&gt;TodoItems&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;readTodosStream&lt;/code&gt;&lt;/strong&gt;: Streams to-dos from the server one by one. This method is more efficient for handling large datasets compared to &lt;code&gt;readTodos&lt;/code&gt;, which returns all to-dos in one go.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;proto&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;syntax&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt; &amp;quot;proto3&amp;quot;&lt;/span&gt;&lt;span&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;package&lt;/span&gt;&lt;span&gt; todoPackage;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;service&lt;/span&gt;&lt;span style=&quot;color: #EBCB8B;&quot;&gt; Todo&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #65737E;&quot;&gt;    // Unary gRPC&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;    rpc&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt; createTodo&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;TodoItem&lt;/span&gt;&lt;span&gt;) &lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;returns&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;TodoItem&lt;/span&gt;&lt;span&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #65737E;&quot;&gt;    // Synchronous&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;    rpc&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt; readTodos&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;NoParams&lt;/span&gt;&lt;span&gt;) &lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;returns&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;TodoItems&lt;/span&gt;&lt;span&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #65737E;&quot;&gt;    // Server streaming&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;    rpc&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt; readTodosStream&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;NoParams&lt;/span&gt;&lt;span&gt;) &lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;returns&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;stream&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; TodoItem&lt;/span&gt;&lt;span&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;};&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;We also need to define the types used in the method parameters and return types:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;NoParams&lt;/code&gt;&lt;/strong&gt;: A method with no parameters.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;TodoItem&lt;/code&gt;&lt;/strong&gt;: Defines the structure of a single to-do item.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;TodoItems&lt;/code&gt;&lt;/strong&gt;: Contains a property &lt;code&gt;items&lt;/code&gt;, which is a list of &lt;code&gt;TodoItem&lt;/code&gt; objects. Lists/arrays are represented using the &lt;code&gt;repeated&lt;/code&gt; keyword.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;proto&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;message&lt;/span&gt;&lt;span style=&quot;color: #EBCB8B;&quot;&gt; NoParams&lt;/span&gt;&lt;span&gt; {};&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;message&lt;/span&gt;&lt;span style=&quot;color: #EBCB8B;&quot;&gt; TodoItem&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #EFF1F5;&quot;&gt;    int32&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; id&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: #D08770;&quot;&gt; 1&lt;/span&gt;&lt;span&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #EFF1F5;&quot;&gt;    string&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; text&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: #D08770;&quot;&gt; 2&lt;/span&gt;&lt;span&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;};&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;message&lt;/span&gt;&lt;span style=&quot;color: #EBCB8B;&quot;&gt; TodoItems&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;    repeated&lt;/span&gt;&lt;span style=&quot;color: #EFF1F5;&quot;&gt; TodoItem&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; items&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: #D08770;&quot;&gt; 1&lt;/span&gt;&lt;span&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;};&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;building-the-server&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#building-the-server&quot; aria-label=&quot;Anchor link for: building-the-server&quot;&gt;Building the Server&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Now, let’s build the server.&lt;/p&gt;
+&lt;p&gt;First, import the necessary dependencies:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;javascript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;import&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; grpc&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; from&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;@grpc/grpc-js&lt;/span&gt;&lt;span&gt;&amp;quot;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;import&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; protoLoader&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; from&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;@grpc/proto-loader&lt;/span&gt;&lt;span&gt;&amp;quot;;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Next, load the schema we defined in &lt;code&gt;todo.proto&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;javascript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;const&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; packageDef&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; protoLoader&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt;loadSync&lt;/span&gt;&lt;span&gt;(&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;todo.proto&lt;/span&gt;&lt;span&gt;&amp;quot;, {});&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;const&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; grpcObject&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; grpc&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt;loadPackageDefinition&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;packageDef&lt;/span&gt;&lt;span&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #65737E;&quot;&gt;// Access the defined package using dot notation&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;const&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; todoPackage&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; grpcObject&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;todoPackage&lt;/span&gt;&lt;span&gt;;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Create an instance of the gRPC server and add the &lt;code&gt;Todo&lt;/code&gt; service:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;javascript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;const&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; server&lt;/span&gt;&lt;span&gt; = new grpc.&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt;Server&lt;/span&gt;&lt;span&gt;();&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;server&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt;addService&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;todoPackage&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;Todo&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;service&lt;/span&gt;&lt;span&gt;, {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  createTodo:&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; createTodo&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  readTodos:&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; readTodos&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  readTodosStream:&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; readTodosStream&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;});&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;const&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; todos&lt;/span&gt;&lt;span&gt; = [];&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Next, implement the methods for the &lt;code&gt;Todo&lt;/code&gt; service:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;javascript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #65737E;&quot;&gt;// Unary gRPC method&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt; createTodo&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;call&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; callback&lt;/span&gt;&lt;span&gt;) {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;  const&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; todoItem&lt;/span&gt;&lt;span&gt; = {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    id:&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; todos&lt;/span&gt;&lt;span&gt;.length,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    text:&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; call&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;request&lt;/span&gt;&lt;span&gt;.text,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  };&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #EBCB8B;&quot;&gt;  todos&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;push&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;todoItem&lt;/span&gt;&lt;span&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;  callback&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #D08770;&quot;&gt;null&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; todoItem&lt;/span&gt;&lt;span&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #65737E;&quot;&gt;// Sync gRPC method&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt; readTodos&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;call&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; callback&lt;/span&gt;&lt;span&gt;) {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;  callback&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #D08770;&quot;&gt;null&lt;/span&gt;&lt;span&gt;, { items:&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; todos&lt;/span&gt;&lt;span&gt; });&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #65737E;&quot;&gt;// Server streaming gRPC method&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt; readTodosStream&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;call&lt;/span&gt;&lt;span&gt;) {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #EBCB8B;&quot;&gt;  todos&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;forEach&lt;/span&gt;&lt;span&gt;((&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;todo&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; =&amp;gt;&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #EBCB8B;&quot;&gt;    call&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;write&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;todo&lt;/span&gt;&lt;span&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  });&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #EBCB8B;&quot;&gt;  call&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;end&lt;/span&gt;&lt;span&gt;();&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;todos&lt;/code&gt; array acts as in-memory storage for the to-dos.&lt;/p&gt;
+&lt;h3 id=&quot;key-notes&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#key-notes&quot; aria-label=&quot;Anchor link for: key-notes&quot;&gt;Key Notes:&lt;/a&gt;&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;createTodo&lt;/code&gt; method&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;We access the incoming to-do item via &lt;code&gt;call.request&lt;/code&gt;, which is similar to accessing &lt;code&gt;request.body&lt;/code&gt; in REST APIs.&lt;/li&gt;
+&lt;li&gt;After saving the to-do in the array, we call the callback with the created item.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;readTodos&lt;/code&gt; method&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;This method returns all to-dos at once by invoking the callback with the full list.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;readTodosStream&lt;/code&gt; method&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;We stream each to-do item individually to the client.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Finally, bind the server to a port and start listening:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;javascript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;server&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt;bindAsync&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;0.0.0.0:3000&lt;/span&gt;&lt;span&gt;&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;  grpc&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;ServerCredentials&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt;createInsecure&lt;/span&gt;&lt;span&gt;(),&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  ()&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; =&amp;gt;&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #EBCB8B;&quot;&gt;    console&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;log&lt;/span&gt;&lt;span&gt;(&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;Server is listening on port 3000&lt;/span&gt;&lt;span&gt;&amp;quot;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;);&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;building-the-client&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#building-the-client&quot; aria-label=&quot;Anchor link for: building-the-client&quot;&gt;Building the Client&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The client setup is similar to the server, so we will skip the repeated steps.&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;javascript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;import&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; grpc&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; from&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;@grpc/grpc-js&lt;/span&gt;&lt;span&gt;&amp;quot;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;import&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; protoLoader&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; from&lt;/span&gt;&lt;span&gt; &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;@grpc/proto-loader&lt;/span&gt;&lt;span&gt;&amp;quot;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;const&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; packageDef&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; protoLoader&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt;loadSync&lt;/span&gt;&lt;span&gt;(&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;todo.proto&lt;/span&gt;&lt;span&gt;&amp;quot;, {});&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;const&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; grpcObject&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; grpc&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt;loadPackageDefinition&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;packageDef&lt;/span&gt;&lt;span&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;const&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; todoPackage&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; grpcObject&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;todoPackage&lt;/span&gt;&lt;span&gt;;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Next, create a new instance of the &lt;code&gt;Todo&lt;/code&gt; service and specify the server&apos;s address and port:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;javascript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;const&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; client&lt;/span&gt;&lt;span&gt; = new todoPackage.&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt;Todo&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;0.0.0.0:3000&lt;/span&gt;&lt;span&gt;&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  grpc.&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;credentials&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt;createInsecure&lt;/span&gt;&lt;span&gt;()&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;);&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To run the client, execute the following command, passing the to-do text as an argument:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;node&lt;/span&gt;&lt;span&gt; client.js &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;Buy some books&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Inside &lt;code&gt;client.js&lt;/code&gt;, access the command-line argument:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;javascript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;const&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; text&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; process&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;argv&lt;/span&gt;&lt;span&gt;[&lt;/span&gt;&lt;span style=&quot;color: #D08770;&quot;&gt;2&lt;/span&gt;&lt;span&gt;];&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then, invoke the gRPC methods:&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;javascript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #65737E;&quot;&gt;// Unary gRPC method&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;client&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt;createTodo&lt;/span&gt;&lt;span&gt;({ id: -&lt;/span&gt;&lt;span style=&quot;color: #D08770;&quot;&gt;1&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; text&lt;/span&gt;&lt;span&gt; }, (&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;err&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; res&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; =&amp;gt;&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #EBCB8B;&quot;&gt;  console&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;log&lt;/span&gt;&lt;span&gt;({&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    create:&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; res&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  });&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;});&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #65737E;&quot;&gt;// Sync gRPC method&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;client&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt;readTodos&lt;/span&gt;&lt;span&gt;({}, (&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;err&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; res&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; =&amp;gt;&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #EBCB8B;&quot;&gt;  res&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;items&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;forEach&lt;/span&gt;&lt;span&gt;((&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;item&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; =&amp;gt;&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #EBCB8B;&quot;&gt;    console&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;log&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;item&lt;/span&gt;&lt;span&gt;.text);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  });&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;});&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #65737E;&quot;&gt;// Server streaming method&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt;const&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; call&lt;/span&gt;&lt;span&gt; =&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; client&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt;readTodosStream&lt;/span&gt;&lt;span&gt;();&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;call&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt;on&lt;/span&gt;&lt;span&gt;(&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;data&lt;/span&gt;&lt;span&gt;&amp;quot;, (&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;item&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; =&amp;gt;&lt;/span&gt;&lt;span&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #EBCB8B;&quot;&gt;  console&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #96B5B4;&quot;&gt;log&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;item&lt;/span&gt;&lt;span&gt;.text);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;});&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;call&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt;on&lt;/span&gt;&lt;span&gt;(&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;end&lt;/span&gt;&lt;span&gt;&amp;quot;, ()&lt;/span&gt;&lt;span style=&quot;color: #B48EAD;&quot;&gt; =&amp;gt;&lt;/span&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt; console&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span style=&quot;color: #8FA1B3;&quot;&gt;log&lt;/span&gt;&lt;span&gt;(&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;Server done streaming&lt;/span&gt;&lt;span&gt;&amp;quot;));&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;explanation-of-calls&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#explanation-of-calls&quot; aria-label=&quot;Anchor link for: explanation-of-calls&quot;&gt;Explanation of Calls:&lt;/a&gt;&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The first call creates a new to-do on the server.&lt;/li&gt;
+&lt;li&gt;The second call retrieves all to-dos from the server.&lt;/li&gt;
+&lt;li&gt;The third call streams to-dos from the server, with event listeners handling incoming data and the end of the stream.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;running-the-project&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#running-the-project&quot; aria-label=&quot;Anchor link for: running-the-project&quot;&gt;Running the Project&lt;/a&gt;&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;In one terminal, start the server:&lt;/li&gt;
+&lt;/ol&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;node&lt;/span&gt;&lt;span&gt; server.js&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;ol start=&quot;2&quot;&gt;
+&lt;li&gt;In another terminal, run the client multiple times with different to-do texts:&lt;/li&gt;
+&lt;/ol&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #C0C5CE; background-color: #2B303B;&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #BF616A;&quot;&gt;node&lt;/span&gt;&lt;span&gt; client.js &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #A3BE8C;&quot;&gt;Buy some books&lt;/span&gt;&lt;span&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;That’s it! Thanks for reading!&lt;/p&gt;
+</content>
+  </entry>
+</feed>
