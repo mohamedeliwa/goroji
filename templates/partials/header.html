@@ -25,8 +25,8 @@
     {% endif %}
 
     {# Site title #}
-    {% set current_path = current_path | default("/") %}
-    {% if current_path == "/" %}
+    {% set head_path = current_path | default("/") %}
+    {% if head_path == "/" %}
     <title>
         {{ config.title | default("Home") }}
     </title>
@@ -71,11 +71,14 @@
         <meta name="image" content="{{ get_url(path=config.extra.og_image) }}">
         <meta property="og:image" content="{{ get_url(path=config.extra.og_image) }}">
         <meta name="twitter:image" content="{{ get_url(path=config.extra.og_image) }}">
+        <meta name="twitter:card" content="summary_large_image">
     {% endif %}
 
     {# Favicon #}
     {% if config.extra.favicon %}
         <link rel="icon" type="image/svg+xml" href="{{ config.extra.favicon }}" />
+        {#- Safari and iPhone home screens use this PNG; the SVG above switches with the browser's theme. #}
+        <link rel="apple-touch-icon" href="{{ get_url(path='apple-touch-icon.png') }}" />
     {% endif %}
 
     {# Font from cdn or disk #}
@@ -102,7 +105,7 @@
             <script data-goatcounter="https://{{ user }}.{{ host }}/count" async src="{{ get_url(path="js/count.js") }}"></script>
             <noscript>
                 {# EasyList blocks '.com/count?', so we have to use '.com//count' #}
-                <img src="https://{{ user }}.{{ host }}//count?p={{ current_path }}&t={{ page.title or config.title }}">
+                <img src="https://{{ user }}.{{ host }}//count?p={{ head_path }}&t={{ page.title or config.title }}">
             </noscript>
         {% endif %}
     {% endif %}

@@ -17,12 +17,11 @@
     justify-content: space-between;
     align-items: flex-end;
     gap: 1.5rem;
-    padding-bottom: 1.75rem;
+    padding: 4rem 0 1.75rem; // same top space as the /posts and /projects titles
     border-bottom: 1px solid var(--resume-rule);
 
-    .page-header {
-      margin-bottom: 0.4rem;
-      font-weight: normal;
+    .page-title {
+      margin-bottom: 0.5rem;
     }
     .headline {
       margin: 0;
@@ -33,7 +32,7 @@
       flex-wrap: wrap;
       gap: 0.4rem 1rem;
       margin: 0.6rem 0 0;
-      font-size: 0.9em;
+      font-size: var(--meta-size);
     }
   }
 
@@ -57,6 +56,7 @@
 
   .intro {
     margin-top: 1.75rem;
+    max-width: 760px;
   }
 
   .resume-label {
@@ -65,7 +65,7 @@
     gap: 0.9rem;
     margin: 3.5rem 0 0.5rem;
     font-family: var(--text-font);
-    font-size: 0.8em;
+    font-size: var(--label-size);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--resume-accent);
@@ -108,10 +108,13 @@
   }
   .entry-meta {
     text-align: right;
-    font-size: 0.85em;
+    font-size: var(--meta-size);
     color: var(--text-1);
   }
+  // Bullets at the cards' 16px, and no wider than a post's text.
   .entry-body {
+    max-width: 760px;
+    font-size: 0.89em;
     ul {
       margin: 0.75rem 0 0;
       padding-left: 1.25rem;

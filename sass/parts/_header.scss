@@ -5,14 +5,12 @@
     margin: 4rem 0px 1rem 0px;
 }
 
-.centered-header {
-    font-family: var(--header-font);
-    position: absolute;
-    top: 40%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    font-size: 4em;
+// The 404 page.
+.not-found {
+    padding: 4rem 0 2rem;
+    .page-title {
+        margin-bottom: 1rem;
+    }
 }
 
 // Site header (templates/partials/nav.html): title on the left; links, then the theme
@@ -196,7 +194,7 @@
     margin-top: 5rem;
     padding: 1.5rem 0 2.5rem;
     border-top: 1px solid var(--bg-2);
-    font-size: 0.85em;
+    font-size: var(--meta-size);
     color: var(--text-1);
 
     .footer-links {

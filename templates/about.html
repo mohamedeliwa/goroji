@@ -6,7 +6,7 @@
 <main class="resume">
     <header class="resume-header">
         <div>
-            <h1 class="page-header">{{ section.extra.name or section.title }}<span class="primary-color">.</span></h1>
+            <h1 class="page-title">{{ section.extra.name or section.title }}<span class="primary-color">.</span></h1>
             {% if section.extra.headline %}<p class="headline">{{ section.extra.headline }}</p>{% endif %}
             <p class="contact">
                 {%- for social in config.extra.socials or [] %}

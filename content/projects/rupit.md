@@ -4,11 +4,9 @@ description = "a simple CLI tool to run long terminal commands by aliases"
 weight = 2
 
 [extra]
-# local_image = "/projects/project-1.jpg"
-# link_to = "https://github.com/not-matthias/apollo"
 +++
 
-# Intro
+## Intro
 
 Rupit is a straightforward CLI tool designed to execute long, complex, and multi-step terminal commands using aliases.
 
@@ -16,7 +14,7 @@ It leverages a configuration file, `rupit.json`, which holds the list of aliases
 
 It functions similarly to how npm scripts are used in Node.js projects.
 
-# How to use
+## How to use
 
 For Linux users you can use the pre-built binary from the releases <a href="https://github.com/mohamedeliwa/rupit/releases" target="_blank">page</a>, it's built and tested on **Ubuntu 22.04.4 LTS**,
 
@@ -71,14 +69,14 @@ echo "Hello World"
 Hello World
 ```
 
-# Available Commands
+## Available Commands
 
 - `rupit run <alias>` -> to run specific alias command from the config file.
 - `rupit show -c` -> to show the expected path of the config file.
 - `rupit show -a <alias>` -> to print the alias corresponding command without executing it.
 - `rupit help` -> to print the help message
 
-# Links
+## Links
 
 - <a href="https://github.com/mohamedeliwa/rupit" target="_blank">Source code on Github</a>
 <!-- - <a href="#" target="_blank">Posts written for this project</a> -->

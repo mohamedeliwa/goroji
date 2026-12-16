@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "macros/post.html" as post %}
 
 {#- The home page: an intro built from the About section's name and headline and this
     section's text, then the latest posts and the projects. -#}
@@ -44,13 +45,9 @@
             <h2>Projects</h2>
             <a href="{{ projects.permalink }}">All projects →</a>
         </div>
-        <div class="home-projects">
+        <div class="post-cards">
             {%- for p in projects.pages %}
-            <a class="home-project" href="{{ p.extra.link_to or p.permalink }}">
-                <span class="home-project-title">{{ p.title }}</span>
-                {% if p.description %}<span class="home-project-text">{{ p.description }}</span>{% endif %}
-                <span class="home-project-more">View project →</span>
-            </a>
+            {{ post.project_card(p) }}
             {%- endfor %}
         </div>
     </section>

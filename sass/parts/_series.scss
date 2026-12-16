@@ -42,7 +42,7 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.8rem 1.5rem;
-    font-size: 0.9em;
+    font-size: var(--meta-size);
   }
 
   .series-nav-links a {

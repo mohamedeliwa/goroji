@@ -75,7 +75,8 @@ $language-colors: (
 }
 
 code {
-    background-color: var(--bg-primary);
+    // Inline code: a grey that shows on the page background (pre blocks override it).
+    background-color: var(--code-inline-bg);
     padding: 0.1em 0.2em;
     border-radius: 5px;
     border: 1px solid var(--border-color);

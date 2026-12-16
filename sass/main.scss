@@ -25,6 +25,13 @@ html {
   line-height: 1.6em;
 }
 
+// Small text comes in two sizes: meta (dates, reading times, small links) and labels
+// (tiny tags and uppercase captions). 15px and 14px at the desktop's 18px.
+:root {
+  --meta-size: 0.833rem;
+  --label-size: 0.778rem;
+}
+
 .content {
   max-width: 1000px;
   margin: 0 auto;
