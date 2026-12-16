@@ -1,7 +1,7 @@
 +++
 title = "Rupit"
 description = "a simple CLI tool to run long terminal commands by aliases"
-weight = 2
+weight = 8
 
 [extra]
 +++
