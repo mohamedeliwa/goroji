@@ -1,24 +1,38 @@
 // The résumé PDF, built by `src/resume.rs` from content/about/.
 // `data.json` holds the entries; text arrives as runs of plain strings, never as markup.
+//
+// Sizes follow the "clean one-column" design (drawn in CSS px at 96 dpi): 1px = 0.75pt.
+// Text boxes are made as tall as CSS line boxes (line-height 1.45), so the spacing below
+// can be copied from the design's margins and paddings directly.
 
 #let data = json("data.json")
 #let accent = rgb("#c62828")
 #let ink = rgb("#1a1a1a")
-#let muted = rgb("#4d4d4d")
+#let px = 0.75pt
+
+// CSS-like line boxes for Inter: ascender 0.969em + descender 0.242em, plus half of the
+// extra space for line-height 1.45 above and below.
+#let line-box(height) = {
+  let half = (height - 1.211) / 2
+  (top-edge: (0.969 + half) * 1em, bottom-edge: -(0.242 + half) * 1em)
+}
 
 #set document(title: data.name + " – Résumé", author: data.name, date: none)
 #set page(
   paper: "a4",
-  margin: (x: 48pt, top: 42pt, bottom: 48pt),
+  margin: (x: 64 * px, y: 56 * px),
   footer: context {
-    set text(size: 8.5pt, fill: muted)
+    set text(size: 12 * px, fill: rgb("#555555"))
     h(1fr)
     counter(page).display("1 / 1", both: true)
   },
+  footer-descent: 24 * px,
 )
-#set text(font: "Inter", size: 10.5pt, fill: ink, lang: "en")
-#set par(leading: 0.5em, spacing: 0.7em)
-#set list(indent: 1pt, body-indent: 6pt, spacing: 0.45em)
+#set text(font: "Inter", size: 14.5 * px, fill: ink, lang: "en", ..line-box(1.45))
+#set par(leading: 0pt, spacing: 0pt)
+#set list(indent: 3 * px, body-indent: 8 * px, spacing: 2 * px)
+#set block(above: 0pt, below: 0pt)
+#show link: set text(fill: rgb("#222222"))
 
 // One run of text with its style.
 #let run(r) = {
@@ -30,71 +44,92 @@
 }
 #let runs(rs) = rs.map(run).join()
 
-#let body(blocks) = for b in blocks {
+#let body(blocks, gap: 4 * px) = for b in blocks {
   if b.kind == "list" {
-    block(above: 5pt, below: 0pt, list(..b.items.map(runs)))
+    block(above: gap, list(..b.items.map(runs)))
   } else {
-    block(above: 5pt, below: 0pt, runs(b.runs))
+    block(above: gap, runs(b.runs))
   }
 }
 
+// h2 in the design: margin 22px (24px after the first section) above, 4px below.
 // `sticky` keeps a label on the same page as what follows it.
-#let label(title) = block(above: 17pt, below: 4pt, sticky: true, text(
+#let label(title, above: 24 * px, below: 4 * px) = block(above: above, below: below, sticky: true, text(
   font: "Space Grotesk",
-  size: 10.5pt,
+  size: 15 * px,
   weight: "bold",
-  tracking: 1.3pt,
+  tracking: 0.12em,
   fill: accent,
   upper(title),
 ))
 
-#let entry(e) = block(above: 11pt, below: 0pt, breakable: false, {
+#let dates(e) = text(fill: rgb("#444444"), e.dates)
+
+#let experience(e) = block(inset: (top: 8 * px, bottom: 6 * px), breakable: false, width: 100%, {
   grid(
     columns: (1fr, auto),
-    column-gutter: 12pt,
-    {
-      strong(e.title)
-      if e.subtitle != "" [, #e.subtitle]
-    },
-    text(fill: muted, e.dates),
+    column-gutter: 16 * px,
+    { strong(e.title); if e.subtitle != "" [, #e.subtitle] },
+    dates(e),
   )
-  if e.place != "" { block(above: 3pt, below: 0pt, text(size: 9.5pt, fill: muted, e.place)) }
+  if e.place != "" { text(size: 13 * px, fill: rgb("#555555"), e.place) }
   body(e.body)
 })
 
-// Header
-#block(width: 100%, inset: (bottom: 11pt), stroke: (bottom: 1.5pt + ink), below: 0pt, {
-  text(font: "Space Grotesk", size: 25pt, weight: "bold", data.name)
-  if data.headline != "" {
-    block(above: 5pt, below: 0pt, text(size: 12pt, fill: rgb("#333333"), data.headline))
-  }
-  block(above: 7pt, below: 0pt, text(size: 9.5pt, fill: rgb("#333333"),
-    data.contact.map(c => link(c.url, c.label)).join(h(12pt))))
+#let education(e) = block(inset: (y: 6 * px), breakable: false, width: 100%, grid(
+  columns: (1fr, auto),
+  column-gutter: 16 * px,
+  {
+    strong(e.title)
+    if e.place != "" { block(text(fill: rgb("#444444"), e.place)) }
+  },
+  dates(e),
+))
+
+#let activity(e) = block(inset: (y: 6 * px), breakable: false, width: 100%, {
+  grid(
+    columns: (1fr, auto),
+    column-gutter: 16 * px,
+    { strong(e.title); if e.subtitle != "" [, #e.subtitle] },
+    dates(e),
+  )
+  set text(fill: rgb("#444444"))
+  body(e.body, gap: 0pt)
 })
 
-#if data.summary.len() > 0 { block(above: 11pt, below: 0pt, body(data.summary)) }
+// Header
+#block(width: 100%, inset: (bottom: 16 * px), stroke: (bottom: 2 * px + ink), {
+  text(font: "Space Grotesk", size: 34 * px, weight: "bold", top-edge: 0.94em, bottom-edge: -0.21em, data.name)
+  if data.headline != "" {
+    block(above: 2 * px, text(size: 16 * px, fill: rgb("#333333"), data.headline))
+  }
+  block(above: 8 * px, text(size: 13 * px, fill: rgb("#333333"),
+    data.contact.map(c => link(c.url, c.label)).join(h(18 * px))))
+})
+
+#if data.summary.len() > 0 { body(data.summary, gap: 14 * px) }
 
 #if data.experience.len() > 0 {
-  label("Experience")
-  for e in data.experience { entry(e) }
+  label("Experience", above: 22 * px)
+  for e in data.experience { experience(e) }
 }
 
 #if data.skills.len() > 0 {
-  label("Skills")
+  label("Skills", below: 8 * px)
   block(breakable: false, grid(
-    columns: (78pt, 1fr),
-    column-gutter: 12pt,
-    row-gutter: 5pt,
+    columns: (110 * px, 1fr),
+    column-gutter: 16 * px,
+    row-gutter: 4 * px,
     ..data.skills.map(s => (text(weight: "semibold", s.group), s.items)).flatten(),
   ))
 }
 
 #if data.education.len() > 0 {
   label("Education")
-  for e in data.education { entry(e) }
+  for e in data.education { education(e) }
 }
 
 #if data.activities.len() > 0 {
   label("Activities")
-  for e in data.activities { entry(e) }
+  for e in data.activities { activity(e) }
 }
