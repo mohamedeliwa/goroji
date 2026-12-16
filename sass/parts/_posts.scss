@@ -141,6 +141,18 @@
   color: var(--posts-accent);
 }
 
+// A project's optional picture fills the top of its card.
+.project-card-image {
+  display: block;
+  width: calc(100% + 2.7rem);
+  max-width: none;
+  margin: -1.35rem -1.35rem 0.4rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: none;
+  border-radius: 12px 12px 0 0;
+}
+
 .post-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));

@@ -1,14 +1,20 @@
 {% extends "base.html" %}
 {% import "macros/post.html" as post %}
 
+{#- A section shown as a grid of cards, like /projects. -#}
 {% block main_content %}
-    {{ post.page_header(section.title) }}
+<main class="posts">
+    <header class="posts-header">
+        {{ post.page_header(section.title) }}
+        {% if section.description %}<p class="posts-intro">{{ section.description }}</p>{% endif %}
+    </header>
 
-    <main>
-        {{ post.cards_posts(paginator.pages if paginator else section.pages) }}
-    </main>
+    <div class="post-cards">
+        {%- for p in (paginator.pages if paginator else section.pages) %}
+        {{ post.project_card(p) }}
+        {%- endfor %}
+    </div>
 
-    {% if paginator %}
-        {{ post.pagination(paginator) }}
-    {% endif %}
+    {% if paginator %}{{ post.pagination(paginator) }}{% endif %}
+</main>
 {% endblock main_content %}

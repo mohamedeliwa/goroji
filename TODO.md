@@ -7,4 +7,4 @@
 - [x] redesign the posts list and post pages to match the new home page (design options first)
 - [ ] write a post about building the site with the Rust builder
 - [ ] delete the merged branches (resume, home-nav) locally and on GitHub
-- [ ] make /projects match the new posts cards
+- [x] make /projects match the new posts cards
