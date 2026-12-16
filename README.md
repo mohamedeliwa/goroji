@@ -29,10 +29,13 @@ On this Windows machine, Smart App Control blocks programs built locally, so the
 in Docker (Docker Desktop must be running):
 
 ```bash
-./serve.sh           # http://127.0.0.1:1111
+./serve.sh           # http://127.0.0.1:1111, stop with Ctrl+C
 ./build.sh run -- build
 ./build.sh test
 ```
+
+If the terminal running `./serve.sh` was closed, stop the server with `docker stop goroji-serve`;
+starting `./serve.sh` again also replaces it.
 
 `build` also takes `--base-url URL` and `--output DIR`; `serve` takes `--port` and `--bind`.
 
