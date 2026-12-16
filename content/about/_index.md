@@ -16,7 +16,7 @@ summary = "Senior full-stack engineer with six years of experience building web 
 
 I’m a senior full-stack engineer with six years of experience building web products in TypeScript and Rust, for companies in Saudi Arabia, Qatar and the USA.
 
-At HAD For Communications & IT I built the back ends of three Saudi government platforms, among them the General Presidency for Religious Affairs’ Imamz app and the King Salman Global Academy for Arabic Language’s Al-Mustashar, each of which passed security audits by government authorities and independent security firms.
+At HAD For Communications & IT I built the back ends of three Saudi government platforms, among them the Presidency of Religious Affairs’ Imamz app and the King Salman Global Academy for Arabic Language’s Al-Mustashar, each of which passed security audits by government authorities and independent security firms.
 
 At <a href="https://viabook.io/" target="_blank">ViaBook</a> I built a multi-tenant booking platform end to end, from the PostgreSQL schema and NestJS API to the React dashboard, CI/CD and cloud infrastructure.
 

@@ -17,7 +17,7 @@ employment_type="Contract"
 - Built the back ends of three **Saudi government platforms**, all of which **passed security
   audits** by government authorities and independent security firms.
 - <a href="https://play.google.com/store/apps/details?id=com.moathemam" target="_blank">**Imamz**</a>:
-  the official app of the General Presidency for Religious Affairs, with imam and muezzin
+  the official app of the Presidency of Religious Affairs at the Two Holy Mosques, with imam and muezzin
   schedules, the adhan and a sermon archive (10K+ downloads).
 - <a href="https://almustashar.ksaa.gov.sa/" target="_blank">**Al-Mustashar**</a>: the King Salman
   Global Academy for Arabic Language’s platform that routes language questions to specialists and
