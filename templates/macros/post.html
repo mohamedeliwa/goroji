@@ -1,144 +1,103 @@
-{# Post macros, ported from the original Apollo theme. #}
+{# Post macros: the page title block, post cards, the post page, and paging. #}
 
+{# The page title: big Space Grotesk words with a red dot. #}
 {% macro page_header(title) %}
-    <div class="page-header">
-        {{ title }}<span class="primary-color" style="font-size: 1.6em">.</span>
-    </div>
+    <h1 class="page-title">{{ title }}<span class="primary-color">.</span></h1>
 {% endmacro %}
 
-{% macro list_posts(pages) %}
-<ul>
-    {%- for page in pages %}
-    <li class="list-item">
-    <section>
-        <div class="post-header">
-            <time>{{ page.date | date(format="%Y-%m-%d") }}</time>
-
-            <div>
-                <h1 class="title">
-                    <a href={{ page.permalink }}>{{page.title}}</a>
-
-                    {% if page.draft %}
-                    <span class="draft-label">DRAFT</span>
-                    {% endif %}
-                </h1>
-
-                <div class="meta">
-                    {% if page.series_parts %}
-                    <span class="series-label">Series · {{ page.series_parts }} part{% if page.series_parts != 1 %}s{% endif %}</span>
-                    {% endif %}
-                    <div class="description">
-                        {% if page.description %}
-                        {{ page.description }}
-                        {% elif page.summary %}
-                        {{ page.summary | safe }}&hellip;
-                        {% endif %}
-                    </div>
-
-                    {% if page.description or page.summary %}
-                    <a class="readmore" href={{ page.permalink }}>Read more ⟶</a>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-    </section>
-  </li>
-    {% endfor -%}
-</ul>
+{# One card on /posts. `wide` is the newest post on the first page. A series is one card
+   that links to the series page. #}
+{% macro post_card(page, wide=false) %}
+<a class="post-card{% if wide %} post-card-wide{% endif %}" href="{{ page.permalink }}">
+    <span class="post-card-meta">
+        {%- if wide %}<span class="post-card-latest">Latest</span>{% endif %}
+        {%- if page.date %}<time datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time>{% endif %}
+        {%- if page.series_parts %}<span class="series-label">Series · {{ page.series_parts }} part{% if page.series_parts != 1 %}s{% endif %}</span>
+        {%- elif page.reading_time %}<span>{{ page.reading_time }} min read</span>{% endif %}
+        {%- if page.draft %}<span class="draft-label">DRAFT</span>{% endif %}
+    </span>
+    <span class="post-card-title">{{ page.title }}</span>
+    {%- if page.description %}
+    <span class="post-card-text">{{ page.description }}</span>
+    {%- elif page.summary %}
+    <span class="post-card-text">{{ page.summary | safe }}&hellip;</span>
+    {%- endif %}
+    <span class="post-card-more">{% if page.series_parts %}See the series{% else %}Read the post{% endif %} →</span>
+</a>
 {% endmacro %}
 
-{% macro home_page(section) %}
-<main>
-    <article>
-        <section class="body">
-            {{ page_header(section.title) }}
-            {{ section.content | safe }}
-        </section>
-    </article>
-</main>
+{# "On this page": the page's ## headings, with ### under them. #}
+{% macro toc(page) %}
+<nav class="page-toc" aria-label="On this page">
+    <span class="page-toc-title">On this page</span>
+    <ul>
+        {%- for h in page.toc %}
+        <li><a href="{{ h.permalink | safe }}">{{ h.title }}</a>
+            {%- if h.children %}
+            <ul>
+                {%- for c in h.children %}
+                <li><a href="{{ c.permalink | safe }}">{{ c.title }}</a></li>
+                {%- endfor %}
+            </ul>
+            {%- endif %}
+        </li>
+        {%- endfor %}
+    </ul>
+</nav>
 {% endmacro %}
 
+{# "← Older" / "Newer →" for a post: its neighbours in the /posts list. #}
+{% macro page_neighbours(page) %}
+{%- set posts = get_section(path="posts/_index.md").pages %}
+{%- set n = namespace(at=-1) %}
+{%- for p in posts %}{% if p.permalink == page.permalink %}{% set n.at = loop.index0 %}{% endif %}{% endfor %}
+{%- if n.at >= 0 and posts | length > 1 %}
+<nav class="post-neighbours" aria-label="More posts">
+    {%- if n.at + 1 < posts | length %}{% set older = posts[n.at + 1] %}
+    <a class="older" href="{{ older.permalink }}"><small>← Older</small>{{ older.title }}</a>
+    {%- endif %}
+    {%- if n.at > 0 %}{% set newer = posts[n.at - 1] %}
+    <a class="newer" href="{{ newer.permalink }}"><small>Newer →</small>{{ newer.title }}</a>
+    {%- endif %}
+</nav>
+{%- endif %}
+{% endmacro %}
+
+{# A post or project page: title block, then "On this page" beside the text. #}
 {% macro content(page, config) %}
-<main>
-    <article>
-        <div class="title">
-            {{ page_header(page.title) }}
-
-                <div class="meta">
-                    {% if page.date %}
-                        Posted on <time>{{ page.date | date(format="%Y-%m-%d") }}</time>
-                    {% endif %}
-
-                    {% if page.updated %}
-                        :: Updated on <time>{{ page.updated | date(format="%Y-%m-%d") }}</time>
-                    {% endif %}
-
-                    {% if page.extra.read_time %}
-                        :: <time>{{ page.reading_time }}</time> Min Read
-                    {% endif %}
-
-                    {% if page.draft %}
-                        <span class="draft-label">DRAFT</span>
-                    {% endif %}
-
-                </div>
-
-                {% if page.series %}
-                <div class="meta series-part">
-                    Part {{ page.series.part }} of {{ page.series.total }} ·
-                    <a href="{{ page.series.permalink }}">{{ page.series.title }}</a>
-                </div>
-                {% endif %}
-        </div>
-
-        {% if page.extra.tldr %}
-            <div class="tldr">
-                <strong>tl;dr:</strong>
-                {{ page.extra.tldr }}
-            </div>
-        {% endif %}
-
-        {# Optional table of contents #}
-        {% if config.extra.toc and page.toc %}
-            <div class="toc-container">
-                <h1 class="toc-title">Table of Contents</h1>
-                <ul class="toc-list">
-                    {% for h1 in page.toc %}
-                        <li>
-                            <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
-                            {% if h1.children %}
-                                <ul>
-                                    {% for h2 in h1.children %}
-                                        <li>
-                                            <a href="{{ h2.permalink | safe }}">{{ h2.title }}</a>
-                                        </li>
-
-                                        {% if h2.children %}
-                                            <ul>
-                                                {% for h3 in h2.children %}
-                                                    <li>
-                                                        <a href="{{ h3.permalink | safe }}">{{ h3.title }}</a>
-                                                    </li>
-                                                {% endfor %}
-                                            </ul>
-                                        {% endif %}
-                                    {% endfor %}
-                                </ul>
-                            {% endif %}
-                        </li>
-                    {% endfor %}
-                </ul>
-            </div>
-        {% endif %}
-
-        <section class="body">
-            {{ page.content | safe }}
-        </section>
-
+{%- set section_name = page.path | trim("/") | split("/") | first %}
+<main class="post">
+    <header class="post-header">
+        <a class="post-back" href="{{ get_url(path=section_name) }}">← All {{ section_name }}</a>
+        {{ page_header(page.title) }}
+        {% if page.description %}<p class="post-lead">{{ page.description }}</p>{% endif %}
+        <p class="post-meta">
+            {%- if page.date %}<time datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time>{% endif %}
+            {%- if page.updated %}<span>Updated on <time datetime="{{ page.updated }}">{{ page.updated | date(format="%Y-%m-%d") }}</time></span>{% endif %}
+            {%- if page.reading_time %}<span>{{ page.reading_time }} min read</span>{% endif %}
+            {%- if page.draft %}<span class="draft-label">DRAFT</span>{% endif %}
+        </p>
         {% if page.series %}
-        {{ series_nav(page.series) }}
+        <p class="post-meta series-part">Part {{ page.series.part }} of {{ page.series.total }} · <a href="{{ page.series.permalink }}">{{ page.series.title }}</a></p>
         {% endif %}
-    </article>
+    </header>
+
+    <div class="post-layout{% if config.extra.toc and page.toc %} has-toc{% endif %}">
+        {% if config.extra.toc and page.toc %}{{ toc(page) }}{% endif %}
+        <article class="post-body">
+            {% if page.extra.tldr %}
+            <div class="tldr"><strong>tl;dr:</strong> {{ page.extra.tldr }}</div>
+            {% endif %}
+
+            {{ page.content | safe }}
+
+            {% if page.series %}
+            {{ series_nav(page.series) }}
+            {% elif section_name == "posts" %}
+            {{ page_neighbours(page) }}
+            {% endif %}
+        </article>
+    </div>
 </main>
 {% endmacro %}
 
@@ -185,40 +144,25 @@
 {% endmacro %}
 
 {% macro pagination(paginator) %}
-        <ul class="pagination">
-            {% if paginator.previous %}
-                <span class="page-item page-prev">
-                    <a href={{ paginator.previous }} class="page-link" aria-label="Previous"><span aria-hidden="true">← Prev</span></a>
-                </span>
-            {% endif %}
-
-            {% if paginator.next %}
-                <span class="page-item page-next">
-                    <a href={{ paginator.next }} class="page-link" aria-label="Next"><span aria-hidden="true">Next →</span></a>
-                </span>
-            {% endif %}
-        </ul>
+<nav class="pagination" aria-label="Pages">
+    {%- if paginator.previous %}<a class="previous" href="{{ paginator.previous }}">← Newer</a>{% endif %}
+    {%- if paginator.next %}<a class="next" href="{{ paginator.next }}">Older →</a>{% endif %}
+</nav>
 {% endmacro %}
 
-{# Previous/next links at the bottom of a series part. #}
+{# The box at the end of a series part: where it sits, and the parts either side. #}
 {% macro series_nav(series) %}
 <nav class="series-nav" aria-label="{{ series.title }}">
-    {% if series.previous %}
-    <a class="previous" href="{{ series.previous.permalink }}">
-        <small>← Part {{ series.previous.part }}</small>
-        {{ series.previous.title }}
-    </a>
-    {% endif %}
-    {% if series.next %}
-    <a class="next" href="{{ series.next.permalink }}">
-        <small>Part {{ series.next.part }} →</small>
-        {{ series.next.title }}
-    </a>
-    {% else %}
-    <a class="next" href="{{ series.permalink }}">
-        <small>The end</small>
-        Back to {{ series.title }}
-    </a>
-    {% endif %}
+    <span class="series-nav-title">Part {{ series.part }} of {{ series.total }} · <a href="{{ series.permalink }}">{{ series.title }}</a></span>
+    <span class="series-nav-links">
+    {%- if series.previous %}
+    <a class="previous" href="{{ series.previous.permalink }}"><small>← Part {{ series.previous.part }}</small>{{ series.previous.title }}</a>
+    {%- endif %}
+    {%- if series.next %}
+    <a class="next" href="{{ series.next.permalink }}"><small>Part {{ series.next.part }} →</small>{{ series.next.title }}</a>
+    {%- else %}
+    <a class="next" href="{{ series.permalink }}"><small>The end</small>Back to {{ series.title }}</a>
+    {%- endif %}
+    </span>
 </nav>
 {% endmacro %}

@@ -1,0 +1,366 @@
+// The posts list (templates/section.html), post and project pages (macros/post.html,
+// content) and series pages. Colors come from the theme, so both themes work.
+
+:root {
+  --posts-accent: #c62828;
+}
+:root.dark {
+  --posts-accent: #ef5350;
+}
+
+// "Title." in Space Grotesk; used by every page_header.
+.page-title {
+  margin: 0;
+  font-family: var(--header-font);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 7vw, 56px);
+  line-height: 1.1;
+  &::before {
+    content: none;
+  }
+}
+
+// Cards and buttons are links: drop the theme's underline and red hover fill.
+.post-card,
+.post-neighbours a,
+.pagination a,
+.subscribe,
+.post-back {
+  border-bottom: none;
+  &:hover {
+    background-color: transparent;
+    color: inherit;
+  }
+}
+
+/* ---------- /posts ---------- */
+
+.posts-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 4rem 0 2.2rem;
+}
+
+.posts-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.subscribe {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  font-size: 0.85em;
+  color: var(--text-1);
+  svg {
+    color: var(--primary-color);
+    max-height: none;
+  }
+  &:hover {
+    color: var(--posts-accent);
+  }
+}
+
+.posts-intro {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--text-1);
+}
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.35rem;
+  border: 1px solid var(--bg-2);
+  border-radius: 12px;
+  background-color: var(--bg-1);
+  &:hover {
+    background-color: var(--bg-1);
+    border-color: var(--primary-color);
+  }
+}
+
+.post-card-wide {
+  padding: 1.8rem;
+  .post-card-title {
+    font-size: clamp(1.6rem, 4vw, 1.9rem);
+    line-height: 1.2;
+  }
+  .post-card-text {
+    font-size: 0.95em;
+    max-width: 40rem;
+  }
+}
+
+.post-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 1rem;
+  font-size: 0.78em;
+  color: var(--text-1);
+  time {
+    color: inherit;
+  }
+  .series-label {
+    margin: 0;
+  }
+}
+
+.post-card-latest {
+  color: var(--posts-accent);
+  font-weight: bold;
+}
+
+.post-card-title {
+  font-family: var(--header-font);
+  font-size: 1.22em;
+  font-weight: bold;
+  line-height: 1.3;
+}
+
+.post-card-text {
+  font-size: 0.89em;
+  color: var(--text-1);
+  // A summary (the text above <!-- more -->) arrives as paragraphs.
+  p {
+    display: inline;
+    margin: 0;
+  }
+}
+
+.post-card-more {
+  margin-top: auto;
+  font-size: 0.8em;
+  color: var(--posts-accent);
+}
+
+.post-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.1rem;
+  margin-top: 1.1rem;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.1em;
+    border: 1px solid var(--bg-2) !important;
+    border-radius: 999px;
+    font-size: 0.9em;
+    &:hover {
+      border-color: var(--primary-color) !important;
+    }
+  }
+  .next {
+    margin-left: auto;
+  }
+}
+
+/* ---------- a post or project page ---------- */
+
+.post-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 3.5rem 0 1.8rem;
+  border-bottom: 1px solid var(--bg-2);
+
+  .page-title {
+    max-width: 50rem;
+    font-size: clamp(2rem, 6vw, 48px);
+  }
+}
+
+.post-back {
+  font-size: 0.83em;
+  color: var(--text-1);
+  &:hover {
+    color: var(--posts-accent);
+  }
+}
+
+.post-lead {
+  margin: 0;
+  max-width: 44rem;
+  font-size: 1.1em;
+  color: var(--text-1);
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin: 0;
+  font-size: 0.83em;
+  color: var(--text-1);
+  time {
+    color: inherit;
+  }
+}
+
+// "On this page" beside the text; above it when there is no room.
+.post-layout {
+  padding-top: 2.2rem;
+  .post-body {
+    max-width: 760px;
+  }
+  &.has-toc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 2rem 2.7rem;
+    .post-body {
+      flex: 999 1 560px;
+      min-width: 0;
+      max-width: 720px;
+    }
+  }
+}
+
+.page-toc {
+  flex: 1 1 200px;
+  max-width: 220px;
+  position: sticky;
+  top: 1.5rem;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  font-size: 0.83em;
+
+  .page-toc-title {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-size: 0.85em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-1);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  ul ul {
+    padding-left: 0.9rem;
+    font-size: 0.95em;
+  }
+  li {
+    margin: 0.35rem 0;
+  }
+  a {
+    display: block;
+    padding-left: 0.7rem;
+    border-bottom: none;
+    border-left: 2px solid var(--bg-2);
+    line-height: 1.4;
+    &:hover {
+      background-color: transparent;
+      color: var(--posts-accent);
+    }
+    &[aria-current="true"] {
+      border-left-color: var(--primary-color);
+      color: var(--posts-accent);
+      font-weight: bold;
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  .page-toc {
+    position: static;
+    max-width: none;
+    max-height: none;
+    flex-basis: 100%;
+  }
+}
+
+// Headings in the text: Space Grotesk, one red # for ##, two for ###.
+.post-body {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--header-font);
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 2.4rem 0 0.7rem;
+    scroll-margin-top: 1.5rem;
+    a {
+      border-bottom: none;
+      &:hover {
+        background-color: transparent;
+        color: var(--posts-accent);
+      }
+    }
+  }
+  h1::before,
+  h2::before {
+    content: "# ";
+  }
+  h3::before {
+    content: "## ";
+  }
+  h4::before {
+    content: "### ";
+  }
+  h1,
+  h2 {
+    font-size: 1.65rem;
+  }
+  h3 {
+    font-size: 1.3rem;
+  }
+  h4 {
+    font-size: 1.1rem;
+  }
+  > :first-child {
+    margin-top: 0;
+  }
+  pre {
+    border-radius: 10px;
+    font-size: 0.85em;
+  }
+}
+
+// "← Older" / "Newer →" at the end of a post.
+.post-neighbours {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin-top: 3.5rem;
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--bg-2) !important;
+    border-radius: 10px;
+    font-weight: bold;
+    &:hover {
+      border-color: var(--primary-color) !important;
+    }
+  }
+  small {
+    font-weight: normal;
+    font-size: 0.8em;
+    color: var(--text-1);
+  }
+  .newer {
+    grid-column: -2;
+    text-align: right;
+  }
+}

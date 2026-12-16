@@ -68,8 +68,10 @@ The post body, in markdown.
   `<!-- more -->` line in the body.
 - New posts, and each part of a series, go into the Atom feed at `/atom.xml` with their full
   text; `description` is the summary feed readers show.
-- Headings (`##`, `###`, `####`) make up the table of contents at the top of the post, and each
-  gets a link you can share, such as `/posts/my-post/#installation`.
+- `##` headings, with `###` under them, make up the "On this page" list beside the post (above it
+  on phones), and each gets a link you can share, such as `/posts/my-post/#installation`.
+- /posts shows posts as cards, the newest one wide. The line under "Posts." is `description` in
+  `content/posts/_index.md`.
 
 Optional extras, under `[extra]` at the end of the front matter:
 
