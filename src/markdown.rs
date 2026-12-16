@@ -59,7 +59,10 @@ fn unique_anchor(anchors: &HashSet<String>, name: &str) -> String {
     if !anchors.contains(name) {
         return name.to_string();
     }
-    (1..).map(|n| format!("{name}-{n}")).find(|c| !anchors.contains(c)).unwrap()
+    (1..)
+        .map(|n| format!("{name}-{n}"))
+        .find(|c| !anchors.contains(c))
+        .unwrap()
 }
 
 fn escape(s: &str) -> String {
@@ -87,20 +90,22 @@ fn is_external(link: &str) -> bool {
 
 fn has_scheme(link: &str) -> bool {
     link.split_once(':').is_some_and(|(scheme, _)| {
-        !scheme.is_empty() && scheme.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
+        !scheme.is_empty()
+            && scheme
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || c == '-')
     })
 }
 
 /// Rewrites links the way Zola does: `#x` and `file.png` become absolute on the current page.
 fn fix_link(link: &str, permalink: &str) -> String {
-    if link.starts_with('#') && link.len() > 1 {
-        format!("{permalink}{link}")
-    } else if !link.starts_with('/')
+    let anchor = link.starts_with('#') && link.len() > 1;
+    let relative = !link.is_empty()
+        && !link.starts_with(['/', '#'])
         && !link.starts_with("..")
-        && !link.starts_with('#')
         && !has_scheme(link)
-        && !is_external(link)
-    {
+        && !is_external(link);
+    if anchor || relative {
         format!("{permalink}{link}")
     } else {
         link.to_string()
@@ -169,13 +174,33 @@ pub fn render(markdown: &str, ctx: &Context) -> Rendered {
         }
 
         let event = match event {
-            Event::Start(Tag::Link { link_type, dest_url, title, id }) => {
+            Event::Start(Tag::Link {
+                link_type,
+                dest_url,
+                title,
+                id,
+            }) => {
                 let dest_url: CowStr = fix_link(&dest_url, ctx.permalink).into();
-                Event::Start(Tag::Link { link_type, dest_url, title, id })
+                Event::Start(Tag::Link {
+                    link_type,
+                    dest_url,
+                    title,
+                    id,
+                })
             }
-            Event::Start(Tag::Image { link_type, dest_url, title, id }) => {
+            Event::Start(Tag::Image {
+                link_type,
+                dest_url,
+                title,
+                id,
+            }) => {
                 let dest_url: CowStr = fix_link(&dest_url, ctx.permalink).into();
-                Event::Start(Tag::Image { link_type, dest_url, title, id })
+                Event::Start(Tag::Image {
+                    link_type,
+                    dest_url,
+                    title,
+                    id,
+                })
             }
             other => other,
         };
@@ -188,7 +213,9 @@ pub fn render(markdown: &str, ctx: &Context) -> Rendered {
                 };
                 code = Some((info, String::new()));
             }
-            Event::Start(Tag::Heading { level, id, classes, .. }) => {
+            Event::Start(Tag::Heading {
+                level, id, classes, ..
+            }) => {
                 heading = Some(Heading {
                     level: level as u32,
                     explicit_id: id.map(|x| x.to_string()),
@@ -212,7 +239,9 @@ pub fn render(markdown: &str, ctx: &Context) -> Rendered {
                 } else {
                     format!(" class=\"{}\"", escape(&h.classes.join(" ")))
                 };
-                out.push(Event::Html(format!("<h{} id=\"{}\"{class_attr}>", h.level, escape(&id)).into()));
+                out.push(Event::Html(
+                    format!("<h{} id=\"{}\"{class_attr}>", h.level, escape(&id)).into(),
+                ));
                 if ctx.heading_anchors {
                     out.push(Event::Html(
                         format!(
@@ -281,7 +310,14 @@ mod tests {
 
     fn render_md(md: &str, anchors: bool) -> Rendered {
         let hl = Highlighter::plain();
-        render(md, &Context { highlighter: &hl, permalink: "https://x.com/p/", heading_anchors: anchors })
+        render(
+            md,
+            &Context {
+                highlighter: &hl,
+                permalink: "https://x.com/p/",
+                heading_anchors: anchors,
+            },
+        )
     }
 
     #[test]
@@ -312,7 +348,10 @@ mod tests {
     #[test]
     fn relative_and_anchor_links_become_absolute() {
         assert_eq!(fix_link("#top", "https://x.com/p/"), "https://x.com/p/#top");
-        assert_eq!(fix_link("img.png", "https://x.com/p/"), "https://x.com/p/img.png");
+        assert_eq!(
+            fix_link("img.png", "https://x.com/p/"),
+            "https://x.com/p/img.png"
+        );
         assert_eq!(fix_link("https://a.b", "https://x.com/p/"), "https://a.b");
         assert_eq!(fix_link("/posts/", "https://x.com/p/"), "/posts/");
         assert_eq!(fix_link("mailto:a@b.c", "https://x.com/p/"), "mailto:a@b.c");

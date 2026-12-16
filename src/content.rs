@@ -101,7 +101,10 @@ pub struct Section {
 impl Section {
     /// Every page that gets its own output file: sorted and unsorted.
     pub fn rendered_pages(&self) -> impl Iterator<Item = &Page> {
-        self.pages.iter().chain(&self.unsorted_pages).filter(|_| self.render_pages)
+        self.pages
+            .iter()
+            .chain(&self.unsorted_pages)
+            .filter(|_| self.render_pages)
     }
 
     pub fn all_pages_mut(&mut self) -> impl Iterator<Item = &mut Page> {
@@ -132,7 +135,9 @@ pub fn split_front_matter(text: &str) -> Result<(FrontMatter, String)> {
     let rest = normalized
         .strip_prefix("+++\n")
         .ok_or("missing `+++` front matter at the top of the file")?;
-    let end = rest.find("\n+++").ok_or("front matter is not closed with `+++`")?;
+    let end = rest
+        .find("\n+++")
+        .ok_or("front matter is not closed with `+++`")?;
     let front: FrontMatter = toml::from_str(&rest[..end])?;
     let body = rest[end + 4..].trim_start_matches('\n').to_string();
     Ok((front, body))
@@ -156,13 +161,16 @@ pub fn load(content_dir: &Path, base_url: &str) -> Result<Section> {
 }
 
 fn rel(root: &Path, p: &Path) -> String {
-    p.strip_prefix(root).unwrap_or(p).to_string_lossy().replace('\\', "/")
+    p.strip_prefix(root)
+        .unwrap_or(p)
+        .to_string_lossy()
+        .replace('\\', "/")
 }
 
 fn load_section(root: &Path, dir: &Path, base_url: &str) -> Result<Section> {
     let index = dir.join("_index.md");
-    let text = std::fs::read_to_string(&index)
-        .map_err(|e| format!("reading {}: {e}", index.display()))?;
+    let text =
+        std::fs::read_to_string(&index).map_err(|e| format!("reading {}: {e}", index.display()))?;
     let (front, body) =
         split_front_matter(&text).map_err(|e| format!("{}: {e}", index.display()))?;
 
@@ -170,7 +178,14 @@ fn load_section(root: &Path, dir: &Path, base_url: &str) -> Result<Section> {
     let path = if dir_rel.is_empty() {
         "/".to_string()
     } else {
-        format!("/{}/", dir_rel.split('/').map(slugify).collect::<Vec<_>>().join("/"))
+        format!(
+            "/{}/",
+            dir_rel
+                .split('/')
+                .map(slugify)
+                .collect::<Vec<_>>()
+                .join("/")
+        )
     };
     let permalink = join_url(base_url, &path);
 
@@ -242,7 +257,8 @@ fn load_section(root: &Path, dir: &Path, base_url: &str) -> Result<Section> {
 
 fn load_page(root: &Path, file: &Path, section_path: &str, base_url: &str) -> Result<Option<Page>> {
     let text = std::fs::read_to_string(file)?;
-    let (front, body) = split_front_matter(&text).map_err(|e| format!("{}: {e}", file.display()))?;
+    let (front, body) =
+        split_front_matter(&text).map_err(|e| format!("{}: {e}", file.display()))?;
     if front.draft {
         return Ok(None);
     }
@@ -272,7 +288,11 @@ fn load_page(root: &Path, file: &Path, section_path: &str, base_url: &str) -> Re
 }
 
 pub fn join_url(base_url: &str, path: &str) -> String {
-    format!("{}/{}", base_url.trim_end_matches('/'), path.trim_start_matches('/'))
+    format!(
+        "{}/{}",
+        base_url.trim_end_matches('/'),
+        path.trim_start_matches('/')
+    )
 }
 
 #[cfg(test)]
@@ -306,7 +326,10 @@ mod tests {
             ("how_to_use_sqlx_with_tauri", "how-to-use-sqlx-with-tauri"),
             ("todo_grpc", "todo-grpc"),
             ("fortifymd", "fortifymd"),
-            ("bachelor_of_medicine_and_surgery", "bachelor-of-medicine-and-surgery"),
+            (
+                "bachelor_of_medicine_and_surgery",
+                "bachelor-of-medicine-and-surgery",
+            ),
             ("Defining the Schema", "defining-the-schema"),
             ("3. Create Required Files", "3-create-required-files"),
         ] {

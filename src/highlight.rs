@@ -28,12 +28,18 @@ impl Highlighter {
         if !registry.contains_theme(theme) {
             return Err(format!("unknown highlight theme `{theme}`").into());
         }
-        Ok(Self { registry: Some(registry), theme: theme.to_string() })
+        Ok(Self {
+            registry: Some(registry),
+            theme: theme.to_string(),
+        })
     }
 
     #[cfg(test)]
     pub fn plain() -> Self {
-        Self { registry: None, theme: String::new() }
+        Self {
+            registry: None,
+            theme: String::new(),
+        }
     }
 
     /// Renders one fenced code block. `info` is the text after the opening ``` (e.g. `rust`).
@@ -43,7 +49,10 @@ impl Highlighter {
             return format!("<pre><code>{}</code></pre>\n", escape_html(code));
         };
         if fence.lang != PLAIN_GRAMMAR_NAME && !registry.contains_grammar(&fence.lang) {
-            eprintln!("warning: no grammar for code language `{}`, rendering as plain text", fence.lang);
+            eprintln!(
+                "warning: no grammar for code language `{}`, rendering as plain text",
+                fence.lang
+            );
         }
         let options = HighlightOptions::new(&fence.lang, ThemeVariant::Single(self.theme.as_str()))
             .fallback_to_plain(true);
@@ -63,5 +72,8 @@ impl Highlighter {
 }
 
 fn escape_html(s: &str) -> String {
-    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
 }

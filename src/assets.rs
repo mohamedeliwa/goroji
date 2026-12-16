@@ -15,8 +15,11 @@ pub fn compile_sass(sass_dir: &Path, out: &Path) -> Result<()> {
         if name.starts_with('_') || file.extension().is_none_or(|e| e != "scss" && e != "sass") {
             continue;
         }
-        let css = grass::from_path(&file, &grass::Options::default().style(grass::OutputStyle::Compressed))
-            .map_err(|e| format!("compiling {}: {e}", file.display()))?;
+        let css = grass::from_path(
+            &file,
+            &grass::Options::default().style(grass::OutputStyle::Compressed),
+        )
+        .map_err(|e| format!("compiling {}: {e}", file.display()))?;
         let dest = out.join(file.strip_prefix(sass_dir)?).with_extension("css");
         write(&dest, css.as_bytes())?;
     }
@@ -46,7 +49,10 @@ pub fn files(dir: &Path) -> Result<Vec<std::path::PathBuf>> {
     while let Some(d) = stack.pop() {
         for entry in std::fs::read_dir(&d)? {
             let path = entry?.path();
-            if path.file_name().is_some_and(|n| n.to_string_lossy().starts_with('.')) {
+            if path
+                .file_name()
+                .is_some_and(|n| n.to_string_lossy().starts_with('.'))
+            {
                 continue;
             }
             if path.is_dir() {

@@ -44,26 +44,30 @@ impl Renderer {
         env.add_global("config", Value::from(Serde(config)));
 
         let base_url = config.base_url.clone();
-        env.add_function("get_url", move |kwargs: Kwargs| -> std::result::Result<String, Error> {
-            let path: String = kwargs.get("path")?;
-            let trailing_slash: Option<bool> = kwargs.get("trailing_slash")?;
-            kwargs.assert_all_used()?;
-            if path.starts_with("http://") || path.starts_with("https://") {
-                return Ok(path);
-            }
-            let mut url = join_url(&base_url, &path);
-            if !trailing_slash.unwrap_or(false) && url.ends_with('/') && !path.is_empty() {
-                url.pop();
-            }
-            Ok(url)
-        });
+        env.add_function(
+            "get_url",
+            move |kwargs: Kwargs| -> std::result::Result<String, Error> {
+                let path: String = kwargs.get("path")?;
+                let trailing_slash: Option<bool> = kwargs.get("trailing_slash")?;
+                kwargs.assert_all_used()?;
+                if path.starts_with("http://") || path.starts_with("https://") {
+                    return Ok(path);
+                }
+                let mut url = join_url(&base_url, &path);
+                if !trailing_slash.unwrap_or(false) && url.ends_with('/') && !path.is_empty() {
+                    url.pop();
+                }
+                Ok(url)
+            },
+        );
         env.add_filter("date", date_filter);
         Ok(Self { env })
     }
 
     fn render(&self, template: &str, ctx: Value) -> Result<String> {
         let tmpl = self.env.get_template(template)?;
-        tmpl.render(ctx).map_err(|e| format!("rendering {template}: {}", error_chain(&e)).into())
+        tmpl.render(ctx)
+            .map_err(|e| format!("rendering {template}: {}", error_chain(&e)).into())
     }
 
     pub fn page(&self, page: &Page) -> Result<Output> {
@@ -72,16 +76,22 @@ impl Renderer {
             template,
             context! { page => Serde(page), current_path => &page.path, current_url => &page.permalink, lang => "en" },
         )?;
-        Ok(Output { path: page.path.clone(), html })
+        Ok(Output {
+            path: page.path.clone(),
+            html,
+        })
     }
 
     /// Renders a section; paginated sections produce one output per pager.
     pub fn section(&self, section: &Section) -> Result<Vec<Output>> {
-        let template = section.template.as_deref().unwrap_or(if section.path == "/" {
-            "index.html"
-        } else {
-            "section.html"
-        });
+        let template = section
+            .template
+            .as_deref()
+            .unwrap_or(if section.path == "/" {
+                "index.html"
+            } else {
+                "section.html"
+            });
         let base_ctx = |paginator: Option<Paginator>, path: &str, url: &str| {
             context! {
                 section => Serde(section), paginator => Serde(paginator),
@@ -91,7 +101,10 @@ impl Renderer {
 
         let Some(per_page) = section.paginate_by else {
             let html = self.render(template, base_ctx(None, &section.path, &section.permalink))?;
-            return Ok(vec![Output { path: section.path.clone(), html }]);
+            return Ok(vec![Output {
+                path: section.path.clone(),
+                html,
+            }]);
         };
 
         let chunks: Vec<&[Page]> = if section.pages.is_empty() {
@@ -101,10 +114,19 @@ impl Renderer {
         };
         let n = chunks.len();
         let pager_url = |i: usize| {
-            if i == 1 { section.permalink.clone() } else { format!("{}page/{i}/", section.permalink) }
+            if i == 1 {
+                section.permalink.clone()
+            } else {
+                format!("{}page/{i}/", section.permalink)
+            }
         };
-        let pager_path =
-            |i: usize| if i == 1 { section.path.clone() } else { format!("{}page/{i}/", section.path) };
+        let pager_path = |i: usize| {
+            if i == 1 {
+                section.path.clone()
+            } else {
+                format!("{}page/{i}/", section.path)
+            }
+        };
 
         let mut out = Vec::new();
         for (i, pages) in chunks.into_iter().enumerate() {
@@ -122,7 +144,10 @@ impl Renderer {
                 base_url: format!("{}page/", section.permalink),
             };
             let path = pager_path(index);
-            let html = self.render(template, base_ctx(Some(paginator), &path, &pager_url(index)))?;
+            let html = self.render(
+                template,
+                base_ctx(Some(paginator), &path, &pager_url(index)),
+            )?;
             out.push(Output { path, html });
         }
         // Like Zola, `/page/1/` redirects to the section itself.
@@ -144,7 +169,10 @@ fn load_templates(env: &mut Environment<'static>, root: &Path, dir: &Path) -> Re
         if path.is_dir() {
             load_templates(env, root, &path)?;
         } else {
-            let name = path.strip_prefix(root)?.to_string_lossy().replace('\\', "/");
+            let name = path
+                .strip_prefix(root)?
+                .to_string_lossy()
+                .replace('\\', "/");
             let source = std::fs::read_to_string(&path)?;
             env.add_template_owned(name.clone(), source)
                 .map_err(|e| format!("template {name}: {e:#}"))?;
@@ -172,8 +200,18 @@ pub fn redirect_html(url: &str) -> String {
 }
 
 const MONTHS: [&str; 12] = [
-    "January", "February", "March", "April", "May", "June", "July", "August", "September",
-    "October", "November", "December",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
 ];
 
 /// `{{ page.date | date(format="%Y-%m-%d") }}` for `YYYY-MM-DD` dates.
@@ -182,8 +220,12 @@ fn date_filter(value: String, kwargs: Kwargs) -> std::result::Result<String, Err
     let format: Option<String> = kwargs.get("format")?;
     kwargs.assert_all_used()?;
     let format = format.unwrap_or_else(|| "%Y-%m-%d".to_string());
-    format_date(&value, &format)
-        .ok_or_else(|| Error::new(ErrorKind::InvalidOperation, format!("invalid date `{value}`")))
+    format_date(&value, &format).ok_or_else(|| {
+        Error::new(
+            ErrorKind::InvalidOperation,
+            format!("invalid date `{value}`"),
+        )
+    })
 }
 
 fn format_date(value: &str, format: &str) -> Option<String> {
@@ -220,8 +262,14 @@ mod tests {
     #[test]
     fn formats_dates() {
         assert_eq!(format_date("2025-03-03", "%Y-%m-%d").unwrap(), "2025-03-03");
-        assert_eq!(format_date("2025-03-03", "%e %B %Y").unwrap(), "3 March 2025");
-        assert_eq!(format_date("2025-12-30T10:00:00Z", "%b %d").unwrap(), "Dec 30");
+        assert_eq!(
+            format_date("2025-03-03", "%e %B %Y").unwrap(),
+            "3 March 2025"
+        );
+        assert_eq!(
+            format_date("2025-12-30T10:00:00Z", "%b %d").unwrap(),
+            "Dec 30"
+        );
         assert!(format_date("soon", "%Y").is_none());
     }
 }

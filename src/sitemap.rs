@@ -29,7 +29,10 @@ pub fn sitemap(mut entries: Vec<Entry>) -> String {
 }
 
 pub fn robots(config: &Config) -> String {
-    format!("User-agent: *\nDisallow:\nAllow: /\nSitemap: {}\n", config.url("sitemap.xml"))
+    format!(
+        "User-agent: *\nDisallow:\nAllow: /\nSitemap: {}\n",
+        config.url("sitemap.xml")
+    )
 }
 
 fn escape_xml(s: &str) -> String {
@@ -47,8 +50,14 @@ mod tests {
     #[test]
     fn sitemap_is_sorted_and_has_lastmod() {
         let xml = sitemap(vec![
-            Entry { permalink: "https://x.com/b/".into(), updated: None },
-            Entry { permalink: "https://x.com/a/".into(), updated: Some("2025-01-02".into()) },
+            Entry {
+                permalink: "https://x.com/b/".into(),
+                updated: None,
+            },
+            Entry {
+                permalink: "https://x.com/a/".into(),
+                updated: Some("2025-01-02".into()),
+            },
         ]);
         let a = xml.find("/a/").unwrap();
         assert!(a < xml.find("/b/").unwrap());

@@ -32,7 +32,10 @@ pub struct Highlighting {
 
 impl Default for Highlighting {
     fn default() -> Self {
-        Self { theme: "base16-ocean-dark".into(), extra_themes: Vec::new() }
+        Self {
+            theme: "base16-ocean-dark".into(),
+            extra_themes: Vec::new(),
+        }
     }
 }
 
@@ -47,7 +50,11 @@ impl Config {
 
     /// Joins `path` onto the base URL with exactly one `/` between them.
     pub fn url(&self, path: &str) -> String {
-        format!("{}/{}", self.base_url.trim_end_matches('/'), path.trim_start_matches('/'))
+        format!(
+            "{}/{}",
+            self.base_url.trim_end_matches('/'),
+            path.trim_start_matches('/')
+        )
     }
 }
 
@@ -61,8 +68,17 @@ mod tests {
 
     #[test]
     fn url_joins_with_single_slash() {
-        assert_eq!(config("https://goroji.com/").url("main.css"), "https://goroji.com/main.css");
-        assert_eq!(config("https://goroji.com").url("/posts/"), "https://goroji.com/posts/");
-        assert_eq!(config("http://127.0.0.1:1111").url(""), "http://127.0.0.1:1111/");
+        assert_eq!(
+            config("https://goroji.com/").url("main.css"),
+            "https://goroji.com/main.css"
+        );
+        assert_eq!(
+            config("https://goroji.com").url("/posts/"),
+            "https://goroji.com/posts/"
+        );
+        assert_eq!(
+            config("http://127.0.0.1:1111").url(""),
+            "http://127.0.0.1:1111/"
+        );
     }
 }

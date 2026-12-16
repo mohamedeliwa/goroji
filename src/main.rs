@@ -3,6 +3,7 @@
 //!
 //! Usage:
 //!   goroji [build] [--base-url URL] [--output DIR]
+//!   goroji serve [--port 1111] [--bind 127.0.0.1] [--output DIR]
 
 mod assets;
 mod config;
@@ -10,6 +11,7 @@ mod content;
 mod highlight;
 mod markdown;
 mod render;
+mod serve;
 mod sitemap;
 
 use std::path::{Path, PathBuf};
@@ -26,19 +28,36 @@ struct Options {
     command: String,
     base_url: Option<String>,
     output: PathBuf,
+    port: u16,
+    bind: String,
 }
 
 fn parse_args() -> Result<Options> {
-    let mut opts =
-        Options { command: "build".into(), base_url: None, output: PathBuf::from("public") };
+    let mut opts = Options {
+        command: "build".into(),
+        base_url: None,
+        output: PathBuf::from("public"),
+        port: 1111,
+        bind: "127.0.0.1".into(),
+    };
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
-            "build" => opts.command = arg,
-            "-u" | "--base-url" => opts.base_url = Some(args.next().ok_or("--base-url needs a URL")?),
+            "build" | "serve" => opts.command = arg,
+            "-p" | "--port" => {
+                opts.port = args
+                    .next()
+                    .and_then(|p| p.parse().ok())
+                    .ok_or("--port needs a number")?
+            }
+            "--bind" => opts.bind = args.next().ok_or("--bind needs an address")?,
+            "-u" | "--base-url" => {
+                opts.base_url = Some(args.next().ok_or("--base-url needs a URL")?)
+            }
             "-o" | "--output" => opts.output = args.next().ok_or("--output needs a folder")?.into(),
             "-h" | "--help" => {
                 println!("usage: goroji [build] [--base-url URL] [--output DIR]");
+                println!("       goroji serve [--port 1111] [--bind 127.0.0.1] [--output DIR]");
                 std::process::exit(0);
             }
             other => return Err(format!("unknown argument `{other}` (try --help)").into()),
@@ -67,6 +86,7 @@ fn run() -> Result<()> {
             );
             Ok(())
         }
+        "serve" => serve::serve(Path::new("."), &opts.output, &opts.bind, opts.port),
         _ => unreachable!(),
     }
 }
@@ -78,8 +98,12 @@ pub fn build(root: &Path, out: &Path, base_url: Option<&str>) -> Result<usize> {
         config.base_url = url.to_string();
     }
 
-    let theme_paths: Vec<PathBuf> =
-        config.highlighting.extra_themes.iter().map(|p| root.join(p)).collect();
+    let theme_paths: Vec<PathBuf> = config
+        .highlighting
+        .extra_themes
+        .iter()
+        .map(|p| root.join(p))
+        .collect();
     let highlighter = Highlighter::new(&config.highlighting.theme, &theme_paths)?;
 
     let mut site = content::load(&root.join("content"), &config.base_url)?;
@@ -88,8 +112,7 @@ pub fn build(root: &Path, out: &Path, base_url: Option<&str>) -> Result<usize> {
     let renderer = Renderer::new(&root.join("templates"), &config)?;
 
     if out.exists() {
-        std::fs::remove_dir_all(out)
-            .map_err(|e| format!("clearing {}: {e}", out.display()))?;
+        std::fs::remove_dir_all(out).map_err(|e| format!("clearing {}: {e}", out.display()))?;
     }
     std::fs::create_dir_all(out)?;
 
@@ -123,7 +146,10 @@ pub fn build(root: &Path, out: &Path, base_url: Option<&str>) -> Result<usize> {
         }
     }
     assets::write(&out.join("404.html"), renderer.not_found()?.as_bytes())?;
-    assets::write(&out.join("sitemap.xml"), sitemap::sitemap(entries).as_bytes())?;
+    assets::write(
+        &out.join("sitemap.xml"),
+        sitemap::sitemap(entries).as_bytes(),
+    )?;
     assets::write(&out.join("robots.txt"), sitemap::robots(&config).as_bytes())?;
 
     assets::compile_sass(&root.join("sass"), out)?;
@@ -137,13 +163,21 @@ fn render_markdown(site: &mut Section, highlighter: &Highlighter) -> Result<()> 
         let anchors = section.insert_anchor_links;
         let r = markdown::render(
             &section.raw_content,
-            &markdown::Context { highlighter, permalink: &section.permalink, heading_anchors: false },
+            &markdown::Context {
+                highlighter,
+                permalink: &section.permalink,
+                heading_anchors: false,
+            },
         );
         section.content = r.body;
         for page in section.all_pages_mut() {
             let r = markdown::render(
                 &page.raw_content,
-                &markdown::Context { highlighter, permalink: &page.permalink, heading_anchors: anchors },
+                &markdown::Context {
+                    highlighter,
+                    permalink: &page.permalink,
+                    heading_anchors: anchors,
+                },
             );
             page.content = r.body;
             page.summary = r.summary;
