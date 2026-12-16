@@ -1,21 +1,12 @@
 # The URL the site will be built for
 base_url = "https://goroji.com/"
 
-# Whether to automatically compile all Sass files in the sass directory
-compile_sass = true
-
-# Whether to build a search index to be used later on by a JavaScript library
-build_search_index = true
-
 title = "Goroji"
-theme = "apollo"
-taxonomies = [{ name = "tags" }]
 
-
-[markdown]
-# Whether to do syntax highlighting
-# Theme can be customised by setting the `highlight_theme` variable to a theme supported by Zola
-highlight_code = true
+# Code highlighting. base16-ocean-dark is loaded from highlight_themes/.
+[highlighting]
+theme = "base16-ocean-dark"
+extra_themes = ["highlight_themes/base16-ocean-dark.json"]
 
 [extra]
 favicon = "/latex.svg"
@@ -45,4 +36,11 @@ enabled = true
 [extra.analytics.goatcounter]
 user = "goatcountereyesightgoroji" # Your GoatCounter code
 
-# See this for more options: https://github.com/not-matthias/apollo/blob/main/config.toml#L14
+# Comments with giscus (https://giscus.app), stored as GitHub Discussions in this repo.
+# Shown on posts; see docs/adding-content.md. Leave category_id empty to turn comments off.
+[extra.comments]
+enabled = true
+repo = "mohamedeliwa/goroji"
+repo_id = "R_kgDONYhu-w"
+category = "Announcements"
+category_id = "DIC_kwDONYhu-84DNn6q"

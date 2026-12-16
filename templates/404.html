@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% import "macros/post.html" as post %}
+
+{% block main_content %}
+    <main class="centered-header">
+        {{ post.page_header("404") }}
+        <span>Page not found :(</span>
+    </main>
+{% endblock main_content %}

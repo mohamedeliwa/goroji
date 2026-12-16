@@ -1,0 +1,293 @@
+# Adding content
+
+Everything on the site is a markdown file in `content/`. Each file starts with a front matter block
+between `+++` lines, written in [TOML](https://toml.io), followed by the markdown body.
+
+```
+content/
+├── _index.md          the home page
+├── posts/             blog posts         → /posts/<file-name>/
+├── projects/          project cards      → /projects/<file-name>/
+└── about/             resume entries     → shown on /about only
+```
+
+The file name becomes the URL: `my_first_post.md` is published at `/posts/my-first-post/`
+(lowercase, with `_` and spaces turned into `-`). A page can also be a folder with an `index.md`
+inside, `posts/my_first_post/index.md`, which keeps the page's images beside it (see
+[Writing markdown](#writing-markdown)).
+
+Preview your changes with `./serve.sh` (or `cargo run -- serve`) and open
+<http://127.0.0.1:1111>. The page reloads every time you save.
+
+Contents:
+
+- [Post](#post)
+- [Project](#project)
+- [About page entries](#about-page-entries)
+- [A new page or section](#a-new-page-or-section)
+- [Writing markdown](#writing-markdown)
+- [Drafts](#drafts)
+- [Front matter reference](#front-matter-reference)
+
+---
+
+## Post
+
+Create `content/posts/<name>.md`:
+
+```toml
++++
+title = "Building a key/value store in Rust"
+description = "One or two sentences shown on the posts list and in search results."
+date = "2026-12-20"
++++
+
+The post body, in markdown.
+```
+
+- **`date` is required.** Posts are listed newest first by date, and a post without a date is
+  published but missing from the list.
+- `updated = "2027-01-05"` adds "Updated on …" next to the date.
+- The posts list shows `description`. If there is none, it shows everything above a
+  `<!-- more -->` line in the body.
+- Headings (`##`, `###`, `####`) make up the table of contents at the top of the post, and each
+  gets a link you can share, such as `/posts/my-post/#installation`.
+
+Optional extras, under `[extra]` at the end of the front matter:
+
+```toml
+[extra]
+tldr = "A one-line summary shown in a box above the post."
+read_time = true   # shows "N Min Read"
+comments = false   # hides the comments on this post
+```
+
+**Comments.** Every post has a comments box at the bottom, powered by
+[giscus](https://giscus.app). Readers sign in with GitHub to comment, and each post's comments
+are stored as a discussion in the repo's
+[Discussions](https://github.com/mohamedeliwa/goroji/discussions) tab (category Announcements),
+where you can reply, edit or delete them. The first comment on a post creates its discussion. To
+add comments to a page that isn't a post, set `comments = true` under its `[extra]`. The settings
+are in `config.toml` under `[extra.comments]`.
+
+## Project
+
+Create `content/projects/<name>.md`:
+
+```toml
++++
+title = "rupit"
+description = "A CLI tool to run long terminal commands by aliases."
+weight = 3
++++
+
+What the project is, how to install it, how to use it.
+```
+
+- **`weight` is required.** It sets the card order on /projects: lower numbers come first. A
+  project without a weight is published but has no card.
+- The card links to the project's own page. To link straight to somewhere else instead, such as
+  the GitHub repo:
+
+  ```toml
+  [extra]
+  link_to = "https://github.com/mohamedeliwa/rupit"
+  ```
+
+- To show an image on the card, put the image next to the markdown file and point to it from the
+  site root, or use an image from the web:
+
+  ```toml
+  [extra]
+  local_image = "/projects/rupit.png"   # the file is content/projects/rupit.png
+  # or
+  remote_image = "https://example.com/screenshot.png"
+  ```
+
+## About page entries
+
+Every file in `content/about/` is one entry on the /about page; entries don't get pages of their
+own. The intro text at the top of /about is the body of `content/about/_index.md`.
+
+`extra.type` picks the section the entry appears in. The other `extra` fields fill in the entry's
+heading lines. Leave `title` empty: it isn't shown.
+
+Within a section, entries are ordered by `weight`, lowest first, **except Education, which is
+shown highest weight first**. Entries with the same weight are ordered by file name. **Every entry
+needs a `weight`**, or it won't appear.
+
+### Professional Experience
+
+```toml
++++
+title = ""
+weight = 0          # 0 = top of the list, so give your newest job the lowest number
+
+[extra]
+type = "Professional Experience"
+company = "Acme"
+role = "Senior Backend Engineer"
+from = "January 2027"
+to = "Current"
+place = "Remote"
++++
+
+- What you built or improved, as a bullet list.
+- Use **bold** for the key technology or result.
+```
+
+Shown as: **Acme / Senior Backend Engineer**, then "January 2027 - Current, Remote", then the
+bullets.
+
+### Education
+
+```toml
++++
+title = ""
+weight = 3          # Education is shown highest weight first
+
+[extra]
+type = "Education"
+certificate = "MSc Computer Science"
+school = "Some University"
+from = "September 2025"
+to = "June 2027"
+place = "Cairo, Egypt"
++++
+```
+
+Education entries show no body text, so anything below the front matter is ignored.
+
+### Skills
+
+There is one skills entry, `content/about/skills.md`. Edit its bullet list:
+
+```toml
++++
+title = ""
+weight = 1
+
+[extra]
+type = "Skills"
++++
+
+- Programming Languages (TypeScript, JavaScript, Rust)
+- Databases (PostgreSQL, SQLite, ...)
+```
+
+### Activities
+
+```toml
++++
+title = ""
+weight = 0
+
+[extra]
+type = "Activities"
+org = "Hult Prize"
+role = "Team Leader"
+place = "Benha University, Egypt"
++++
+
+One or two sentences about what you did.
+```
+
+## A new page or section
+
+A folder with an `_index.md` is a section, published at `/<folder>/`. For example,
+`content/uses/_index.md` becomes `/uses/`:
+
+```toml
++++
+title = "Uses"
+description = "The tools and hardware I use."
+template = "homepage.html"   # shows the body as a single page
++++
+
+The page body.
+```
+
+`template` decides how the section looks:
+
+| Template | Shows |
+|---|---|
+| `homepage.html` | The section's own body, like the home page |
+| `section.html` (default) | A dated list of the pages in the folder, like /posts |
+| `cards.html` | A grid of cards for the pages in the folder, like /projects |
+
+For a list or cards, add `sort_by = "date"` (newest first, every page needs a `date`) or
+`sort_by = "weight"` (lowest first, every page needs a `weight`). `paginate_by = 7` splits a long
+list into pages, and `insert_anchor_links = "heading"` makes post headings clickable links.
+
+To add the section to the menu bar, add a line to `menu` in `config.toml`:
+
+```toml
+menu = [
+    { name = "/posts", url = "/posts", weight = 1 },
+    { name = "/uses", url = "/uses", weight = 4 },
+]
+```
+
+## Writing markdown
+
+Standard markdown works, plus tables, footnotes (`text[^1]` … `[^1]: note`), ~~strikethrough~~ and
+task lists (`- [x] done`). HTML can be mixed in where markdown isn't enough.
+
+**Code blocks.** Put the language after the opening fence to highlight it:
+
+````markdown
+```rust
+fn main() {
+    println!("Hello");
+}
+```
+````
+
+Options go after the language, separated by commas:
+
+| Option | Effect |
+|---|---|
+| `linenos` | Show line numbers |
+| `linenostart=10` | Start numbering at 10 |
+| `hl_lines=2 4-6` | Highlight lines 2 and 4 to 6 |
+| `hide_lines=1-3` | Hide lines 1 to 3 |
+
+For example, ` ```rust,linenos,hl_lines=2 `. Common names work for the language: `rust`, `ts`,
+`js`, `bash`, `json`, `toml`, `sql`, `proto` and many more. An unknown language prints a warning
+when building and shows the code as plain text.
+
+**Images.** Make the page a folder with an `index.md` inside, put the images in the same folder,
+and refer to them by file name:
+
+```
+content/posts/kv-store/
+├── index.md        published at /posts/kv-store/
+└── layout.png      ![Diagram of the storage layout](layout.png)
+```
+
+Images from the web work with their full URL.
+
+**Links.** Link to other pages on the site from the root, such as `[my sqlx post](/posts/how-to-use-sqlx-with-tauri/)`,
+and to headings on the same page with `#`, such as `[see below](#installation)`.
+
+## Drafts
+
+Add `draft = true` to the front matter to keep a file out of the site while you work on it.
+Remove the line to publish it.
+
+## Front matter reference
+
+| Key | Used by | Meaning |
+|---|---|---|
+| `title` | all | Page title and browser tab title |
+| `description` | all | Summary on lists and cards, and the search-engine description |
+| `date` | posts | Publication date, `"YYYY-MM-DD"` |
+| `updated` | posts | Date of the last significant edit, `"YYYY-MM-DD"` |
+| `weight` | projects, about | Order on the page, lowest first |
+| `draft` | all | `true` leaves the file out of the site |
+| `template` | sections, pages | Template from `templates/` to render with |
+| `sort_by` | sections | `"date"` or `"weight"` |
+| `paginate_by` | sections | Number of pages per list page |
+| `insert_anchor_links` | sections | `"heading"` makes headings in its pages clickable links |
+| `[extra]` | all | Anything else, read by the templates (see each content type above) |
+| `extra.comments` | pages | `false` hides comments on a post, `true` adds them to any other page |

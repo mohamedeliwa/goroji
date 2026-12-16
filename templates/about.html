@@ -1,43 +1,37 @@
-{% import "partials/experience_card.html" as experience_card %}
-{% import "partials/education_card.html" as education_card %}
-{% import "partials/skills_card.html" as skills_card %}
-{% import "partials/activities_card.html" as activities_card %}
 {% extends "base.html" %}
+{% import "macros/post.html" as post %}
+{% import "macros/about.html" as cards %}
 
 {% block main_content %}
-<link href="{{ config.base_url }}about.css" rel="stylesheet" />
-{{ post_macros::home_page(section=section) }}
+<link href="{{ get_url(path='about.css') }}" rel="stylesheet" />
+{{ post.home_page(section) }}
 <main>
     <section class="experience_section">
         <h2 class="title">Professional Experience</h2>
-        {%- for page in section.pages | filter(attribute="extra.type",
-        value="Professional Experience") %}
-        {{ experience_card::render(card=page)}}
-        {% endfor -%}
+        {%- for p in section.pages %}{% if p.extra.type == "Professional Experience" %}
+        {{ cards.experience_card(p) }}
+        {% endif %}{% endfor -%}
     </section>
     <hr />
     <section class="education_section">
         <h2 class="title">Education</h2>
-        {%- for page in section.pages | filter(attribute="extra.type",
-        value="Education") | reverse %}
-        {{ education_card::render(card=page)}}
-        {% endfor -%}
+        {%- for p in section.pages | reverse %}{% if p.extra.type == "Education" %}
+        {{ cards.education_card(p) }}
+        {% endif %}{% endfor -%}
     </section>
     <hr />
     <section class="skills_section">
         <h2 class="title">Skills</h2>
-        {%- for page in section.pages | filter(attribute="extra.type",
-        value="Skills") %}
-        {{ skills_card::render(card=page)}}
-        {% endfor -%}
+        {%- for p in section.pages %}{% if p.extra.type == "Skills" %}
+        {{ cards.skills_card(p) }}
+        {% endif %}{% endfor -%}
     </section>
     <hr />
     <section class="activities_section">
         <h2 class="title">Activities</h2>
-        {%- for page in section.pages | filter(attribute="extra.type",
-        value="Activities") %}
-        {{ activities_card::render(card=page)}}
-        {% endfor -%}
+        {%- for p in section.pages %}{% if p.extra.type == "Activities" %}
+        {{ cards.activities_card(p) }}
+        {% endif %}{% endfor -%}
     </section>
     <br />
     <br />

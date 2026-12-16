@@ -1,4 +1,5 @@
 +++
+draft = true
 title = "Project 3"
 description = "Example description"
 # weight = 3
