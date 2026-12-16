@@ -68,9 +68,9 @@
     {% endif %}
 
     {% if config.extra.og_image %}
-        <meta name="image" content={{ config.base_url }}{{ config.extra.og_image }}>
-        <meta property="og:image" content={{ config.base_url }}{{ config.extra.og_image }}>
-        <meta name="twitter:image" content={{ config.base_url }}{{ config.extra.og_image }}>
+        <meta name="image" content="{{ get_url(path=config.extra.og_image) }}">
+        <meta property="og:image" content="{{ get_url(path=config.extra.og_image) }}">
+        <meta name="twitter:image" content="{{ get_url(path=config.extra.og_image) }}">
     {% endif %}
 
     {# Favicon #}
