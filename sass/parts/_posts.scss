@@ -55,7 +55,7 @@
   align-items: center;
   gap: 8px;
   padding: 10px 0;
-  font-size: 0.85em;
+  font-size: var(--meta-size);
   color: var(--text-1);
   svg {
     color: var(--primary-color);
@@ -103,7 +103,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.3rem 1rem;
-  font-size: 0.78em;
+  font-size: var(--label-size);
   color: var(--text-1);
   time {
     color: inherit;
@@ -137,7 +137,7 @@
 
 .post-card-more {
   margin-top: auto;
-  font-size: 0.8em;
+  font-size: var(--label-size);
   color: var(--posts-accent);
 }
 
@@ -199,7 +199,7 @@
 }
 
 .post-back {
-  font-size: 0.83em;
+  font-size: var(--meta-size);
   color: var(--text-1);
   &:hover {
     color: var(--posts-accent);
@@ -218,7 +218,7 @@
   flex-wrap: wrap;
   gap: 0.2rem 1rem;
   margin: 0;
-  font-size: 0.83em;
+  font-size: var(--meta-size);
   color: var(--text-1);
   time {
     color: inherit;
@@ -251,12 +251,12 @@
   top: 1.5rem;
   max-height: calc(100vh - 3rem);
   overflow-y: auto;
-  font-size: 0.83em;
+  font-size: var(--meta-size);
 
   .page-toc-title {
     display: block;
     margin-bottom: 0.6rem;
-    font-size: 0.85em;
+    font-size: var(--label-size);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-1);
@@ -268,7 +268,6 @@
   }
   ul ul {
     padding-left: 0.9rem;
-    font-size: 0.95em;
   }
   li {
     margin: 0.35rem 0;
@@ -368,7 +367,7 @@
   }
   small {
     font-weight: normal;
-    font-size: 0.8em;
+    font-size: var(--label-size);
     color: var(--text-1);
   }
   .newer {

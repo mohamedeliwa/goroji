@@ -25,8 +25,8 @@
     {% endif %}
 
     {# Site title #}
-    {% set current_path = current_path | default("/") %}
-    {% if current_path == "/" %}
+    {% set head_path = current_path | default("/") %}
+    {% if head_path == "/" %}
     <title>
         {{ config.title | default("Home") }}
     </title>
@@ -102,7 +102,7 @@
             <script data-goatcounter="https://{{ user }}.{{ host }}/count" async src="{{ get_url(path="js/count.js") }}"></script>
             <noscript>
                 {# EasyList blocks '.com/count?', so we have to use '.com//count' #}
-                <img src="https://{{ user }}.{{ host }}//count?p={{ current_path }}&t={{ page.title or config.title }}">
+                <img src="https://{{ user }}.{{ host }}//count?p={{ head_path }}&t={{ page.title or config.title }}">
             </noscript>
         {% endif %}
     {% endif %}

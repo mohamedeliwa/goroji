@@ -2,8 +2,9 @@
 {% import "macros/post.html" as post %}
 
 {% block main_content %}
-    <main class="centered-header">
+    <main class="not-found">
         {{ post.page_header("404") }}
-        <span>Page not found :(</span>
+        <p>This page doesn't exist. It may have moved, or the link may be mistyped.</p>
+        <p><a href="{{ config.base_url }}">← Back to the home page</a></p>
     </main>
 {% endblock main_content %}

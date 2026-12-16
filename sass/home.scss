@@ -50,7 +50,7 @@
   .greeting {
     margin: 0;
     color: var(--home-accent);
-    font-size: 0.9em;
+    font-size: var(--meta-size);
   }
   .hero-name {
     margin: 0;
@@ -98,7 +98,7 @@
     font-size: 1.65rem;
   }
   a {
-    font-size: 0.9em;
+    font-size: var(--meta-size);
   }
 }
 
@@ -111,54 +111,21 @@
 
   time {
     color: var(--text-1);
-    font-size: 0.9em;
+    font-size: var(--meta-size);
     padding-top: 0.15em;
   }
+  // Post titles in Space Grotesk, as on the /posts cards.
   .home-post-title {
+    font-family: var(--header-font);
+    font-size: 1.22em;
     font-weight: bold;
+    line-height: 1.3;
     border-bottom-width: 2px;
   }
   p {
     margin: 0.4rem 0 0;
-    font-size: 0.9em;
+    font-size: 0.89em;
     color: var(--text-1);
-  }
-}
-
-.home-projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 1.1rem;
-  margin-top: 1.4rem;
-}
-
-a.home-project {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.2rem 1.3rem;
-  border: 1px solid var(--home-rule);
-  border-radius: 10px;
-  background: var(--bg-1);
-  &:hover {
-    background: var(--bg-1);
-    color: inherit;
-    border-color: var(--primary-color);
-  }
-
-  .home-project-title {
-    font-family: var(--header-font);
-    font-size: 1.3em;
-    font-weight: bold;
-  }
-  .home-project-text {
-    font-size: 0.9em;
-    color: var(--text-1);
-  }
-  .home-project-more {
-    margin-top: auto;
-    font-size: 0.8em;
-    color: var(--home-accent);
   }
 }
 
