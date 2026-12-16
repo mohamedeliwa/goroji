@@ -1,23 +1,36 @@
-# On every push this script is executed
+# Builds the site with this repo's Rust builder. Pull requests are only built and tested;
+# pushes to master are also published to the gh-pages branch, which GitHub Pages serves.
 name: Build and deploy GH Pages
 on:
   push:
     branches: [master]
+  pull_request:
+
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/master'
     steps:
-      - name: checkout
-        uses: actions/checkout@v4
-      - name: build_and_deploy
-        # Pinned to a Zola release so upstream upgrades can't break deploys.
-        # Keep in step with the Zola version used locally and the Apollo theme.
-        uses: shalzz/zola-deploy-action@v0.23.6
-        env:
-          # Target branch
-          PAGES_BRANCH: gh-pages
-          # Provide personal access token
-          # TOKEN: ${{ secrets.TOKEN }}
-          # Or if publishing to the same repo, use the automatic token
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Test
+        run: cargo test --locked
+
+      - name: Build site
+        run: cargo run --release --locked -- build
+
+      - name: Deploy to gh-pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./public
+          # One commit per deploy, like the previous Zola action.
+          force_orphan: true
