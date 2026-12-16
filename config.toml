@@ -37,10 +37,10 @@ enabled = true
 user = "goatcountereyesightgoroji" # Your GoatCounter code
 
 # Comments with giscus (https://giscus.app), stored as GitHub Discussions in this repo.
-# Shown on posts; see docs/adding-content.md. Comments stay off until category_id is set.
+# Shown on posts; see docs/adding-content.md. Leave category_id empty to turn comments off.
 [extra.comments]
 enabled = true
 repo = "mohamedeliwa/goroji"
 repo_id = "R_kgDONYhu-w"
 category = "Announcements"
-category_id = ""
+category_id = "DIC_kwDONYhu-84DNn6q"
