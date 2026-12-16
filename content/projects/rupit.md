@@ -22,10 +22,11 @@ For Linux users you can use the pre-built binary from the releases <a href="http
 
 or you can build from source for linux, windows, and macOS systems using the following steps:
 
-1. Pull the repo:
+1. Clone the repo:
 
 ```sh
-git pull git@github.com:mohamedeliwa/rupit.git
+git clone https://github.com/mohamedeliwa/rupit.git
+cd rupit
 ```
 
 2. Build the project with:
@@ -50,14 +51,16 @@ cargo build --release
 
 > **Linux**: /home/\<user>/.config/rupit/rupit.json
 
-> **Windows**: C:\Users\\\<user>\AppData\Roaming\Foo Corp\Bar App\rupit.json
+> **Windows**: C:\Users\\\<user>\AppData\Roaming\rupit\config\rupit.json
 
-> **macOS**: /Users/\<user>/Library/Application Support/com.Foo-Corp.Bar-App/rupit.json
+> **macOS**: /Users/\<user>/Library/Application Support/rupit/rupit.json
 
-5. Run the command with an alias name `rupit <ALIAS>`
+> You can always print the exact path on your machine with `rupit show -c`.
+
+5. Run the command with an alias name `rupit run <ALIAS>`
 
 ```sh
-rupit greetings
+rupit run greetings
 ```
 
 this will execute the following:
@@ -77,7 +80,7 @@ Hello World
 
 # Links
 
-- <a href="https://github.com/mohamedeliwa/bitcask" target="_blank">Source code on Github</a>
+- <a href="https://github.com/mohamedeliwa/rupit" target="_blank">Source code on Github</a>
 <!-- - <a href="#" target="_blank">Posts written for this project</a> -->
 
 <br />

@@ -62,7 +62,7 @@
          {% if page.description %}
              <meta name="description" content="{{ page.description }}" />
          {% elif section.description %}
-             <meta property="og:description" content="{{ section.description }}" />
+             <meta name="description" content="{{ section.description }}" />
          {% elif config.description %}
              <meta name="description" content="{{ config.description }}" />
          {% endif %}
@@ -76,7 +76,7 @@
 
     {# Favicon #}
     {% if config.extra.favicon %}
-        <link rel="icon" type="image/png" href={{ config.extra.favicon }} />
+        <link rel="icon" type="image/svg+xml" href="{{ config.extra.favicon }}" />
     {% endif %}
 
     {# Font from cdn or disk #}
