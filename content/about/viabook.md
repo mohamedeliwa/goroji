@@ -16,8 +16,8 @@ employment_type=""
   end to end as its only engineer.
 - Designed the **NestJS** API and **PostgreSQL** data model for bookings, services, facilities,
   customers, payments and invoices, with rules for pricing, booking windows and capacity.
-- Added a **Redis** caching layer that keeps the system fast and prevents **double bookings** and
-  **double payments**.
+- Used **Redis** across the system, for caching and, among other jobs, preventing **double bookings**
+  and **double payments**.
 - Built **multi-tenancy**: each business gets its own branded booking page on a subdomain or its own
   **custom domain**, with **role-based permissions** and multiple branches.
 - Built **payments** and the **React** dashboard: a live booking calendar, invoices, customer records,

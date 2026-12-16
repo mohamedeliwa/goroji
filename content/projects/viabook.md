@@ -17,7 +17,7 @@ I am ViaBook’s only engineer: I built it end to end, from the database schema 
 - Booking rules each business controls: price, duration, preparation time, when bookings open and close, and how many bookings a facility can take at once.
 - Add-ons such as equipment or registration that customers pick while booking.
 - **Payments** and invoices, with fees and net revenue for each booking.
-- A **Redis** caching layer that keeps the system fast and helps prevent **double bookings** and **double payments**.
+- **Redis** across the system: for caching that keeps it fast, for preventing **double bookings** and **double payments**, and for other jobs.
 
 ## Multi-tenancy
 
