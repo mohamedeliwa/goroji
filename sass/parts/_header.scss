@@ -37,7 +37,7 @@
 }
 
 .site-title {
-    font-size: 1.5rem;
+    font-size: 22px;
     border-bottom: 3px solid var(--primary-color) !important;
 }
 
@@ -80,7 +80,7 @@
     height: 44px;
     border: none;
     border-radius: 999px;
-    background-color: var(--bg-1);
+    background-color: var(--nav-button-bg);
     color: var(--text-0);
     cursor: pointer;
     font: inherit;
