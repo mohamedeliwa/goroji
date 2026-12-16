@@ -1,0 +1,62 @@
+// Site-wide overrides on top of the Apollo theme.
+// Apollo 2 redesigned the theme; these rules bring back the original look of this site.
+
+:root {
+  // Apollo 2 switched body text from JetBrains Mono to a sans font.
+  --text-font: "Jetbrains Mono", monospace;
+  // The theme's own value is missing a comma ("ZedDisplayFtl" "Space Grotesk"),
+  // which makes it invalid, so headings lost Space Grotesk. Restore it.
+  --header-font: "Space Grotesk", "Helvetica", sans-serif;
+}
+
+// Red underline on every link (Apollo 2 only underlines links inside <main>, at 2px).
+a,
+main a,
+main .meta a.readmore {
+  border-bottom: 3px solid var(--primary-color);
+  position: relative; // keeps the underline above neighbouring content
+  z-index: 1;
+}
+
+// ...except icons, heading anchors, post titles in lists and project cards.
+a.social,
+a#dark-mode-toggle,
+a.zola-anchor,
+main .post-header h1 a,
+main .cards a {
+  border-bottom: none;
+}
+
+// Red dot after page titles ("About me.").
+// The negative margin cancels the space the theme's template leaves after the title.
+.page-header::after {
+  content: ".";
+  color: var(--primary-color);
+  font-size: 1.6em;
+  line-height: 0;
+  margin-left: -0.17em;
+}
+
+// Content headings ("## Install SQLx") in bold monospace, as before.
+main h1,
+main h2,
+main h3,
+main h4,
+main h5,
+main h6 {
+  font-family: var(--text-font);
+  font-weight: bold;
+}
+
+// Post titles in lists: bold monospace, as before.
+.post-list .post-header h1 {
+  font-family: var(--text-font);
+  font-weight: bold;
+}
+
+// Centre the header on small screens, as before.
+@media (max-width: 600px) {
+  nav {
+    align-items: center;
+  }
+}

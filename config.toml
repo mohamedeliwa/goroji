@@ -26,6 +26,8 @@ og_image = "latex.svg"
 theme = "toggle"
 # Enables or disables the table of contents for posts.
 toc = true
+# Site-specific style overrides, compiled from sass/custom.scss
+stylesheets = ["custom.css"]
 socials = [
     # Configure socials here
     { name = "github", url = "https://github.com/mohamedeliwa", icon = "github" },
