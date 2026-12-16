@@ -60,12 +60,27 @@ pub fn serve(root: &Path, out: &Path, bind: &str, port: u16) -> Result<()> {
     Ok(())
 }
 
+/// Builds into a side folder and swaps it in only on success, so a broken template or
+/// front matter keeps the last good build on screen; the error shows here until the next save.
 fn rebuild(root: &Path, out: &Path, base_url: &str) {
     let start = Instant::now();
-    match crate::build(root, out, Some(base_url)) {
+    let staging = out.with_file_name(format!(
+        "{}.building",
+        out.file_name().unwrap_or_default().to_string_lossy()
+    ));
+    let result = crate::build(root, &staging, Some(base_url)).and_then(|n| {
+        if out.exists() {
+            std::fs::remove_dir_all(out)?;
+        }
+        std::fs::rename(&staging, out)?;
+        Ok(n)
+    });
+    match result {
         Ok(n) => println!("Built {n} pages in {} ms", start.elapsed().as_millis()),
-        // Keep serving the last good build; the error shows here until the next save.
-        Err(e) => eprintln!("error: {e}"),
+        Err(e) => {
+            let _ = std::fs::remove_dir_all(&staging);
+            eprintln!("error: {e}");
+        }
     }
 }
 
