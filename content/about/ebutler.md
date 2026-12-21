@@ -2,29 +2,21 @@
 title = ""
 subtitle = ""
 description = ""
-weight = 3
+weight=4
 
 [extra]
 type="Professional Experience"
-company="E-Butler"
+company="EButler"
 role="Senior Full-Stack Developer"
 from="January 2021"
 to="April 2022"
 place="Qatar, Remote"
 employment_type="Full-time"
+tech="NestJS · MongoDB · Mongoose · React"
 +++
 
-- Built new UI components and features.
-- Fixed bugs and flaws in the existing code.
-- **Reduced the number of API calls** made to the server to the least
-  possible which led to enhanced performance.
-- **Reduced the amount of data** sent in each API call to the least
-  possible making the app mobile data friendly and enhancing
-  performance.
-- Used **code splitting** to send only the code needed by the page to
-  render and work properly which enhanced performance and
-  user experience.
-- Improved **MongoDB documents’ data models**, which led to less
-  storage, easier logic, and fewer computations.
-- **Reviewed** code added by other developers.
-- **Mentored** junior developers.
+- Built the **back end** of <a href="https://play.google.com/store/apps/details?id=com.app.eButler" target="_blank">EButler</a> (10K+ downloads), a concierge app where customers
+  chat with lifestyle managers to book any of **300+ services**.
+- Designed **data models** that cut storage and simplified application logic.
+- Cut **API calls** and **response sizes**, so the app is fast on mobile data.
+- Added **code splitting** to the **React** dashboard, so pages load less code.

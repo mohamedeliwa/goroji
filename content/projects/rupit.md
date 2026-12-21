@@ -1,7 +1,7 @@
 +++
 title = "Rupit"
-description = "a simple CLI tool to run long terminal commands by aliases"
-weight = 2
+description = "A simple CLI tool that runs long terminal commands by alias"
+weight = 9
 
 [extra]
 +++
@@ -18,7 +18,7 @@ It functions similarly to how npm scripts are used in Node.js projects.
 
 For Linux users you can use the pre-built binary from the releases <a href="https://github.com/mohamedeliwa/rupit/releases" target="_blank">page</a>, it's built and tested on **Ubuntu 22.04.4 LTS**,
 
-or you can build from source for linux, windows, and macOS systems using the following steps:
+or you can build from source for Linux, Windows and macOS systems using the following steps:
 
 1. Clone the repo:
 
@@ -78,7 +78,7 @@ Hello World
 
 ## Links
 
-- <a href="https://github.com/mohamedeliwa/rupit" target="_blank">Source code on Github</a>
+- <a href="https://github.com/mohamedeliwa/rupit" target="_blank">Source code on GitHub</a>
 <!-- - <a href="#" target="_blank">Posts written for this project</a> -->
 
 <br />

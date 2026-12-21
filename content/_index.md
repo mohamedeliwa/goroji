@@ -8,4 +8,4 @@ template = "homepage.html"
 greeting = "Hi, I’m"
 +++
 
-A doctor turned software engineer. I build web apps in TypeScript and Rust, contribute to the Cosdata vector database, and write here about what I learn along the way.
+A doctor turned software engineer. I build web apps in TypeScript and Rust, contribute to open-source projects such as the Cosdata vector database, and write here about what I learn along the way.

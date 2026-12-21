@@ -2,26 +2,24 @@
 title = ""
 subtitle = ""
 description = ""
-weight = 0
+weight=1
 
 [extra]
 type="Professional Experience"
 company="HAD For Communications & IT"
 role="Senior Full-Stack Engineer"
 from="March 2024"
-to="Current"
+to="May 2026"
 place="KSA, Remote"
 employment_type="Contract"
+tech="NestJS · PostgreSQL · S3 · Docker · Traefik · Watchtower · Oracle Cloud"
 +++
 
-- Developed new UI components and backend services.
-- Designed and improved **PostgreSQL tables’ structure**, which led to less
-  storage, easier logic, and fewer computations.
-- Fixed bugs and flaws in the existing code.
-- Enhanced **performance** and state management of the app.
-- Enhanced the **security** of the app by working on the
-  authentication logic and UI components and fixing bugs and
-  flaws in it.
-- Built **Docker** images and used **Docker Compose** for multi-container environments.
-- Implemented **CI/CD** workflows and configured **load balancers** and **firewalls**.
-- Conducted **code reviews** and **mentored** junior developers.
+- Built 3 **Saudi government** back ends that passed **external security audits**.
+- <a href="https://play.google.com/store/apps/details?id=com.moathemam" target="_blank">**Imamz**</a> (10K+ downloads), for
+  the Presidency of Religious Affairs at the Two Holy Mosques: **live audio and video**, push notifications and an admin panel.
+- <a href="https://almustashar.ksaa.gov.sa/" target="_blank">**Al-Mustashar**</a> (12,000+ consultations), for the King Salman
+  Global Academy for Arabic Language: sends language questions to the right experts.
+- **National Transport Safety Center**: an internal, **on-premises** system.
+- Hardened **authentication**, redesigned schemas, set up **CI/CD** and firewalls.
+- Led **code reviews** and **mentored** junior developers.

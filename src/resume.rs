@@ -29,11 +29,13 @@ struct Resume {
     summary: Vec<Block>,
     contact: Vec<Contact>,
     experience: Vec<Entry>,
+    projects: Vec<Entry>,
     skills: Vec<SkillGroup>,
     education: Vec<Entry>,
     activities: Vec<Entry>,
 }
 
+/// A contact line in the header. An empty `url` is shown as plain text (a place, say).
 #[derive(Serialize, Debug, PartialEq)]
 struct Contact {
     label: String,
@@ -52,6 +54,10 @@ struct Entry {
     subtitle: String,
     dates: String,
     place: String,
+    /// Where the title links to; empty for no link.
+    url: String,
+    /// A job's technologies, shown in a line of their own; empty for other entries.
+    tech: String,
     body: Vec<Block>,
 }
 
@@ -86,14 +92,8 @@ pub fn build(root: &Path, site: &mut Section, config: &Config) -> Result<Vec<Pdf
         if error.is_some() || section.template.as_deref() != Some("about.html") {
             return;
         }
-        let name = str_of(&section.extra, "name");
-        let name = if name.is_empty() {
-            section.title.clone()
-        } else {
-            name
-        };
-        let path = format!("{}{}", section.path, file_name(&name));
-        match typeset(root, &resume(section, config)) {
+        let path = format!("{}{}", section.path, file_name(&name_of(section)));
+        match typeset(root, &resume(section, contact(config))) {
             Ok(bytes) => {
                 section.extra.insert(
                     "resume_pdf".into(),
@@ -107,6 +107,90 @@ pub fn build(root: &Path, site: &mut Section, config: &Config) -> Result<Vec<Pdf
     match error {
         Some(e) => Err(e.into()),
         None => Ok(pdfs),
+    }
+}
+
+/// Personal details for the private copy of the PDF, read from `private/contact.toml`.
+#[derive(serde::Deserialize, Default)]
+struct Private {
+    email: Option<String>,
+    phone: Option<String>,
+    location: Option<String>,
+}
+
+/// Builds the private copy of the résumé PDF: the site's PDF, but with the personal email,
+/// phone and place from `private/contact.toml` in its header. It is written into `private/`,
+/// which git ignores, and never into the site. Returns the file's path.
+pub fn build_private(root: &Path) -> Result<PathBuf> {
+    let file = root.join("private/contact.toml");
+    let text = std::fs::read_to_string(&file).map_err(|e| {
+        format!(
+            "reading {}: {e}\nCreate it with your email and phone (see docs/adding-content.md).",
+            file.display()
+        )
+    })?;
+    let private: Private = toml::from_str(&text).map_err(|e| format!("{}: {e}", file.display()))?;
+    let config = Config::load(&root.join("config.toml"))?;
+    let site = crate::content::load(&root.join("content"), &config.base_url)?;
+    let section = site
+        .walk()
+        .into_iter()
+        .find(|s| s.template.as_deref() == Some("about.html"))
+        .ok_or("no résumé section (template = \"about.html\") in content/")?;
+    let bytes = typeset(root, &resume(section, private_contact(&config, &private)))?;
+    let out = root.join("private").join(file_name(&name_of(section)));
+    std::fs::write(&out, bytes).map_err(|e| format!("writing {}: {e}", out.display()))?;
+    Ok(out)
+}
+
+/// The private header: email, phone and place first, then the site and socials. The
+/// personal email replaces the public one.
+fn private_contact(config: &Config, private: &Private) -> Vec<Contact> {
+    let given = |v: &Option<String>| {
+        v.as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(String::from)
+    };
+    let mut out = Vec::new();
+    let email = given(&private.email);
+    if let Some(e) = &email {
+        out.push(Contact {
+            label: e.clone(),
+            url: format!("mailto:{e}"),
+        });
+    }
+    if let Some(p) = given(&private.phone) {
+        let digits: String = p
+            .chars()
+            .filter(|c| c.is_ascii_digit() || *c == '+')
+            .collect();
+        out.push(Contact {
+            label: p,
+            url: format!("tel:{digits}"),
+        });
+    }
+    out.extend(
+        contact(config)
+            .into_iter()
+            .filter(|c| email.is_none() || !c.url.starts_with("mailto:")),
+    );
+    if let Some(l) = given(&private.location) {
+        out.push(Contact {
+            label: l,
+            url: String::new(),
+        });
+    }
+    out
+}
+
+/// The name on the résumé: `extra.name`, else the section's title.
+fn name_of(section: &Section) -> String {
+    let n = str_of(&section.extra, "name");
+    if n.is_empty() {
+        section.title.clone()
+    } else {
+        n
     }
 }
 
@@ -138,7 +222,7 @@ fn entries<'a>(section: &'a Section, kind: &str) -> impl Iterator<Item = &'a Pag
     })
 }
 
-fn resume(section: &Section, config: &Config) -> Resume {
+fn resume(section: &Section, contact: Vec<Contact>) -> Resume {
     let summary = match section.extra.get("summary").and_then(|v| v.as_str()) {
         Some(s) => blocks(s),
         None => blocks(&section.raw_content).into_iter().take(1).collect(),
@@ -156,6 +240,8 @@ fn resume(section: &Section, config: &Config) -> Resume {
                     .filter(|s| !s.is_empty())
                     .collect::<Vec<_>>()
                     .join(" · "),
+                url: String::new(),
+                tech: str_of(&p.extra, "tech"),
                 body: blocks(&p.raw_content),
             }
         })
@@ -171,16 +257,31 @@ fn resume(section: &Section, config: &Config) -> Resume {
                 .filter(|s| !s.is_empty())
                 .collect::<Vec<_>>()
                 .join(", "),
+            url: String::new(),
+            tech: String::new(),
             body: blocks(&p.raw_content),
         })
         .collect();
     education.reverse();
+    let projects = entries(section, "Projects")
+        .map(|p| Entry {
+            title: str_of(&p.extra, "name"),
+            subtitle: String::new(),
+            dates: str_of(&p.extra, "tech"),
+            place: String::new(),
+            url: str_of(&p.extra, "url"),
+            tech: String::new(),
+            body: blocks(&p.raw_content),
+        })
+        .collect();
     let activities = entries(section, "Activities")
         .map(|p| Entry {
             title: str_of(&p.extra, "role"),
             subtitle: str_of(&p.extra, "org"),
             dates: dates(p),
             place: str_of(&p.extra, "place"),
+            url: String::new(),
+            tech: String::new(),
             body: blocks(&p.raw_content),
         })
         .collect();
@@ -201,18 +302,12 @@ fn resume(section: &Section, config: &Config) -> Resume {
         })
         .collect();
     Resume {
-        name: {
-            let n = str_of(&section.extra, "name");
-            if n.is_empty() {
-                section.title.clone()
-            } else {
-                n
-            }
-        },
+        name: name_of(section),
         headline: str_of(&section.extra, "headline"),
         summary,
-        contact: contact(config),
+        contact,
         experience,
+        projects,
         skills,
         education,
         activities,
@@ -413,7 +508,7 @@ mod tests {
             ),
             (
                 "about/a.md",
-                "+++\nweight = 1\n[extra]\ntype = \"Professional Experience\"\ncompany = \"A\"\nfrom = \"2021\"\nto = \"now\"\n+++\n",
+                "+++\nweight = 1\n[extra]\ntype = \"Professional Experience\"\ncompany = \"A\"\nfrom = \"2021\"\nto = \"now\"\ntech = \"Rust · SQL\"\n+++\n",
             ),
             (
                 "about/hidden.md",
@@ -430,12 +525,14 @@ mod tests {
             "base_url = \"https://x.com/\"\ntitle = \"X\"\n[extra]\nsocials = [{ url = \"https://github.com/jane\" }, { url = \"mailto:j@x.com\" }]\n",
         )
         .unwrap();
-        let r = resume(&site.subsections[0], &config);
+        let r = resume(&site.subsections[0], contact(&config));
         assert_eq!(r.name, "Jane Doe");
         let companies: Vec<_> = r.experience.iter().map(|e| e.subtitle.as_str()).collect();
         assert_eq!(companies, ["A", "B"]);
         assert_eq!(r.experience[0].dates, "2021 – now");
         assert_eq!(r.experience[1].dates, "2020");
+        assert_eq!(r.experience[0].tech, "Rust · SQL");
+        assert_eq!(r.experience[1].tech, "");
         assert_eq!(
             r.summary,
             vec![Block::Para {
@@ -445,6 +542,36 @@ mod tests {
         let labels: Vec<_> = r.contact.iter().map(|c| c.label.as_str()).collect();
         assert_eq!(labels, ["j@x.com", "x.com", "github.com/jane"]);
         let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn private_contact_puts_personal_details_first() {
+        let config: Config = toml::from_str(
+            "base_url = \"https://x.com/\"\ntitle = \"X\"\n[extra]\nsocials = [{ url = \"https://github.com/jane\" }, { url = \"mailto:j@x.com\" }]\n",
+        )
+        .unwrap();
+        let private = Private {
+            email: Some("jane@mail.com".into()),
+            phone: Some("+20 100 000 0000".into()),
+            location: Some("Cairo, Egypt".into()),
+        };
+        let c = private_contact(&config, &private);
+        let labels: Vec<_> = c.iter().map(|c| c.label.as_str()).collect();
+        assert_eq!(
+            labels,
+            [
+                "jane@mail.com",
+                "+20 100 000 0000",
+                "x.com",
+                "github.com/jane",
+                "Cairo, Egypt"
+            ]
+        );
+        assert_eq!(c[1].url, "tel:+201000000000");
+        assert_eq!(c[4].url, "");
+        // Without a private email, the public one stays.
+        let c = private_contact(&config, &Private::default());
+        assert_eq!(c[0].label, "j@x.com");
     }
 
     #[test]

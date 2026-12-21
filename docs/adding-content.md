@@ -227,14 +227,17 @@ from = "January 2027"
 to = "Current"
 place = "Remote"
 employment_type = "Full-time"   # optional
+tech = "NestJS · PostgreSQL · Docker"   # optional
 +++
 
-- What you built or improved, as a bullet list.
-- Use **bold** for the key technology or result.
+- Built …, as a short bullet list: 3–4 bullets for recent jobs, 1–2 for older ones.
+- Use **bold** sparingly: one or two key facts or numbers per job.
 ```
 
-Shown as **Acme** with the role under it, "January 2027 – Current" and "Remote · Full-time" on
-the right, then the bullets. In the PDF: "**Senior Backend Engineer**, Acme".
+Shown as **Acme** with the role and the `tech` line under it, "January 2027 – Current" and
+"Remote · Full-time" on the right, then the bullets. In the PDF: "**Acme /** Senior Backend
+Engineer", then "January 2027 – Current · Remote · Full-time", the `tech` line, and the bullets.
+Recruiters skim, so keep bullets to a line where you can; the project pages hold the details.
 
 ### Education
 
@@ -254,6 +257,9 @@ place = "Cairo, Egypt"
 
 One optional line, such as the degree's full name.
 ```
+
+The optional line shows on /about and in the PDF, under the dates and school. Keep it to what the
+title doesn't already say, such as the specialty or the degree's short name.
 
 ### Skills
 
@@ -295,10 +301,50 @@ place = "Benha University, Egypt"
 One or two sentences about what you did.
 ```
 
+### Projects
+
+Shown after Experience, on the page and in the PDF. The name links to `url`; `tech` sits on the
+right.
+
+```toml
++++
+title = ""
+weight = 0
+
+[extra]
+type = "Projects"
+name = "bitcask"
+tech = "Rust"
+url = "https://github.com/mohamedeliwa/bitcask"
++++
+
+One sentence about what it is.
+```
+
+### Your private copy of the PDF
+
+The PDF on the site shows only the contact details the site shows. For applications, make a copy
+with your personal email, phone and city:
+
+1. Put them in `private/contact.toml` (git ignores the `private/` folder, so it never leaves your
+   computer). Leave a line out to drop it.
+
+   ```toml
+   email = "you@example.com"
+   phone = "+20 100 000 0000"
+   location = "Cairo, Egypt"
+   ```
+
+2. Run `./private-resume.sh`. The PDF is written to `private/`, next to that file.
+
+Build it again after you change the résumé.
+
 ### The PDF's look
 
 The PDF's layout is `templates/resume.typ`, a [Typst](https://typst.app/docs/) file; it gets the
-entries as `data.json`. Its fonts are Inter (`pdf-fonts/Inter/`, not served on the site) and
+entries as `data.json`. Section names sit in a left column with the content on the right, and
+the header shows each contact under a small label (Email, Phone, Location, Website, GitHub,
+LinkedIn), worked out from its link. Its fonts are Inter (`pdf-fonts/Inter/`, not served on the site) and
 the site's Space Grotesk. Any `.ttf` or `.otf` added to `pdf-fonts/` can be used in the template.
 
 ## A new page or section

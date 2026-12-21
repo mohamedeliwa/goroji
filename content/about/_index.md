@@ -11,13 +11,15 @@ render_pages = false
 name = "Mohamed Eliwa"
 headline = "Senior Full-Stack Engineer · Rust & TypeScript"
 # The PDF's short introduction. Leave it out to use the first paragraph below.
-summary = "Doctor turned software engineer with five years of full-stack web development in TypeScript, JavaScript and Rust, for local and international companies. Open-source contributor to Cosdata, a Rust vector database."
+summary = "Senior full-stack engineer with **six years of experience** building products in **TypeScript and Rust** for companies in Saudi Arabia, Qatar and the USA, including **three government platforms** that passed security audits. Owns the development of ViaBook, a multi-tenant booking platform. Open-source contributor to Cosdata, a vector database written in Rust. Founder of FortifyMD, and a physician specialising in respiratory medicine."
 +++
 
-I’m a doctor who transitioned into software engineering, with five years of experience in full-stack web development using TypeScript, JavaScript, and Rust.
+I’m a senior full-stack engineer with six years of experience building web products in **TypeScript and Rust**, for companies in Saudi Arabia, Qatar and the USA.
 
-I’ve had the opportunity to work with both local and international companies, delivering  impactful and innovative solutions.
+At <a href="https://viabook.io/" target="_blank">ViaBook</a> I own the development of a multi-tenant booking platform, from the database to the dashboard, and cloud infrastructure and I work directly with its clients.
 
-Currently, I’m a Senior Full-Stack Engineer at HAD For Communications & IT, with a focus on backend development.
+Before that, at HAD For Communications & IT, I built the back ends of **three Saudi government platforms**, They include Imamz, for the Presidency of Religious Affairs, and Al-Mustashar, for the King Salman Global Academy for Arabic Language. All three passed security audits by government authorities and independent security firms.
 
-I also contribute to open-source Rust projects, such as <a href="https://www.cosdata.io/" target="_blank">Cosdata</a>, where I’m advancing my expertise in low-level software development.
+I also contribute to <a href="https://github.com/cosdata/cosdata" target="_blank">Cosdata</a>, an open-source vector database written in Rust, and I’m steadily growing towards systems programming.
+
+I'm a physician too, which gives me a first-hand view of healthcare. That's why I founded <a href="https://www.fortifymd.org/" target="_blank">FortifyMD</a>, a clinic management system used by clinics across Egypt.

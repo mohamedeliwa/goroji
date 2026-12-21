@@ -21,9 +21,4 @@ $text-1: darken($bg-0, 60%);
   --nav-pill-text: #b71c1c;
   --nav-button-bg: #f3f3f3;
   --code-inline-bg: #f0f0f0;
-
-  // invert colour on hover for consistency 
-  .social :hover {
-    filter: invert(1)
-  }
 }

@@ -4,6 +4,7 @@
 //! Usage:
 //!   goroji [build] [--base-url URL] [--output DIR]
 //!   goroji serve [--port 1111] [--bind 127.0.0.1] [--base-url URL] [--output DIR]
+//!   goroji private-resume     the résumé PDF with private/contact.toml's details, into private/
 
 mod assets;
 mod config;
@@ -45,7 +46,7 @@ fn parse_args() -> Result<Options> {
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
-            "build" | "serve" => opts.command = arg,
+            "build" | "serve" | "private-resume" => opts.command = arg,
             "-p" | "--port" => {
                 opts.port = args
                     .next()
@@ -62,6 +63,7 @@ fn parse_args() -> Result<Options> {
                 println!(
                     "       goroji serve [--port 1111] [--bind 127.0.0.1] [--base-url URL] [--output DIR]"
                 );
+                println!("       goroji private-resume");
                 std::process::exit(0);
             }
             other => return Err(format!("unknown argument `{other}` (try --help)").into()),
@@ -97,6 +99,11 @@ fn run() -> Result<()> {
             opts.port,
             opts.base_url.as_deref(),
         ),
+        "private-resume" => {
+            let path = resume::build_private(Path::new("."))?;
+            println!("Wrote {}", path.display());
+            Ok(())
+        }
         _ => unreachable!(),
     }
 }

@@ -24,7 +24,8 @@ $text-1: lighten($bg-0, 60%);
   --nav-button-bg: var(--bg-1);
   --code-inline-bg: rgba(255, 255, 255, 0.08);
 
-  .social>img {
+  // The icons are black SVGs; make them light on the dark background.
+  .menu-socials img {
     filter: invert(1);
   }
 }

@@ -21,6 +21,9 @@
       <div>{{ card.extra.place }}{% if card.extra.employment_type %} · {{ card.extra.employment_type }}{% endif %}</div>
     </div>
   </div>
+  {%- if card.extra.tech %}
+  <div class="entry-tech">{{ card.extra.tech }}</div>
+  {%- endif %}
   <div class="entry-body">{{ card.content | safe }}</div>
 </article>
 {% endmacro %}
@@ -33,6 +36,18 @@
       <div class="entry-sub">{{ card.extra.school }}{% if card.extra.place %}, {{ card.extra.place }}{% endif %}</div>
     </div>
     <div class="entry-meta">{{ dates(card) }}</div>
+  </div>
+  <div class="entry-body">{{ card.content | safe }}</div>
+</div>
+{% endmacro %}
+
+{% macro project(card) %}
+<div class="entry compact">
+  <div class="entry-head">
+    <div class="entry-strong">
+      {%- if card.extra.url %}<a href="{{ card.extra.url }}" target="_blank" rel="noopener">{{ card.extra.name }}</a>
+      {%- else %}{{ card.extra.name }}{% endif %}</div>
+    <div class="entry-meta">{{ card.extra.tech }}</div>
   </div>
   <div class="entry-body">{{ card.content | safe }}</div>
 </div>

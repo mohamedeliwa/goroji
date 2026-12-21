@@ -7,21 +7,25 @@ type = "Skills"
 
 [[extra.skills]]
 group = "Languages"
-items = "TypeScript, JavaScript, Rust"
-
-[[extra.skills]]
-group = "Front end"
-items = "ReactJS, Next.js, Tauri, HTML, CSS, SASS"
+items = "TypeScript, JavaScript, Rust, SQL"
 
 [[extra.skills]]
 group = "Back end"
-items = "Node.js, NestJS, Express.js, Axum.rs, Actix.rs"
+items = "Node.js, NestJS, Express, Axum, Actix Web, Tokio"
+
+[[extra.skills]]
+group = "Front end"
+items = "React, Next.js, Tauri, HTML, CSS, Sass"
 
 [[extra.skills]]
 group = "Databases"
-items = "PostgreSQL, MongoDB, SQLite"
+items = "PostgreSQL, Redis, MongoDB, SQLite"
 
 [[extra.skills]]
-group = "Other"
-items = "Docker, Git, software security & testing"
+group = "Cloud & DevOps"
+items = "Docker, Traefik, GitHub Actions, Fly.io, Vercel, Cloudflare, Oracle Cloud, S3"
+
+[[extra.skills]]
+group = "Practices"
+items = "API design, security, testing (Jest), code review"
 +++
