@@ -14,12 +14,12 @@ headline = "Senior Full-Stack Engineer · Rust & TypeScript"
 summary = "Senior full-stack engineer with **six years of experience** building products in **TypeScript and Rust** for companies in Saudi Arabia, Qatar and the USA, including **three government platforms** that passed security audits. Owns the development of ViaBook, a multi-tenant booking platform. Open-source contributor to Cosdata, a vector database written in Rust. Founder of FortifyMD, and a physician specialising in respiratory medicine."
 +++
 
-I’m a senior full-stack engineer with six years of experience building web products in TypeScript and Rust, for companies in Saudi Arabia, Qatar and the USA.
+I’m a senior full-stack engineer with six years of experience building web products in **TypeScript and Rust**, for companies in Saudi Arabia, Qatar and the USA.
 
-At HAD For Communications & IT I built the back ends of three Saudi government platforms, among them the Presidency of Religious Affairs’ Imamz app and the King Salman Global Academy for Arabic Language’s Al-Mustashar, each of which passed security audits by government authorities and independent security firms.
+At <a href="https://viabook.io/" target="_blank">ViaBook</a> I own the development of a multi-tenant booking platform, from the database to the dashboard, and cloud infrastructure and I work directly with its clients.
 
-At <a href="https://viabook.io/" target="_blank">ViaBook</a> I own the development of a multi-tenant booking platform, from the PostgreSQL schema and NestJS API to the React dashboard, CI/CD and cloud infrastructure.
+Before that, at HAD For Communications & IT, I built the back ends of **three Saudi government platforms**, They include Imamz, for the Presidency of Religious Affairs, and Al-Mustashar, for the King Salman Global Academy for Arabic Language. All three passed security audits by government authorities and independent security firms.
 
 I also contribute to <a href="https://github.com/cosdata/cosdata" target="_blank">Cosdata</a>, an open-source vector database written in Rust, and I’m steadily growing towards systems programming.
 
-Before software, I trained as a doctor, and I’m now specialising in respiratory medicine, so I bring a first-hand view of healthcare to the products I build. That’s why I founded <a href="https://www.fortifymd.org/" target="_blank">FortifyMD</a>, a clinic management system for doctors in Egypt, which I built and run on my own.
+I'm a physician too, which gives me a first-hand view of healthcare. That's why I founded <a href="https://www.fortifymd.org/" target="_blank">FortifyMD</a>, a clinic management system used by clinics across Egypt.
