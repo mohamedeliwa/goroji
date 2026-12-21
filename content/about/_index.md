@@ -11,14 +11,14 @@ render_pages = false
 name = "Mohamed Eliwa"
 headline = "Senior Full-Stack Engineer · Rust & TypeScript"
 # The PDF's short introduction. Leave it out to use the first paragraph below.
-summary = "Senior full-stack engineer with six years of experience building products in TypeScript and Rust for  companies in Saudi Arabia, Qatar and the USA, including three government platforms that passed security audits. Built ViaBook, a multi-tenant booking platform, end to end. Open-source contributor to Cosdata, a vector database written in Rust. Founder of FortifyMD, and a physician specialising in respiratory medicine."
+summary = "Senior full-stack engineer with six years of experience building products in TypeScript and Rust for  companies in Saudi Arabia, Qatar and the USA, including three government platforms that passed security audits. Owns the development of ViaBook, a multi-tenant booking platform. Open-source contributor to Cosdata, a vector database written in Rust. Founder of FortifyMD, and a physician specialising in respiratory medicine."
 +++
 
 I’m a senior full-stack engineer with six years of experience building web products in TypeScript and Rust, for companies in Saudi Arabia, Qatar and the USA.
 
 At HAD For Communications & IT I built the back ends of three Saudi government platforms, among them the Presidency of Religious Affairs’ Imamz app and the King Salman Global Academy for Arabic Language’s Al-Mustashar, each of which passed security audits by government authorities and independent security firms.
 
-At <a href="https://viabook.io/" target="_blank">ViaBook</a> I built a multi-tenant booking platform end to end, from the PostgreSQL schema and NestJS API to the React dashboard, CI/CD and cloud infrastructure.
+At <a href="https://viabook.io/" target="_blank">ViaBook</a> I own the development of a multi-tenant booking platform, from the PostgreSQL schema and NestJS API to the React dashboard, CI/CD and cloud infrastructure.
 
 I also contribute to <a href="https://www.cosdata.io/" target="_blank">Cosdata</a>, an open-source vector database written in Rust, and I’m steadily growing towards systems programming.
 

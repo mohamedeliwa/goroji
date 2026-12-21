@@ -1,6 +1,6 @@
 +++
 title = "ViaBook"
-description = "A multi-tenant booking platform for businesses. I’m its only engineer and built it end to end."
+description = "A multi-tenant booking platform for businesses. I own its development and work directly with its clients."
 weight = 1
 
 [extra]
