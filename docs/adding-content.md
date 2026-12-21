@@ -227,14 +227,17 @@ from = "January 2027"
 to = "Current"
 place = "Remote"
 employment_type = "Full-time"   # optional
+tech = "NestJS · PostgreSQL · Docker"   # optional
 +++
 
-- What you built or improved, as a bullet list.
-- Use **bold** for the key technology or result.
+- Built …, as a short bullet list: 3–4 bullets for recent jobs, 1–2 for older ones.
+- Use **bold** sparingly: one or two key facts or numbers per job.
 ```
 
-Shown as **Acme** with the role under it, "January 2027 – Current" and "Remote · Full-time" on
-the right, then the bullets. In the PDF: "**Senior Backend Engineer**, Acme".
+Shown as **Acme** with the role and the `tech` line under it, "January 2027 – Current" and
+"Remote · Full-time" on the right, then the bullets. In the PDF: "**Acme /** Senior Backend
+Engineer", then "January 2027 – Current · Remote · Full-time", the `tech` line, and the bullets.
+Recruiters skim, so keep bullets to a line where you can; the project pages hold the details.
 
 ### Education
 
@@ -336,7 +339,9 @@ Build it again after you change the résumé.
 ### The PDF's look
 
 The PDF's layout is `templates/resume.typ`, a [Typst](https://typst.app/docs/) file; it gets the
-entries as `data.json`. Its fonts are Inter (`pdf-fonts/Inter/`, not served on the site) and
+entries as `data.json`. Section names sit in a left column with the content on the right, and
+the header shows each contact under a small label (Email, Phone, Location, Website, GitHub,
+LinkedIn), worked out from its link. Its fonts are Inter (`pdf-fonts/Inter/`, not served on the site) and
 the site's Space Grotesk. Any `.ttf` or `.otf` added to `pdf-fonts/` can be used in the template.
 
 ## A new page or section

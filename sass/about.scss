@@ -106,6 +106,12 @@
   .entry-sub {
     color: var(--text-1);
   }
+  // The job's technologies, small and quiet, so they're easy to scan.
+  .entry-tech {
+    margin-top: 0.5rem;
+    font-size: var(--meta-size);
+    color: var(--text-1);
+  }
   .entry-meta {
     text-align: right;
     font-size: var(--meta-size);

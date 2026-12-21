@@ -21,6 +21,9 @@
       <div>{{ card.extra.place }}{% if card.extra.employment_type %} · {{ card.extra.employment_type }}{% endif %}</div>
     </div>
   </div>
+  {%- if card.extra.tech %}
+  <div class="entry-tech">{{ card.extra.tech }}</div>
+  {%- endif %}
   <div class="entry-body">{{ card.content | safe }}</div>
 </article>
 {% endmacro %}

@@ -56,6 +56,8 @@ struct Entry {
     place: String,
     /// Where the title links to; empty for no link.
     url: String,
+    /// A job's technologies, shown in a line of their own; empty for other entries.
+    tech: String,
     body: Vec<Block>,
 }
 
@@ -239,6 +241,7 @@ fn resume(section: &Section, contact: Vec<Contact>) -> Resume {
                     .collect::<Vec<_>>()
                     .join(" · "),
                 url: String::new(),
+                tech: str_of(&p.extra, "tech"),
                 body: blocks(&p.raw_content),
             }
         })
@@ -255,6 +258,7 @@ fn resume(section: &Section, contact: Vec<Contact>) -> Resume {
                 .collect::<Vec<_>>()
                 .join(", "),
             url: String::new(),
+            tech: String::new(),
             body: blocks(&p.raw_content),
         })
         .collect();
@@ -266,6 +270,7 @@ fn resume(section: &Section, contact: Vec<Contact>) -> Resume {
             dates: str_of(&p.extra, "tech"),
             place: String::new(),
             url: str_of(&p.extra, "url"),
+            tech: String::new(),
             body: blocks(&p.raw_content),
         })
         .collect();
@@ -276,6 +281,7 @@ fn resume(section: &Section, contact: Vec<Contact>) -> Resume {
             dates: dates(p),
             place: str_of(&p.extra, "place"),
             url: String::new(),
+            tech: String::new(),
             body: blocks(&p.raw_content),
         })
         .collect();
@@ -502,7 +508,7 @@ mod tests {
             ),
             (
                 "about/a.md",
-                "+++\nweight = 1\n[extra]\ntype = \"Professional Experience\"\ncompany = \"A\"\nfrom = \"2021\"\nto = \"now\"\n+++\n",
+                "+++\nweight = 1\n[extra]\ntype = \"Professional Experience\"\ncompany = \"A\"\nfrom = \"2021\"\nto = \"now\"\ntech = \"Rust · SQL\"\n+++\n",
             ),
             (
                 "about/hidden.md",
@@ -525,6 +531,8 @@ mod tests {
         assert_eq!(companies, ["A", "B"]);
         assert_eq!(r.experience[0].dates, "2021 – now");
         assert_eq!(r.experience[1].dates, "2020");
+        assert_eq!(r.experience[0].tech, "Rust · SQL");
+        assert_eq!(r.experience[1].tech, "");
         assert_eq!(
             r.summary,
             vec![Block::Para {

@@ -1,14 +1,20 @@
 // The résumé PDF, built by `src/resume.rs` from content/about/.
 // `data.json` holds the entries; text arrives as runs of plain strings, never as markup.
 //
-// Sizes follow the "clean one-column" design (drawn in CSS px at 96 dpi): 1px = 0.75pt.
-// Text boxes are made as tall as CSS line boxes (line-height 1.45), so the spacing below
-// can be copied from the design's margins and paddings directly.
+// The layout: section names in a left column, each under a short drawn dash, and the content
+// on the right under a black rule. The header has the name and title on the left and the
+// contacts on the right, as a small grid with a grey label over each one.
+//
+// Sizes are in CSS px at 96 dpi (1px = 0.75pt). Text boxes are as tall as CSS line boxes
+// (line-height 1.45), so spacing reads like CSS margins.
 
 #let data = json("data.json")
-#let accent = rgb("#c62828")
-#let ink = rgb("#1a1a1a")
 #let px = 0.75pt
+#let ink = rgb("#1a1a1a")
+#let accent = rgb("#e8590c")
+#let grey = rgb("#666666")
+#let label-w = 132 * px
+#let gutter = 24 * px
 
 // CSS-like line boxes for Inter: ascender 0.969em + descender 0.242em, plus half of the
 // extra space for line-height 1.45 above and below.
@@ -20,7 +26,7 @@
 #set document(title: data.name + " – Résumé", author: data.name, date: none)
 #set page(
   paper: "a4",
-  margin: (x: 64 * px, y: 56 * px),
+  margin: (x: 54 * px, y: 56 * px),
   footer: context {
     set text(size: 12 * px, fill: rgb("#555555"))
     h(1fr)
@@ -32,12 +38,11 @@
 #set par(leading: 0pt, spacing: 0pt)
 #set list(indent: 3 * px, body-indent: 8 * px, spacing: 2 * px)
 #set block(above: 0pt, below: 0pt)
-#show link: set text(fill: rgb("#222222"))
 
-// One run of text with its style.
+// One run of text with its style. Bold is kept light: a few words per job stand out.
 #let run(r) = {
   let c = [#r.text]
-  if r.strong { c = strong(c) }
+  if r.strong { c = text(weight: "semibold", c) }
   if r.emph { c = emph(c) }
   if r.link != none { c = link(r.link, c) }
   c
@@ -52,104 +57,118 @@
   }
 }
 
-// h2 in the design: margin 22px (24px after the first section) above, 4px below.
-// `sticky` keeps a label on the same page as what follows it.
-#let label(title, above: 24 * px, below: 4 * px) = block(above: above, below: below, sticky: true, text(
-  font: "Space Grotesk",
-  size: 15 * px,
-  weight: "bold",
-  tracking: 0.12em,
-  fill: accent,
-  upper(title),
+// The dash is drawn, not typed, so résumé readers don't see it as a character.
+#let section(title, above: 26 * px, content) = block(above: above, grid(
+  columns: (label-w, 1fr),
+  column-gutter: gutter,
+  {
+    block(below: 8 * px, line(length: 14 * px, stroke: 1 * px + ink))
+    text(font: "Space Grotesk", size: 16 * px, weight: "bold", title)
+  },
+  {
+    block(below: 4 * px, line(length: 100%, stroke: 2.5 * px + ink))
+    content
+  },
 ))
 
-#let dates(e) = text(fill: rgb("#444444"), e.dates)
+// Dates and place on one grey line under a title.
+#let meta(e) = block(above: 2 * px, text(size: 13 * px, fill: grey, (e.dates, e.place).filter(x => x != "").join(" · ")))
 
-// A job may run onto the next page between its bullets; its title line stays with the first one.
-#let experience(e) = block(inset: (top: 8 * px, bottom: 6 * px), width: 100%, {
+// "Company / Role", then dates and place, then the technologies. A job may run onto the
+// next page between its bullets; its heading stays with the first one.
+#let experience(e) = block(inset: (top: 12 * px, bottom: 4 * px), width: 100%, {
   block(sticky: true, {
-    grid(
-      columns: (1fr, auto),
-      column-gutter: 16 * px,
-      { strong(e.title); if e.subtitle != "" [, #e.subtitle] },
-      dates(e),
-    )
-    if e.place != "" { text(size: 13 * px, fill: rgb("#555555"), e.place) }
+    if e.subtitle != "" { strong(e.subtitle + " / ") }
+    e.title
+    meta(e)
+    if e.tech != "" { block(above: 3 * px, text(size: 12.5 * px, fill: rgb("#6b6b6b"), e.tech)) }
   })
   body(e.body)
 })
 
-#let education(e) = block(inset: (y: 6 * px), breakable: false, width: 100%, grid(
-  columns: (1fr, auto),
-  column-gutter: 16 * px,
-  {
-    strong(e.title)
-    if e.place != "" { block(text(fill: rgb("#444444"), e.place)) }
-  },
-  dates(e),
-))
+#let education(e) = block(inset: (y: 6 * px), breakable: false, width: 100%, {
+  strong(e.title)
+  meta(e)
+})
 
-// A project: its name (linked), the language on the right, one line about it.
+// A project: its name (linked), the language after it, one line about it.
 #let project(e) = block(inset: (y: 6 * px), breakable: false, width: 100%, {
-  grid(
-    columns: (1fr, auto),
-    column-gutter: 16 * px,
-    if e.url != "" { link(e.url, strong(e.title)) } else { strong(e.title) },
-    dates(e),
-  )
+  if e.url != "" { link(e.url, strong(e.title)) } else { strong(e.title) }
+  if e.dates != "" { text(fill: grey, [ · #e.dates]) }
   body(e.body, gap: 2 * px)
 })
 
 #let activity(e) = block(inset: (y: 6 * px), breakable: false, width: 100%, {
-  grid(
-    columns: (1fr, auto),
-    column-gutter: 16 * px,
-    { strong(e.title); if e.subtitle != "" [, #e.subtitle] },
-    dates(e),
-  )
+  if e.subtitle != "" { strong(e.subtitle + " / ") }
+  e.title
+  meta(e)
   set text(fill: rgb("#444444"))
-  body(e.body, gap: 0pt)
+  body(e.body, gap: 2 * px)
 })
+
+// What a contact is, from its link: its label in the header, and its place in the order.
+#let kind(c) = if c.url == "" { "Location" } else if c.url.starts-with("mailto:") { "Email" } else if (
+  c.url.starts-with("tel:")
+) { "Phone" } else if c.url.contains("github.com") { "GitHub" } else if c.url.contains("linkedin.com") {
+  "LinkedIn"
+} else { "Website" }
+#let order = ("Email", "Phone", "Location", "Website", "GitHub", "LinkedIn")
+#let contacts = data.contact.sorted(key: c => order.position(k => k == kind(c)))
 
 // Header
-#block(width: 100%, inset: (bottom: 16 * px), stroke: (bottom: 2 * px + ink), {
-  text(font: "Space Grotesk", size: 34 * px, weight: "bold", top-edge: 0.94em, bottom-edge: -0.21em, data.name)
-  if data.headline != "" {
-    block(above: 2 * px, text(size: 16 * px, fill: rgb("#333333"), data.headline))
-  }
-  block(above: 8 * px, text(size: 13 * px, fill: rgb("#333333"),
-    // Each item stays whole; the line breaks between items.
-    data.contact.map(c => box(if c.url == "" { c.label } else { link(c.url, c.label) })).join(h(18 * px))))
-})
+#grid(
+  columns: (label-w, 1fr),
+  column-gutter: gutter,
+  {
+    text(font: "Space Grotesk", size: 25 * px, weight: "bold", top-edge: 0.94em, bottom-edge: -0.21em, upper(
+      data.name,
+    ))
+    if data.headline != "" {
+      block(above: 6 * px, text(font: "Space Grotesk", size: 14.5 * px, weight: "bold", fill: accent,
+        // "Title · Stack" puts the stack on a line of its own.
+        data.headline.split(" · ").join(linebreak())))
+    }
+  },
+  {
+    block(below: 10 * px, line(length: 100%, stroke: 2.5 * px + ink))
+    grid(
+      columns: (auto, auto),
+      column-gutter: 40 * px,
+      row-gutter: 8 * px,
+      ..contacts.map(c => {
+        text(size: 10 * px, weight: "semibold", tracking: 0.12em, fill: rgb("#8a8a8a"), upper(kind(c)))
+        // Each value stays on one line.
+        block(above: 3 * px, text(size: 12.5 * px, box(if c.url == "" { c.label } else { link(c.url, c.label) })))
+      }),
+    )
+  },
+)
 
-#if data.summary.len() > 0 { body(data.summary, gap: 14 * px) }
+#if data.summary.len() > 0 {
+  section("Background", block(inset: (top: 8 * px), text(fill: rgb("#333333"), body(data.summary, gap: 0pt))))
+}
 
 #if data.experience.len() > 0 {
-  label("Experience", above: 22 * px)
-  for e in data.experience { experience(e) }
+  section("Experience", { for e in data.experience { experience(e) } })
 }
 
 #if data.projects.len() > 0 {
-  label("Projects")
-  for e in data.projects { project(e) }
+  section("Projects", block(inset: (top: 6 * px), { for e in data.projects { project(e) } }))
 }
 
 #if data.skills.len() > 0 {
-  label("Skills", below: 8 * px)
-  block(breakable: false, grid(
-    columns: (124 * px, 1fr),
-    column-gutter: 16 * px,
+  section("Skills", block(inset: (top: 8 * px), breakable: false, grid(
+    columns: (118 * px, 1fr),
+    column-gutter: 12 * px,
     row-gutter: 4 * px,
     ..data.skills.map(s => (text(weight: "semibold", s.group), s.items)).flatten(),
-  ))
+  )))
 }
 
 #if data.education.len() > 0 {
-  label("Education")
-  for e in data.education { education(e) }
+  section("Education", block(inset: (top: 6 * px), { for e in data.education { education(e) } }))
 }
 
 #if data.activities.len() > 0 {
-  label("Activities")
-  for e in data.activities { activity(e) }
+  section("Activities", block(inset: (top: 6 * px), { for e in data.activities { activity(e) } }))
 }
