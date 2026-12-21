@@ -27,11 +27,13 @@ Create an asynchronous method to establish a connection to the SQLite database a
 async fn establish_connection() -> SqlitePool {
     SqlitePoolOptions::new()
         .max_connections(5)
-        .connect("sqlite://")
+        .connect("sqlite::memory:")
         .await
         .expect("Unable to connect to SQLite database")
 }
 ```
+
+This uses an in-memory database, which is lost when the app closes. To keep the data, use a file instead, such as `sqlite://app.db?mode=rwc`.
 
 ## Store the Connection Pool
 
