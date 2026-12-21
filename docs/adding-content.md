@@ -258,6 +258,9 @@ place = "Cairo, Egypt"
 One optional line, such as the degree's full name.
 ```
 
+The optional line shows on /about and in the PDF, under the dates and school. Keep it to what the
+title doesn't already say, such as the specialty or the degree's short name.
+
 ### Skills
 
 There is one skills entry, `content/about/skills.md`, with one group per line of the list:

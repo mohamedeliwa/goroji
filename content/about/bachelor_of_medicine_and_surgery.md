@@ -13,4 +13,4 @@ to="February 2021"
 place="Benha, Egypt"
 +++
 
-Bachelor of Medicine and Surgery “MBBS” Degree, Benha University.
+MBBS degree, Benha University.

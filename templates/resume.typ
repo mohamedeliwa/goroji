@@ -92,9 +92,12 @@
   body(e.body)
 })
 
+// A degree or course, then its description, if it has one.
 #let education(e) = block(inset: (y: 6 * px), breakable: false, width: 100%, {
   title(e.title)
   meta(e)
+  set text(fill: rgb("#333333"))
+  body(e.body, gap: 2 * px)
 })
 
 // A project: its name (linked), the language after it, one line about it.
