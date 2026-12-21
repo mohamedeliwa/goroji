@@ -15,6 +15,6 @@ employment_type="Full-time"
 tech="React"
 +++
 
-- Built the front end of a security-training platform for **3,000+ MSPs** and **1M+ employees**.
-- Built shared UI packages and a **Microsoft Outlook add-in** that flags phishing links.
+- Built the front end of a security-training platform used by **3,000+ MSPs** to train **1M+ employees**.
+- Built UI packages and a **Microsoft Outlook add-in** that flags phishing links.
 - Made large data sets render fast, and hardened authentication.

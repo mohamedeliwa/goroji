@@ -27,5 +27,5 @@ items = "Docker, Traefik, GitHub Actions, Fly.io, Vercel, Cloudflare, Oracle Clo
 
 [[extra.skills]]
 group = "Practices"
-items = "API design, authentication and security, testing (Jest), code review"
+items = "API design, security, testing (Jest), code review"
 +++

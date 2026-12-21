@@ -12,7 +12,7 @@
 #let px = 0.75pt
 #let ink = rgb("#1a1a1a")
 #let accent = rgb("#e8590c")
-#let grey = rgb("#666666")
+#let grey = rgb("#6b6b6b")
 #let label-w = 132 * px
 #let gutter = 24 * px
 
@@ -34,7 +34,7 @@
   },
   footer-descent: 24 * px,
 )
-#set text(font: "Inter", size: 14.5 * px, fill: ink, lang: "en", ..line-box(1.45))
+#set text(font: "Inter", size: 14 * px, fill: ink, lang: "en", ..line-box(1.45))
 #set par(leading: 0pt, spacing: 0pt)
 #set list(indent: 3 * px, body-indent: 8 * px, spacing: 2 * px)
 #set block(above: 0pt, below: 0pt)
@@ -58,7 +58,7 @@
 }
 
 // The dash is drawn, not typed, so résumé readers don't see it as a character.
-#let section(title, above: 26 * px, content) = block(above: above, grid(
+#let section(title, above: 22 * px, content) = block(above: above, grid(
   columns: (label-w, 1fr),
   column-gutter: gutter,
   {
@@ -71,6 +71,11 @@
   },
 ))
 
+// Weights: bold only for the name and section names; semibold marks a company, school or key
+// fact; everything else is regular.
+#let title(t) = text(weight: "semibold", t)
+#let org(e) = if e.subtitle != "" { title(e.subtitle); text(fill: grey, " / ") }
+
 // Dates and place on one grey line under a title.
 #let meta(e) = block(above: 2 * px, text(size: 13 * px, fill: grey, (e.dates, e.place).filter(x => x != "").join(" · ")))
 
@@ -78,31 +83,32 @@
 // next page between its bullets; its heading stays with the first one.
 #let experience(e) = block(inset: (top: 12 * px, bottom: 4 * px), width: 100%, {
   block(sticky: true, {
-    if e.subtitle != "" { strong(e.subtitle + " / ") }
+    org(e)
     e.title
     meta(e)
-    if e.tech != "" { block(above: 3 * px, text(size: 12.5 * px, fill: rgb("#6b6b6b"), e.tech)) }
+    // Darker than the dates: it's what recruiters scan for.
+    if e.tech != "" { block(above: 3 * px, text(size: 12.5 * px, fill: rgb("#444444"), e.tech)) }
   })
   body(e.body)
 })
 
 #let education(e) = block(inset: (y: 6 * px), breakable: false, width: 100%, {
-  strong(e.title)
+  title(e.title)
   meta(e)
 })
 
 // A project: its name (linked), the language after it, one line about it.
 #let project(e) = block(inset: (y: 6 * px), breakable: false, width: 100%, {
-  if e.url != "" { link(e.url, strong(e.title)) } else { strong(e.title) }
+  if e.url != "" { link(e.url, title(e.title)) } else { title(e.title) }
   if e.dates != "" { text(fill: grey, [ · #e.dates]) }
   body(e.body, gap: 2 * px)
 })
 
 #let activity(e) = block(inset: (y: 6 * px), breakable: false, width: 100%, {
-  if e.subtitle != "" { strong(e.subtitle + " / ") }
+  org(e)
   e.title
   meta(e)
-  set text(fill: rgb("#444444"))
+  set text(fill: rgb("#333333"))
   body(e.body, gap: 2 * px)
 })
 
