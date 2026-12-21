@@ -4,6 +4,7 @@ description = "A community knowledge app for doctors, from FortifyMD. Built with
 weight = 7
 
 [extra]
+local_image = "/projects/fortifymd.webp"
 +++
 
 **Practix** is a FortifyMD app that gives doctors practical, everyday medical knowledge and management algorithms. Doctors share their experience, tips and best practices, and both the community and specialist doctors review them, so the advice stays practical, accurate and up to date.
