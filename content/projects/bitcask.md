@@ -1,7 +1,7 @@
 +++
 title = "bitcask"
 description = "A Log-Structured key/value storage engine as a partial implementation of the Bitcask engine."
-weight = 7
+weight = 8
 
 [extra]
 +++
