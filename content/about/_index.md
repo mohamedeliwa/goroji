@@ -20,6 +20,6 @@ At HAD For Communications & IT I built the back ends of three Saudi government p
 
 At <a href="https://viabook.io/" target="_blank">ViaBook</a> I own the development of a multi-tenant booking platform, from the PostgreSQL schema and NestJS API to the React dashboard, CI/CD and cloud infrastructure.
 
-I also contribute to <a href="https://www.cosdata.io/" target="_blank">Cosdata</a>, an open-source vector database written in Rust, and I’m steadily growing towards systems programming.
+I also contribute to <a href="https://github.com/cosdata/cosdata" target="_blank">Cosdata</a>, an open-source vector database written in Rust, and I’m steadily growing towards systems programming.
 
 Before software, I trained as a doctor, and I’m now specialising in respiratory medicine, so I bring a first-hand view of healthcare to the products I build. That’s why I founded <a href="https://www.fortifymd.org/" target="_blank">FortifyMD</a>, a clinic management system for doctors in Egypt, which I built and run on my own.

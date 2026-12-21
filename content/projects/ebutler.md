@@ -17,7 +17,7 @@ I built the app's **back end** with **NestJS** and **MongoDB**, from 2021 to 202
 
 - the **MongoDB data models**, designed to keep storage small and the application logic simple;
 - fewer **API calls** and smaller **responses**, so the app stays fast and light on mobile data;
-- **code splitting** on the web, so each page loads only the code it needs;
+- **code splitting** in the **React** dashboard, so each page loads only the code it needs;
 - code reviews, and mentoring junior developers.
 
 ## Links

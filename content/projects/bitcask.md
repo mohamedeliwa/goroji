@@ -1,5 +1,5 @@
 +++
-title = "bitcask"
+title = "Bitcask"
 description = "A Log-Structured key/value storage engine as a partial implementation of the Bitcask engine."
 weight = 8
 
@@ -24,7 +24,7 @@ The underlying storage format is very simple: a text file where each line contai
 
 ## Links
 
-- <a href="https://github.com/mohamedeliwa/bitcask" target="_blank">Source code on Github</a>
+- <a href="https://github.com/mohamedeliwa/bitcask" target="_blank">Source code on GitHub</a>
 <!-- - <a href="#" target="_blank">Posts written for this project</a> -->
 
 <br />

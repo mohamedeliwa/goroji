@@ -1,5 +1,5 @@
 +++
-title = "How to use SQLX (SQLite) with Tauri (Rust side)"
+title = "How to use SQLx (SQLite) with Tauri (Rust side)"
 description = "How to install SQLx with the SQLite feature and use it with Tauri, focusing on the Rust side."
 weight = 1
 date = "2025-03-03"

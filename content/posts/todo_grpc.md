@@ -1,6 +1,6 @@
 +++
 title = "Build a todo app with gRPC"
-description = "a todo app (server, client) built with gRPC protocol in Nodejs"
+description = "A to-do app (server and client) built with gRPC in Node.js"
 weight = 1
 date = "2025-02-26"
 
@@ -84,7 +84,7 @@ service Todo {
 
 We also need to define the types used in the method parameters and return types:
 
-- **`NoParams`**: A method with no parameters.
+- **`NoParams`**: An empty message, for methods that take no parameters.
 - **`TodoItem`**: Defines the structure of a single to-do item.
 - **`TodoItems`**: Contains a property `items`, which is a list of `TodoItem` objects. Lists/arrays are represented using the `repeated` keyword.
 
@@ -207,7 +207,7 @@ Next, create a new instance of the `Todo` service and specify the server's addre
 
 ```js
 const client = new todoPackage.Todo(
-  "0.0.0.0:3000",
+  "localhost:3000",
   grpc.credentials.createInsecure()
 );
 ```

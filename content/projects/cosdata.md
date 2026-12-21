@@ -7,7 +7,7 @@ weight = 4
 local_image = "/projects/cosdata.webp"
 +++
 
-<a href="https://www.cosdata.io/" target="_blank">Cosdata</a> is an open-source vector database and search engine written in **Rust**. It combines dense vector search (HNSW), sparse vectors and full-text search in one system, and has 340+ stars on GitHub.
+<a href="https://github.com/cosdata/cosdata" target="_blank">Cosdata</a> is an open-source vector database and search engine written in **Rust**. It combines dense vector search (HNSW), sparse vectors and full-text search in one system, and has 340+ stars on GitHub.
 
 ## My part
 
