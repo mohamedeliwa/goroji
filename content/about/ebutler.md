@@ -6,7 +6,7 @@ weight=4
 
 [extra]
 type="Professional Experience"
-company="E-Butler"
+company="EButler"
 role="Senior Full-Stack Developer"
 from="January 2021"
 to="April 2022"

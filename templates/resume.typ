@@ -16,6 +16,13 @@
 #let label-w = 132 * px
 #let gutter = 24 * px
 
+// Type sizes, each clearly apart from the next: 14pt section names, 12pt headers of jobs,
+// schools and activities, 10pt text, 9pt dates and technologies.
+#let section-size = 14pt
+#let head-size = 12pt
+#let text-size = 10pt
+#let small-size = 9pt
+
 // CSS-like line boxes for Inter: ascender 0.969em + descender 0.242em, plus half of the
 // extra space for line-height 1.45 above and below.
 #let line-box(height) = {
@@ -34,7 +41,7 @@
   },
   footer-descent: 24 * px,
 )
-#set text(font: "Inter", size: 14 * px, fill: ink, lang: "en", ..line-box(1.45))
+#set text(font: "Inter", size: text-size, fill: ink, lang: "en", ..line-box(1.45))
 #set par(leading: 0pt, spacing: 0pt)
 #set list(indent: 3 * px, body-indent: 8 * px, spacing: 2 * px)
 #set block(above: 0pt, below: 0pt)
@@ -58,12 +65,12 @@
 }
 
 // The dash is drawn, not typed, so résumé readers don't see it as a character.
-#let section(title, above: 22 * px, content) = block(above: above, grid(
+#let section(title, above: 16 * px, content) = block(above: above, grid(
   columns: (label-w, 1fr),
   column-gutter: gutter,
   {
     block(below: 8 * px, line(length: 14 * px, stroke: 1 * px + ink))
-    text(font: "Space Grotesk", size: 16 * px, weight: "bold", title)
+    text(font: "Space Grotesk", size: section-size, weight: "bold", title)
   },
   {
     block(below: 4 * px, line(length: 100%, stroke: 2.5 * px + ink))
@@ -77,39 +84,37 @@
 #let org(e) = if e.subtitle != "" { title(e.subtitle); text(fill: grey, " / ") }
 
 // Dates and place on one grey line under a title.
-#let meta(e) = block(above: 2 * px, text(size: 13 * px, fill: grey, (e.dates, e.place).filter(x => x != "").join(" · ")))
+#let meta(e) = block(above: 2 * px, text(size: small-size, fill: grey, (e.dates, e.place).filter(x => x != "").join(" · ")))
 
 // "Company / Role", then dates and place, then the technologies. A job may run onto the
 // next page between its bullets; its heading stays with the first one.
 #let experience(e) = block(inset: (top: 12 * px, bottom: 4 * px), width: 100%, {
   block(sticky: true, {
-    org(e)
-    e.title
+    text(size: head-size, { org(e); e.title })
     meta(e)
     // Darker than the dates: it's what recruiters scan for.
-    if e.tech != "" { block(above: 3 * px, text(size: 12.5 * px, fill: rgb("#444444"), e.tech)) }
+    if e.tech != "" { block(above: 3 * px, text(size: small-size, fill: rgb("#444444"), e.tech)) }
   })
   body(e.body)
 })
 
 // A degree or course, then its description, if it has one.
-#let education(e) = block(inset: (y: 6 * px), breakable: false, width: 100%, {
-  title(e.title)
+#let education(e) = block(inset: (y: 4 * px), breakable: false, width: 100%, {
+  text(size: head-size, title(e.title))
   meta(e)
   set text(fill: rgb("#333333"))
   body(e.body, gap: 2 * px)
 })
 
 // A project: its name (linked), the language after it, one line about it.
-#let project(e) = block(inset: (y: 6 * px), breakable: false, width: 100%, {
+#let project(e) = block(inset: (y: 4 * px), breakable: false, width: 100%, {
   if e.url != "" { link(e.url, title(e.title)) } else { title(e.title) }
   if e.dates != "" { text(fill: grey, [ · #e.dates]) }
   body(e.body, gap: 2 * px)
 })
 
-#let activity(e) = block(inset: (y: 6 * px), breakable: false, width: 100%, {
-  org(e)
-  e.title
+#let activity(e) = block(inset: (y: 4 * px), breakable: false, width: 100%, {
+  text(size: head-size, { org(e); e.title })
   meta(e)
   set text(fill: rgb("#333333"))
   body(e.body, gap: 2 * px)
@@ -154,7 +159,8 @@
 )
 
 #if data.summary.len() > 0 {
-  section("Background", block(inset: (top: 8 * px), text(fill: rgb("#333333"), body(data.summary, gap: 0pt))))
+  // A little more room under the header than between the other sections.
+  section("Background", above: 22 * px, block(inset: (top: 8 * px), text(fill: rgb("#333333"), body(data.summary, gap: 0pt))))
 }
 
 #if data.experience.len() > 0 {

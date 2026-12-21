@@ -11,7 +11,7 @@ render_pages = false
 name = "Mohamed Eliwa"
 headline = "Senior Full-Stack Engineer · Rust & TypeScript"
 # The PDF's short introduction. Leave it out to use the first paragraph below.
-summary = "Senior full-stack engineer with six years of experience building products in TypeScript and Rust for  companies in Saudi Arabia, Qatar and the USA, including three government platforms that passed security audits. Owns the development of ViaBook, a multi-tenant booking platform. Open-source contributor to Cosdata, a vector database written in Rust. Founder of FortifyMD, and a physician specialising in respiratory medicine."
+summary = "Senior full-stack engineer with six years of experience building products in TypeScript and Rust for companies in Saudi Arabia, Qatar and the USA, including three government platforms that passed security audits. Owns the development of ViaBook, a multi-tenant booking platform. Open-source contributor to Cosdata, a vector database written in Rust. Founder of FortifyMD, and a physician specialising in respiratory medicine."
 +++
 
 I’m a senior full-stack engineer with six years of experience building web products in TypeScript and Rust, for companies in Saudi Arabia, Qatar and the USA.
