@@ -13,4 +13,4 @@ to=""
 place="Faculty of Medicine, Benha University"
 +++
 
-Assisted in providing medical aid to underserved communities and organized educational and social events for students
+Assisted in providing medical aid to underserved communities and organized educational and social events for students.

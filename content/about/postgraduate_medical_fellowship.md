@@ -13,4 +13,4 @@ to="Current"
 place="Egypt"
 +++
 
-Postgraduate Clinical Training and Study.
+Specialty training in pulmonology.

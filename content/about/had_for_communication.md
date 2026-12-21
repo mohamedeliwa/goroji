@@ -23,9 +23,9 @@ tech="NestJS · PostgreSQL · S3 · Docker · Traefik · Watchtower · Oracle Cl
 - <a href="https://almustashar.ksaa.gov.sa/" target="_blank">**Al-Mustashar**</a> (12,000+ consultations): the King Salman
   Global Academy for Arabic Language’s platform that routes language questions to specialists, with
   **role-based access** by expertise, and publishes a searchable archive.
-- **National Transport Safety Center**: an internal system deployed **on-premises**.
+- **National Transport Safety Center**: an internal system deployed **on-premises**; the other two run on **Oracle Cloud**.
 - Built each on **NestJS**, **PostgreSQL** and **S3** storage, shipped as **Docker** containers
-  behind **Traefik**, with **Watchtower** for automatic updates, on Oracle Cloud servers.
+  behind **Traefik**, with **Watchtower** for automatic updates.
 - Redesigned **PostgreSQL schemas**, hardened **authentication**, and set up **CI/CD**, **load
   balancers** and **firewalls**.
 - Led **code reviews** and **mentored** junior developers.

@@ -15,6 +15,6 @@ employment_type="Open source"
 tech="Rust"
 +++
 
-- Built the **RESTful API** for <a href="https://github.com/cosdata/cosdata" target="_blank">Cosdata</a>,
+- Built much of the **RESTful API** for <a href="https://github.com/cosdata/cosdata" target="_blank">Cosdata</a>,
   an open-source **vector database** written in **Rust**, and helped implement its
   **inverted index** for search.
