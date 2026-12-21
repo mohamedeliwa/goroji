@@ -17,7 +17,7 @@ local_image = "/projects/fortifymd.webp"
 
 ## How it's built
 
-I built Practix with **Tauri** and **Next.js**: one Next.js front end, packaged by Tauri as a native app for **Android**, **Windows** and **Linux**.
+I built Practix with **Rust**, **Tauri** and **Next.js**: one Next.js front end, packaged by Tauri as a native app for **Android**, **Windows** and **Linux**.
 
 ## Get it
 

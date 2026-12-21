@@ -9,7 +9,8 @@ local_image = "/projects/fortifymd.webp"
 
 <a href="https://www.fortifymd.org/" target="_blank">FortifyMD</a> is a clinic management system for doctors and clinics in Egypt. It keeps each patient's history, visits, prescriptions and lab and imaging requests in one place, so the whole story is waiting the next time the patient comes back.
 
-I founded FortifyMD and am its only engineer. I built the whole system, from the back end and front end to the infrastructure and CI/CD, and I run it today: clinics across Egypt use it, and I keep improving it and bringing on new clinics.
+I founded FortifyMD, and built the whole system, from the back end and front end to the infrastructure and CI/CD.
+now it serves clinics across Egypt, and we keep improving it and bringing on new clinics.
 
 As a doctor myself, I designed it around how a visit actually goes.
 

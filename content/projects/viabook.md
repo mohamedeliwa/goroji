@@ -9,8 +9,6 @@ local_image = "/projects/viabook.webp"
 
 <a href="https://viabook.io/" target="_blank">ViaBook</a> is booking infrastructure for growing businesses: appointments, facility rentals and shared resources, managed from one place. Each business sets up its own services and rules, and its customers book on the business's own booking page.
 
-I am ViaBook’s only engineer: I built it end to end, from the database schema to the servers it runs on.
-
 ## The booking engine
 
 - A **NestJS** API over a **PostgreSQL** data model for bookings, services, facilities, add-ons, customers, payments and invoices.
