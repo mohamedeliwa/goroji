@@ -6,7 +6,7 @@ weight = 0
 
 [extra]
 # On the website only; left out of the PDF to keep it to two pages.
-pdf = false
+pdf = true
 type="Education"
 school="freeCodeCamp.org"
 certificate="Full Stack Developer"

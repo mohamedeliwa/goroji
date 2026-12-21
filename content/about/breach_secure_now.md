@@ -15,6 +15,10 @@ employment_type="Full-time"
 tech="React"
 +++
 
-- Built the front end of a security-training platform used by **3,000+ MSPs** to train **1M+ employees**.
-- Built UI packages and a **Microsoft Outlook add-in** that flags phishing links.
-- Made large data sets render fast, and hardened authentication.
+- Built the **React** front end of the company’s security-awareness training platform, which today
+  serves **3,000+ MSP** partners and over **a million trained employees**.
+- Built reusable **UI component npm packages**, and a **Microsoft Outlook add-in** that flags
+  **phishing emails**.
+- Optimised rendering of **large data sets** and **state management**, so the app feels instant.
+- Turned designs into **pixel-perfect** UI and strengthened **authentication** flows.
+- Led **code reviews** and **mentored** junior developers.

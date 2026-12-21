@@ -13,4 +13,4 @@ to=""
 place="Faculty of Medicine, Benha University"
 +++
 
-Helped provide medical aid to the underserved, and ran student events.
+Assisted in providing medical aid to underserved communities and organized educational and social events for students
