@@ -20,6 +20,6 @@ At <a href="https://viabook.io/" target="_blank">ViaBook</a> I own the developme
 
 Before that, at HAD For Communications & IT, I built the back ends of **three Saudi government platforms**, They include Imamz, for the Presidency of Religious Affairs, and Al-Mustashar, for the King Salman Global Academy for Arabic Language. All three passed security audits by government authorities and independent security firms.
 
-I also contribute to <a href="https://github.com/cosdata/cosdata" target="_blank">Cosdata</a>, an open-source vector database written in Rust, and I’m steadily growing towards systems programming.
+I also contribute to open-source projects, such as <a href="https://github.com/cosdata/cosdata" target="_blank">Cosdata</a>, a vector database written in Rust, and I’m steadily growing towards systems programming.
 
 I'm a physician too, which gives me a first-hand view of healthcare. That's why I founded <a href="https://www.fortifymd.org/" target="_blank">FortifyMD</a>, a clinic management system used by clinics across Egypt.
