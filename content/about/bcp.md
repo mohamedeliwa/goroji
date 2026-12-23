@@ -8,8 +8,8 @@ weight = 1
 type="Activities"
 org="Benha Charitable Pharmacy (BCP)"
 role="Member"
-from=""
-to=""
+from="September 2013"
+to="February 2021"
 place="Faculty of Medicine, Benha University"
 +++
 
