@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="dark light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    
+
+    
+    
+    
+    <title>
+         Cosdata
+        
+    </title>
+
+        
+            <meta property="og:title" content="Cosdata" />
+        
+     
+
+     
+         
+             <meta property="og:description" content="An open-source vector database in Rust. I built much of its REST API and helped with its inverted index." />
+         
+     
+
+     
+         
+             <meta name="description" content="An open-source vector database in Rust. I built much of its REST API and helped with its inverted index." />
+         
+    
+
+    
+        <meta name="image" content="https:&#x2f;&#x2f;goroji.com&#x2f;og-image.png">
+        <meta property="og:image" content="https:&#x2f;&#x2f;goroji.com&#x2f;og-image.png">
+        <meta name="twitter:image" content="https:&#x2f;&#x2f;goroji.com&#x2f;og-image.png">
+        <meta name="twitter:card" content="summary_large_image">
+    
+
+    
+    
+        <link rel="icon" type="image/svg+xml" href="&#x2f;favicon.svg" />
+        <link rel="apple-touch-icon" href="https:&#x2f;&#x2f;goroji.com&#x2f;apple-touch-icon.png" />
+    
+
+    
+    
+        <link href=https:&#x2f;&#x2f;goroji.com&#x2f;fonts.css rel="stylesheet" />
+    
+
+    
+    
+        
+
+        
+            
+            
+
+            <script data-goatcounter="https://goatcountereyesightgoroji.goatcounter.com/count" async src="https:&#x2f;&#x2f;goroji.com&#x2f;js&#x2f;count.js"></script>
+            <noscript>
+                
+                <img src="https://goatcountereyesightgoroji.goatcounter.com//count?p=&#x2f;projects&#x2f;cosdata&#x2f;&t=Cosdata">
+            </noscript>
+        
+    
+
+    
+    
+
+    
+    
+        <script src=https:&#x2f;&#x2f;goroji.com&#x2f;js&#x2f;toc.js></script>
+    
+
+    
+    
+
+    
+
+    
+    <link rel="alternate" type="application/atom+xml" title="Goroji posts" href="https:&#x2f;&#x2f;goroji.com&#x2f;atom.xml">
+
+
+    
+    
+        <link rel="stylesheet" type="text/css" href=https:&#x2f;&#x2f;goroji.com&#x2f;theme&#x2f;light.css />
+        <link id="darkModeStyle" rel="stylesheet" type="text/css" href="https:&#x2f;&#x2f;goroji.com&#x2f;theme&#x2f;dark.css" />
+    
+
+    <!-- Set the correct theme in the script -->
+    <script src=https:&#x2f;&#x2f;goroji.com&#x2f;js&#x2f;themetoggle.js></script>
+    
+        <script>setTheme(getSavedTheme());</script>
+    
+
+    <link rel="stylesheet" type="text/css" media="screen" href=https:&#x2f;&#x2f;goroji.com&#x2f;main.css />
+    <link rel="stylesheet" type="text/css" media="screen" href=https:&#x2f;&#x2f;goroji.com&#x2f;giallo.css />
+
+    
+</head>
+
+<body>
+    <div class="content">
+        
+<script>document.documentElement.classList.add("nav-js")</script>
+<header class="site-header">
+    <a class="site-title" href="https:&#x2f;&#x2f;goroji.com&#x2f;">Goroji</a>
+
+    <div class="site-nav">
+        <button type="button" class="nav-button nav-menu-button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+            <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+            <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+
+        <nav id="site-menu" class="site-menu" aria-label="Main">
+            <a href="https:&#x2f;&#x2f;goroji.com">Home</a>
+            <a href="https:&#x2f;&#x2f;goroji.com&#x2f;posts">Posts</a>
+            <a href="https:&#x2f;&#x2f;goroji.com&#x2f;projects" class="active" aria-current="page">Projects</a>
+            <a href="https:&#x2f;&#x2f;goroji.com&#x2f;about">Résumé</a>
+            <span class="menu-socials">
+                <a rel="me" href="https:&#x2f;&#x2f;github.com&#x2f;mohamedeliwa" target="_blank" aria-label="github">
+                    <img alt="" src="https:&#x2f;&#x2f;goroji.com&#x2f;social_icons&#x2f;github.svg">
+                </a>
+                <a rel="me" href="https:&#x2f;&#x2f;www.linkedin.com&#x2f;in&#x2f;mohammedredaa&#x2f;" target="_blank" aria-label="linkedin">
+                    <img alt="" src="https:&#x2f;&#x2f;goroji.com&#x2f;social_icons&#x2f;linkedin.svg">
+                </a>
+                <a rel="me" href="mailto:contact@goroji.com" target="_self" aria-label="email">
+                    <img alt="" src="https:&#x2f;&#x2f;goroji.com&#x2f;social_icons&#x2f;email.svg">
+                </a>
+            </span>
+        </nav>
+
+        
+        <a id="dark-mode-toggle" class="nav-button" href="#" role="button" aria-label="Switch theme" onclick="toggleTheme(); event.preventDefault();">
+            <img src="https:&#x2f;&#x2f;goroji.com&#x2f;feather&#x2f;sun.svg" id="sun-icon" style="filter: invert(1);" alt="" />
+            <img src="https:&#x2f;&#x2f;goroji.com&#x2f;feather&#x2f;moon.svg" id="moon-icon" alt="" />
+        </a>
+        <script>updateItemToggleTheme()</script>
+        
+    </div>
+</header>
+<script src="https:&#x2f;&#x2f;goroji.com&#x2f;js&#x2f;nav.js" defer></script>
+
+        
+        
+    
+<main class="post">
+    <header class="post-header">
+        <a class="post-back" href="https:&#x2f;&#x2f;goroji.com&#x2f;projects">← All projects</a>
+        
+    <h1 class="page-title">Cosdata<span class="primary-color">.</span></h1>
+
+        <p class="post-lead">An open-source vector database in Rust. I built much of its REST API and helped with its inverted index.</p>
+        <p class="post-meta"><span>1 min read</span>
+        </p>
+        
+    </header>
+
+    <div class="post-layout has-toc">
+        
+<nav class="page-toc" aria-label="On this page">
+    <span class="page-toc-title">On this page</span>
+    <ul>
+        <li><a href="https://goroji.com/projects/cosdata/#my-part">My part</a>
+        </li>
+        <li><a href="https://goroji.com/projects/cosdata/#links">Links</a>
+        </li>
+    </ul>
+</nav>
+
+        <article class="post-body">
+            
+
+            <p><a href="https://github.com/cosdata/cosdata" target="_blank">Cosdata</a> is an open-source vector database and search engine written in <strong>Rust</strong>. It combines dense vector search (HNSW), sparse vectors and full-text search in one system, and has 340+ stars on GitHub.</p>
+<h2 id="my-part">My part</h2>
+<p>I contributed 21 pull requests, most of them to its <strong>RESTful API</strong>:</p>
+<ul>
+<li>the <strong>authentication</strong> module of the API;</li>
+<li>endpoints to create, get and find <strong>collections</strong>;</li>
+<li>endpoints to create, update, delete and <strong>search vectors</strong>;</li>
+<li><strong>transactions</strong>: create, commit and abort, and creating vectors inside a transaction;</li>
+<li>settings for the <strong>HNSW</strong> index;</li>
+<li>stricter types across the API, and its documentation.</li>
+</ul>
+<p>I also helped implement the <strong>inverted index</strong> and integrate <strong>sparse vector search</strong>.</p>
+<h2 id="links">Links</h2>
+<ul>
+<li><a href="https://github.com/cosdata/cosdata" target="_blank">Cosdata on GitHub</a></li>
+<li><a href="https://github.com/cosdata/cosdata/pulls?q=is%3Apr+author%3Amohamedeliwa" target="_blank">My pull requests</a></li>
+</ul>
+
+
+            
+        </article>
+    </div>
+</main>
+
+
+
+        
+
+
+
+        <footer class="site-footer">
+    <span>Say hi: <a href="mailto:contact@goroji.com">contact@goroji.com</a></span>
+    <span class="footer-links">
+        <a rel="me" href="https:&#x2f;&#x2f;github.com&#x2f;mohamedeliwa" target="_blank">github</a>
+        <a rel="me" href="https:&#x2f;&#x2f;www.linkedin.com&#x2f;in&#x2f;mohammedredaa&#x2f;" target="_blank">linkedin</a>
+        <a href="https:&#x2f;&#x2f;goroji.com&#x2f;atom.xml">feed</a>
+    </span>
+</footer>
+
+    </div>
+</body>
+
+</html>

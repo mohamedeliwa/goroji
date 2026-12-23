@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" class="dark light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    
+
+    
+    
+    
+    <title>
+         How to use SQLx (SQLite) with Tauri (Rust side)
+        
+    </title>
+
+        
+            <meta property="og:title" content="How to use SQLx (SQLite) with Tauri (Rust side)" />
+        
+     
+
+     
+         
+             <meta property="og:description" content="How to install SQLx with the SQLite feature and use it with Tauri, focusing on the Rust side." />
+         
+     
+
+     
+         
+             <meta name="description" content="How to install SQLx with the SQLite feature and use it with Tauri, focusing on the Rust side." />
+         
+    
+
+    
+        <meta name="image" content="https:&#x2f;&#x2f;goroji.com&#x2f;og-image.png">
+        <meta property="og:image" content="https:&#x2f;&#x2f;goroji.com&#x2f;og-image.png">
+        <meta name="twitter:image" content="https:&#x2f;&#x2f;goroji.com&#x2f;og-image.png">
+        <meta name="twitter:card" content="summary_large_image">
+    
+
+    
+    
+        <link rel="icon" type="image/svg+xml" href="&#x2f;favicon.svg" />
+        <link rel="apple-touch-icon" href="https:&#x2f;&#x2f;goroji.com&#x2f;apple-touch-icon.png" />
+    
+
+    
+    
+        <link href=https:&#x2f;&#x2f;goroji.com&#x2f;fonts.css rel="stylesheet" />
+    
+
+    
+    
+        
+
+        
+            
+            
+
+            <script data-goatcounter="https://goatcountereyesightgoroji.goatcounter.com/count" async src="https:&#x2f;&#x2f;goroji.com&#x2f;js&#x2f;count.js"></script>
+            <noscript>
+                
+                <img src="https://goatcountereyesightgoroji.goatcounter.com//count?p=&#x2f;posts&#x2f;how-to-use-sqlx-with-tauri&#x2f;&t=How to use SQLx (SQLite) with Tauri (Rust side)">
+            </noscript>
+        
+    
+
+    
+    
+
+    
+    
+        <script src=https:&#x2f;&#x2f;goroji.com&#x2f;js&#x2f;toc.js></script>
+    
+
+    
+    
+
+    
+
+    
+    <link rel="alternate" type="application/atom+xml" title="Goroji posts" href="https:&#x2f;&#x2f;goroji.com&#x2f;atom.xml">
+
+
+    
+    
+        <link rel="stylesheet" type="text/css" href=https:&#x2f;&#x2f;goroji.com&#x2f;theme&#x2f;light.css />
+        <link id="darkModeStyle" rel="stylesheet" type="text/css" href="https:&#x2f;&#x2f;goroji.com&#x2f;theme&#x2f;dark.css" />
+    
+
+    <!-- Set the correct theme in the script -->
+    <script src=https:&#x2f;&#x2f;goroji.com&#x2f;js&#x2f;themetoggle.js></script>
+    
+        <script>setTheme(getSavedTheme());</script>
+    
+
+    <link rel="stylesheet" type="text/css" media="screen" href=https:&#x2f;&#x2f;goroji.com&#x2f;main.css />
+    <link rel="stylesheet" type="text/css" media="screen" href=https:&#x2f;&#x2f;goroji.com&#x2f;giallo.css />
+
+    
+</head>
+
+<body>
+    <div class="content">
+        
+<script>document.documentElement.classList.add("nav-js")</script>
+<header class="site-header">
+    <a class="site-title" href="https:&#x2f;&#x2f;goroji.com&#x2f;">Goroji</a>
+
+    <div class="site-nav">
+        <button type="button" class="nav-button nav-menu-button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+            <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+            <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+
+        <nav id="site-menu" class="site-menu" aria-label="Main">
+            <a href="https:&#x2f;&#x2f;goroji.com">Home</a>
+            <a href="https:&#x2f;&#x2f;goroji.com&#x2f;posts" class="active" aria-current="page">Posts</a>
+            <a href="https:&#x2f;&#x2f;goroji.com&#x2f;projects">Projects</a>
+            <a href="https:&#x2f;&#x2f;goroji.com&#x2f;about">Résumé</a>
+            <span class="menu-socials">
+                <a rel="me" href="https:&#x2f;&#x2f;github.com&#x2f;mohamedeliwa" target="_blank" aria-label="github">
+                    <img alt="" src="https:&#x2f;&#x2f;goroji.com&#x2f;social_icons&#x2f;github.svg">
+                </a>
+                <a rel="me" href="https:&#x2f;&#x2f;www.linkedin.com&#x2f;in&#x2f;mohammedredaa&#x2f;" target="_blank" aria-label="linkedin">
+                    <img alt="" src="https:&#x2f;&#x2f;goroji.com&#x2f;social_icons&#x2f;linkedin.svg">
+                </a>
+                <a rel="me" href="mailto:contact@goroji.com" target="_self" aria-label="email">
+                    <img alt="" src="https:&#x2f;&#x2f;goroji.com&#x2f;social_icons&#x2f;email.svg">
+                </a>
+            </span>
+        </nav>
+
+        
+        <a id="dark-mode-toggle" class="nav-button" href="#" role="button" aria-label="Switch theme" onclick="toggleTheme(); event.preventDefault();">
+            <img src="https:&#x2f;&#x2f;goroji.com&#x2f;feather&#x2f;sun.svg" id="sun-icon" style="filter: invert(1);" alt="" />
+            <img src="https:&#x2f;&#x2f;goroji.com&#x2f;feather&#x2f;moon.svg" id="moon-icon" alt="" />
+        </a>
+        <script>updateItemToggleTheme()</script>
+        
+    </div>
+</header>
+<script src="https:&#x2f;&#x2f;goroji.com&#x2f;js&#x2f;nav.js" defer></script>
+
+        
+        
+    
+<main class="post">
+    <header class="post-header">
+        <a class="post-back" href="https:&#x2f;&#x2f;goroji.com&#x2f;posts">← All posts</a>
+        
+    <h1 class="page-title">How to use SQLx (SQLite) with Tauri (Rust side)<span class="primary-color">.</span></h1>
+
+        <p class="post-lead">How to install SQLx with the SQLite feature and use it with Tauri, focusing on the Rust side.</p>
+        <p class="post-meta"><time datetime="2025-03-03">2025-03-03</time><span>2 min read</span>
+        </p>
+        
+    </header>
+
+    <div class="post-layout has-toc">
+        
+<nav class="page-toc" aria-label="On this page">
+    <span class="page-toc-title">On this page</span>
+    <ul>
+        <li><a href="https://goroji.com/posts/how-to-use-sqlx-with-tauri/#install-sqlx">Install SQLx</a>
+        </li>
+        <li><a href="https://goroji.com/posts/how-to-use-sqlx-with-tauri/#connect-to-the-database">Connect to the Database</a>
+        </li>
+        <li><a href="https://goroji.com/posts/how-to-use-sqlx-with-tauri/#store-the-connection-pool">Store the Connection Pool</a>
+        </li>
+        <li><a href="https://goroji.com/posts/how-to-use-sqlx-with-tauri/#access-the-database-in-an-async-command">Access the Database in an Async Command</a>
+        </li>
+    </ul>
+</nav>
+
+        <article class="post-body">
+            
+
+            <p>This article demonstrates how to install SQLx with the SQLite feature and use it with Tauri, focusing on the Rust side.</p>
+<h2 id="install-sqlx"><a class="zola-anchor" href="#install-sqlx" aria-label="Anchor link for: install-sqlx">Install SQLx</a></h2>
+<p>To install SQLx with the Tokio runtime and SQLite support, add the following to the <code>[dependencies]</code> section of your <code>src-tauri/Cargo.toml</code> file:</p>
+<pre class="giallo" style="color: #C0C5CE; background-color: #2B303B;" ><code data-lang="toml"><span class="giallo-l"><span>[dependencies]</span></span>
+<span class="giallo-l"><span style="color: #65737E;"># SQLx with Tokio (no TLS) and SQLite support</span></span>
+<span class="giallo-l"><span style="color: #BF616A;">sqlx</span><span> = {</span><span style="color: #BF616A;"> version</span><span> = &quot;</span><span style="color: #A3BE8C;">0.8</span><span>&quot;,</span><span style="color: #BF616A;"> features</span><span> = [ &quot;</span><span style="color: #A3BE8C;">runtime-tokio</span><span>&quot;, &quot;</span><span style="color: #A3BE8C;">sqlite</span><span>&quot;] }</span></span></code></pre><h2 id="connect-to-the-database"><a class="zola-anchor" href="#connect-to-the-database" aria-label="Anchor link for: connect-to-the-database">Connect to the Database</a></h2>
+<p>Create an asynchronous method to establish a connection to the SQLite database and return a connection pool:</p>
+<pre class="giallo" style="color: #C0C5CE; background-color: #2B303B;" ><code data-lang="rust"><span class="giallo-l"><span>async</span><span style="color: #B48EAD;"> fn</span><span style="color: #8FA1B3;"> establish_connection</span><span>() -&gt; SqlitePool {</span></span>
+<span class="giallo-l"><span>    SqlitePoolOptions::</span><span style="color: #96B5B4;">new</span><span>()</span></span>
+<span class="giallo-l"><span>        .</span><span style="color: #96B5B4;">max_connections</span><span>(</span><span style="color: #D08770;">5</span><span>)</span></span>
+<span class="giallo-l"><span>        .</span><span style="color: #96B5B4;">connect</span><span>(&quot;</span><span style="color: #A3BE8C;">sqlite::memory:</span><span>&quot;)</span></span>
+<span class="giallo-l"><span>        .await</span></span>
+<span class="giallo-l"><span>        .</span><span style="color: #96B5B4;">expect</span><span>(&quot;</span><span style="color: #A3BE8C;">Unable to connect to SQLite database</span><span>&quot;)</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>This uses an in-memory database, which is lost when the app closes. To keep the data, use a file instead, such as <code>sqlite://app.db?mode=rwc</code>.</p>
+<h2 id="store-the-connection-pool"><a class="zola-anchor" href="#store-the-connection-pool" aria-label="Anchor link for: store-the-connection-pool">Store the Connection Pool</a></h2>
+<p>Create a struct to store the database connection pool:</p>
+<pre class="giallo" style="color: #C0C5CE; background-color: #2B303B;" ><code data-lang="rust"><span class="giallo-l"><span style="color: #B48EAD;">struct</span><span> AppData {</span></span>
+<span class="giallo-l"><span style="color: #BF616A;">    db_pool</span><span>: SqlitePool,</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>Next, initialize the connection pool:</p>
+<pre class="giallo" style="color: #C0C5CE; background-color: #2B303B;" ><code data-lang="rust"><span class="giallo-l"><span style="color: #65737E;">// Create a connection pool</span></span>
+<span class="giallo-l"><span style="color: #B48EAD;">let</span><span style="color: #BF616A;"> db_pool</span><span>: SqlitePool =</span><span style="color: #96B5B4;"> block_on</span><span>(</span><span style="color: #96B5B4;">establish_connection</span><span>());</span></span></code></pre>
+<p>Store the connection pool in the application state:</p>
+<pre class="giallo" style="color: #C0C5CE; background-color: #2B303B;" ><code data-lang="rust"><span class="giallo-l"><span style="color: #BF616A;"> app</span><span>.</span><span style="color: #96B5B4;">manage</span><span>(AppData { db_pool });</span></span></code></pre><h2 id="access-the-database-in-an-async-command"><a class="zola-anchor" href="#access-the-database-in-an-async-command" aria-label="Anchor link for: access-the-database-in-an-async-command">Access the Database in an Async Command</a></h2>
+<p>To interact with the database from an asynchronous command, define a Tauri command like this:</p>
+<pre class="giallo" style="color: #C0C5CE; background-color: #2B303B;" ><code data-lang="rust"><span class="giallo-l"><span>#[</span><span style="color: #BF616A;">tauri</span><span>::</span><span style="color: #BF616A;">command</span><span>]</span></span>
+<span class="giallo-l"><span>async</span><span style="color: #B48EAD;"> fn</span><span style="color: #8FA1B3;"> db_test</span><span>(</span><span style="color: #BF616A;">state</span><span>: State&lt;&#39;_, AppData&gt;) -&gt; Result&lt;(), String&gt; {</span></span>
+<span class="giallo-l"><span style="color: #65737E;">    // You can now interact with the database using `state.db_pool`</span></span>
+<span class="giallo-l"><span>    Ok(())</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+
+            
+            
+<nav class="post-neighbours" aria-label="More posts">
+    <a class="older" href="https:&#x2f;&#x2f;goroji.com&#x2f;posts&#x2f;todo-grpc&#x2f;"><small>← Older</small>Build a todo app with gRPC</a>
+</nav>
+
+            
+        </article>
+    </div>
+</main>
+
+
+
+        
+
+
+<section class="comments" style="margin: 2rem 0 8rem;">
+    <div class="giscus"></div>
+    <script>
+        (function () {
+            var themes = { light: "light", dark: "transparent_dark" };
+            var script = document.createElement("script");
+            script.src = "https://giscus.app/client.js";
+            script.async = true;
+            script.crossOrigin = "anonymous";
+            var settings = {
+                repo: "mohamedeliwa/goroji",
+                repoId: "R_kgDONYhu-w",
+                category: "Announcements",
+                categoryId: "DIC_kwDONYhu-84DNn6q",
+                mapping: "pathname",
+                strict: "1",
+                reactionsEnabled: "1",
+                emitMetadata: "0",
+                inputPosition: "top",
+                lang: "en",
+                loading: "lazy",
+                theme: themes[getSavedTheme()] || "light"
+            };
+            for (var key in settings) script.dataset[key] = settings[key];
+            document.currentScript.parentNode.appendChild(script);
+
+            // Follow the site's light/dark toggle.
+            document.addEventListener("themechange", function (e) {
+                var frame = document.querySelector("iframe.giscus-frame");
+                if (frame) {
+                    frame.contentWindow.postMessage(
+                        { giscus: { setConfig: { theme: themes[e.detail] || "light" } } },
+                        "https://giscus.app"
+                    );
+                }
+            });
+        })();
+    </script>
+</section>
+
+
+        <footer class="site-footer">
+    <span>Say hi: <a href="mailto:contact@goroji.com">contact@goroji.com</a></span>
+    <span class="footer-links">
+        <a rel="me" href="https:&#x2f;&#x2f;github.com&#x2f;mohamedeliwa" target="_blank">github</a>
+        <a rel="me" href="https:&#x2f;&#x2f;www.linkedin.com&#x2f;in&#x2f;mohammedredaa&#x2f;" target="_blank">linkedin</a>
+        <a href="https:&#x2f;&#x2f;goroji.com&#x2f;atom.xml">feed</a>
+    </span>
+</footer>
+
+    </div>
+</body>
+
+</html>
